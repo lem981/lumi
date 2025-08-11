@@ -1057,9 +1057,11 @@ namespace Lumini.BusinessLogic.Security
         /// <returns></returns>
         IList<string> getGroupByUsers(string userName)
         {
-            // IList<string> groupNames = new List<string>();
-            //groupNames.Add("Lumini_DEV_Administradores");
+            List<string> groupNames = new List<string>();
+            groupNames.Add("Lumini_DEV_Administradores");
+            return groupNames;
             
+            /*
             SearchResult result;
             DirectorySearcher search = new DirectorySearcher(LADP_ROOT);
             search.Filter = string.Format("(SAMAccountName={0})", getUsuarioSinDominio(userName));
@@ -1079,8 +1081,9 @@ namespace Lumini.BusinessLogic.Security
                 }
             }
             return groupNames;
+            */
         }
-
+           
         /// <summary>
         /// Get all Group for UserName
         /// </summary>
