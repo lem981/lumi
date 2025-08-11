@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d1b1ad0e-c891-4bdc-b260-1cb063c59d79" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.80.200.25:1950/BackendService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="BackendService.disco" MetadataType="Disco" ID="afd0fc29-cb16-4bd7-be26-0009d80b1dda" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:1950/BackendService.svc?disco" />
+    <MetadataFile FileName="BackendService.xsd" MetadataType="Schema" ID="f7bf06ec-d61e-489d-a4e3-a8799d1ead84" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:1950/BackendService.svc?xsd=xsd1" />
+    <MetadataFile FileName="BackendService1.xsd" MetadataType="Schema" ID="f4b607ec-6f60-405a-93e7-b6da39d5fad7" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:1950/BackendService.svc?xsd=xsd0" />
+    <MetadataFile FileName="BackendService.wsdl" MetadataType="Wsdl" ID="28221685-b40d-47f3-8bb2-ba31dc89bac9" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:1950/BackendService.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,21 @@
+﻿@model FrontEnd.Models.FiltrosViewModel
+<div class="row" style="margin-left: 0px; margin-right: 0px;">
+    <div id="dd1" class="dropdownBackground" tabindex="1">
+        @Html.DropDownListFor(p => p.ProgramaId, new SelectList(Model.GetProgramas(), "Id", "Valor"), "Programa", new { @onchange = "ddlProgramaChange();", @id = "ddlPrograma"})
+    </div>
+</div>
+<div class="row" style="margin-left: 0px; margin-right: 0px;">
+    <div id="dd2" class="dropdownBackground" tabindex="1">
+        @Html.DropDownListFor(x => x.ModuloId, Enumerable.Empty<SelectListItem>(), "Módulo", new { @onchange = "ddlModuloChange();", @id = "ddlModulo", @disabled = true })
+    </div>
+</div>
+<div class="row" style="margin-left: 0px; margin-right: 0px;">
+    <div id="dd3" class="dropdownBackground" tabindex="1" data-corners="false">
+        @Html.DropDownListFor(x => x.MateriaId, Enumerable.Empty<SelectListItem>(), "Materia", new { @id = "ddlMateria", @disabled = true })
+    </div>
+</div>
+<div class="row" style="margin-left: 0px; margin-right: 0px;padding-top:10px;padding-bottom:15px;">
+   <div style="width:90%;display:inline-block;">
+ <a class="btnMostrar" style="float:right;" onclick="mostrarCronograma('/Home/BindFechasMobile')">Buscar</a>
+ </div>
+</div>

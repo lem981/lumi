@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<mail>
+	<head>El envío |IDENVIO| ha sido Rechazado por Gestion de Cambio y necesita de una revisión.</head>
+	<body><![CDATA[ 
+
+
+	<img src=cid:alertImage width="60" height="60" />
+<span style='font-family:verdana; font-size:18pt;'>
+	<b>Importante!</b>
+</span>
+	
+
+<div style='font-family:verdana; font-size:10pt'>
+                        <br /></br />
+						Estimados, <br/><br/>
+						El envío <b>|IDENVIO|</b> ha sido <b>Rechazado por Gestión de Cambio</b> y se encuentra detenido esperando que <b>CPGD</b> gestione los cambios necesarios y guarde el envío, ademas deberán volver a pasar el Envío a <b>Gestión de Calidad</b> presionando el Botón <b>[Solicitar Aprobación]</b>.<br/><br/>
+						<b>|Programa| - |Modulo|</b>.
+						<br/>
+						Utilice el siguiente link para ingresar al Envio en Lumini y realizar los cambios correspondientes: <br/><br/>
+						<a href='|UrlEnvioLumini|'>|UrlEnvioLumini|</a></br>
+]]></body>
+<footer><![CDATA[ 
+</div>
+<br/>
+<br/>
+<br/>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana;">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+No responda a este mensaje ya que el remitente es una casilla automática.	
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+Prohibida la reproducción total o parcial sin previa autorización expresa de la institución. Todos los derechos reservados<br/>
+</div>
+<br/>
+<br/>
+]]></footer>
+</mail>

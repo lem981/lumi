@@ -1,0 +1,593 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4AF9DBA3-F90E-49C1-9543-B4CBE61DB0C2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Lumini.DataAccess</RootNamespace>
+    <AssemblyName>Lumini.DataAccess</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>DataAccess.snk</AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\Lumini.xml</DocumentationFile>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Release\Lumini.xml</DocumentationFile>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common">
+      <HintPath>..\Lumini\Lib\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\Lumini\Lib\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="QServices.ComponentLibrary.Collections, Version=1.0.0.0, Culture=neutral, PublicKeyToken=fdf31fd6083ad399, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Lumini\Lib\QServices.ComponentLibrary.Collections.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.ServiceModel">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssembyInfo.cs" />
+    <Compile Include="AreaAcademicaAccesoDatos.cs" />
+    <Compile Include="AuditoriaNegocioDataAccess.cs" />
+    <Compile Include="AutoriaDataAccess.cs" />
+    <Compile Include="CambiarEstadoDataAccess.cs" />
+    <Compile Include="CantidadEmpleadosDataAccess.cs" />
+    <Compile Include="CiudadAccesoDatos.cs" />
+    <Compile Include="Constantes.cs" />
+    <Compile Include="DearDataAccess.cs" />
+    <Compile Include="DecidirResultadoDataAccess.cs" />
+    <Compile Include="DrmDataAccess.cs" />
+    <Compile Include="DrmManualDocumentosDataAccess.cs" />
+    <Compile Include="EncriptacionesDataAccess.cs" />
+    <Compile Include="EnviosDRM\AprobadorDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\LogDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\MaterialAdjuntoDRMFrontEndDataAccess.cs" />
+    <Compile Include="EnviosDRM\MaterialDRMFrontEndDataAccess.cs" />
+    <Compile Include="EnviosDRM\EnvioDRMFrontEndDataAccess.cs" />
+    <Compile Include="EnviosDRM\UsuarioFrontEndDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\DestinatarioFrontEndDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\DestinatarioDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\EnvioDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\EstadoDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\EstadoLogDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\MaterialAdjuntoDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\MaterialDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\MotivoRechazoDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\NotificarAprobadorDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\NotificarDestinatarioDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\NotificarSecretariaDRMDataAccess.cs" />
+    <Compile Include="EnviosDRM\UsuarioDRMDataAccess.cs" />
+    <Compile Include="Envios\ActividadDataAccess.cs" />
+    <Compile Include="Envios\ActividadFrontEndDataAccess.cs" />
+    <Compile Include="Envios\AprobadorDataAccess.cs" />
+    <Compile Include="Envios\BloqueDataAccess.cs" />
+    <Compile Include="Envios\BloqueFrontEndDataAccess.cs" />
+    <Compile Include="Envios\NotificacionOperativaDataAccess.cs" />
+    <Compile Include="Envios\CrmProgramaDataAccess.cs" />
+    <Compile Include="Envios\CrmMateriaDataAccess.cs" />
+    <Compile Include="Envios\DestinatarioDataAccess.cs" />
+    <Compile Include="Envios\EnvioDataAccess.cs" />
+    <Compile Include="Envios\EnvioFrontEndDataAccess.cs" />
+    <Compile Include="Envios\EstadoDataAccess.cs" />
+    <Compile Include="Envios\EstadoLogDataAccess.cs" />
+    <Compile Include="Envios\GestionDeCambioDataAccess.cs" />
+    <Compile Include="Envios\ImportadorExcelDataAccess.cs" />
+    <Compile Include="Envios\LogDataAccess.cs" />
+    <Compile Include="Envios\MaterialAdjuntoDataAccess.cs" />
+    <Compile Include="Envios\MaterialCambioDataAccess.cs" />
+    <Compile Include="Envios\MaterialDataAccess.cs" />
+    <Compile Include="Envios\MaterialExtracurricularDataAccess.cs" />
+    <Compile Include="Envios\MaterialFrontEndDataAccess.cs" />
+    <Compile Include="Envios\ModificacionBloqueDataAccess.cs" />
+    <Compile Include="Envios\MotivoRechazoDataAccess.cs" />
+    <Compile Include="Envios\NotificacionGestionDeCambioDataAccess.cs" />
+    <Compile Include="Envios\NotificarAprobadorDataAccess.cs" />
+    <Compile Include="Envios\NotificarDestinatarioDataAccess.cs" />
+    <Compile Include="Envios\NotificarDestinatarioGCDataAccess.cs" />
+    <Compile Include="Envios\NotificarSecretariaDataAccess.cs" />
+    <Compile Include="Envios\PacDataAccess.cs" />
+    <Compile Include="Envios\ProfesorDataAccess.cs" />
+    <Compile Include="Envios\SincroCampusDataAccess.cs" />
+    <Compile Include="Envios\SiplacDataAccess.cs" />
+    <Compile Include="Envios\UsuarioDataAccess.cs" />
+    <Compile Include="EstadoDataAccess.cs" />
+    <Compile Include="EstadoPedidoDataAccess.cs" />
+    <Compile Include="FacturacionAnualDataAccess.cs" />
+    <Compile Include="FuenteContextoDataAccess.cs" />
+    <Compile Include="GrupoAcademicoDataAccess.cs" />
+    <Compile Include="HistoriaUsuarioDataAccess.cs" />
+    <Compile Include="IdiomaDataAccess.cs" />
+    <Compile Include="IndustriaDataAccess.cs" />
+    <Compile Include="ListaPreciosDataAccess.cs" />
+    <Compile Include="MaterialAcademicoDataAccess.cs" />
+    <Compile Include="MaterialAcademicoListaPrecioDataAccess.cs" />
+    <Compile Include="MaterialAcademicoMencionDataAccess.cs" />
+    <Compile Include="MaterialAcademicoRelacionadoDataAccess.cs" />
+    <Compile Include="MencionDataAccess.cs" />
+    <Compile Include="NotificacionesDataAccess.cs" />
+    <Compile Include="ObjetoDataAccess.cs" />
+    <Compile Include="OrigenAccesoDatos.cs" />
+    <Compile Include="FuncionDataAccess.cs" />
+    <Compile Include="PaisAccesoDatos.cs" />
+    <Compile Include="PalabraClaveDataAccess.cs" />
+    <Compile Include="PedidoIAEPDetalleDataAccess.cs" />
+    <Compile Include="PedidoIAEPublishingDataAccess.cs" />
+    <Compile Include="PedidoIAEPublishingHistoricoEstadoDataAccess.cs" />
+    <Compile Include="PersonaDataAccess.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="RegionAccesoDatos.cs" />
+    <Compile Include="RolDataAccess.cs" />
+    <Compile Include="RolFuncionDataAccess.cs" />
+    <Compile Include="ErroresSQL.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ErroresSQL.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SectorEspecificoDataAccess.cs" />
+    <Compile Include="Service References\CRMMateriaWs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CRMProgramaWs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\DynamicsWs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\InterfaceCRMWs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\PAC_Ws\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\Siebel_Ws\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SiplacWs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="TipoCambioDataAccess.cs" />
+    <Compile Include="TipoDocumentoDataAccess.cs" />
+    <Compile Include="TipoMaterialDataAccess.cs" />
+    <Compile Include="TipoMaterial_ListaPrecioDataAccess.cs" />
+    <Compile Include="TipoPagoDataAccess.cs" />
+    <Compile Include="TipoTituloAplicacionDataAccess.cs" />
+    <Compile Include="TipoUsuarioDataAccess.cs" />
+    <Compile Include="UsuarioCPGDDataAccess.cs" />
+    <Compile Include="UsuarioIAEPublishingDataAccess.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="DataAccess.snk" />
+    <None Include="Service References\CRMMateriaWs\interfacematerias.wsdl" />
+    <None Include="Service References\CRMMateriaWs\Lumini.DataAccess.CRMMateriaWs.Participante.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\interfacecv.wsdl" />
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.Contact.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.ContactD2L.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.ContactoQR.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.ObtenerProspectosDeEventoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.Participante.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.ParticipanteD2L.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMProgramaWs\Lumini.DataAccess.CRMProgramaWs.Program.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InterfaceCRMWs\interfaceCRM1.wsdl" />
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.EdicionEncuesta.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.EdicionesFinalizadas.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.EdicionIAEBackend.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.EdicionPAC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.IAEBackendSimple.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.LineaProductoPAC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.PeriodoEdicionPAC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.PersonaPAC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.PersonaStandar.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.Precios.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\Lumini.DataAccess.PAC_Ws.TipoProductoPAC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosPAC6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PAC_Ws\ServiciosWeb.wsdl" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.areaDTO.datasource" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.areaDTO1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.bloqueDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.caBloqueDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evBloqueDTO.datasource" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evBloqueDTO1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evMateriaDTO.datasource" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evMateriaDTO1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evMateriaProgramaDTO.datasource" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evMateriaProgramaDTO1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evProfesorDTO.datasource" />
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.evProfesorDTO1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.gestionCambioBloqueDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.gestionCambioMaterialDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.gestionCambioProfesorDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.lineaProgramaDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.materiaDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.moduloDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.programaDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\Lumini.DataAccess.SiplacWs.tipoProgramaDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SiplacWs\SiplacWebService.wsdl" />
+    <None Include="Service References\SiplacWs\SiplacWebService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ErroresSQL.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ErroresSQL.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMMateriaWs\" />
+    <WCFMetadataStorage Include="Service References\CRMProgramaWs\" />
+    <WCFMetadataStorage Include="Service References\DynamicsWs\" />
+    <WCFMetadataStorage Include="Service References\InterfaceCRMWs\" />
+    <WCFMetadataStorage Include="Service References\PAC_Ws\" />
+    <WCFMetadataStorage Include="Service References\Siebel_Ws\" />
+    <WCFMetadataStorage Include="Service References\SiplacWs\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DynamicsWs\interfaceaa.wsdl" />
+    <None Include="Service References\DynamicsWs\Lumini.DataAccess.DynamicsWs.ADUSerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DynamicsWs\Lumini.DataAccess.DynamicsWs.Contact.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DynamicsWs\Lumini.DataAccess.DynamicsWs.filtroBusqueda.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DynamicsWs\Lumini.DataAccess.DynamicsWs.Program.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DynamicsWs\Lumini.DataAccess.DynamicsWs.TipoCategoria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\iaesiebelapplication.disco" />
+    <None Include="Service References\Siebel_Ws\iaesiebelapplication.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Siebel_Ws\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Siebel_Ws\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.ADUSerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.ArrayOfFiltroBusqueda.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.ArrayOfString.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.ContactSiebel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.ProgramSiebel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Lumini.DataAccess.Siebel_Ws.TipoCategoria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Siebel_Ws\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DynamicsWs\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DynamicsWs\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DynamicsWs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SiplacWs\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SiplacWs\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SiplacWs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMProgramaWs\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMProgramaWs\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMProgramaWs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMMateriaWs\interfacematerias.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMMateriaWs\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMMateriaWs\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMMateriaWs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessEntities\BusinessEntities.csproj">
+      <Project>{DD962FD0-04A9-41C1-922E-F1EE4291598C}</Project>
+      <Name>BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{E617B112-2D90-4374-9783-71D9E9EE5E1C}</Project>
+      <Name>Common</Name>
+      <Private>True</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PAC_Ws\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PAC_Ws\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PAC_Ws\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMProgramaWs\interfacecv.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\InterfaceCRMWs\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\InterfaceCRMWs\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\InterfaceCRMWs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\InterfaceCRMWs\interfaceCRM1.disco" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

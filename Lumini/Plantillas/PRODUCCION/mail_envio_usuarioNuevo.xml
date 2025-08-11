@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<mail>
+  <head> IAE – |Programa| – Acceso al Portal de Material Académico </head>
+	<body>
+  <![CDATA[ 
+
+<br/>
+<br/>
+<div style="font-family:Verdana;font-size:10pt;">
+Bienvenido al IAE Business School. Nos es muy grato saber que vas a formar parte del programa <b>|Programa|</b>, y para ello deberás acceder a tu material de estudio. <br /><br/>
+Te enviamos los datos necesarios para ingresar al Portal. Por favor verifica si el mismo contiene información importante que debas preparar antes de asistir a clases.<br /><br />
+A continuación encontrarás tu usuario y contraseña de acceso:<br />
+<ul>
+<li><b>Nombre de Usuario =</b> |Usuario|</li>
+<li><b>Contraseña =</b> |Password|</li>
+<li><b>Número de módulo =</b> |NumeroModulo|</li>
+<li><b>Fecha y hora de inicio del módulo = </b>|Fecha| |Hora| hs</li>
+</ul>
+<br />
+</div>
+<div style="border: 1px solid black; background:lightgray;font-style:Italic;font-family: 'Arial Narrow', Arial, sans-serif;font-size:9pt; padding: 5px">
+<b><u>Requisitos de Sistemas</u></b>
+<ul>
+<li><b>Usuario Mobile:</b> Android (Chrome), iOS (Safari)</li>
+<li><b>Usuario Windows:</b> Internet Explorer versión 9 o superior, Chrome.</li>
+<li><b>Usuario MAC:</b> Safari.</li>
+</ul>
+<b><u>NOTA</u>:</b> Para un mejor manejo y/o lectura del material, deberás utilizar Adobe Acrobat Reader.<br/>
+</div>
+<br/>
+<div style="font-family:Verdana;font-size:10pt;">
+Para ingresar al portal realiza un clic en el siguiente link: <a href="http://materialacademico.iae.edu.ar">http://materialacademico.iae.edu.ar</a>
+<br/>
+<br/>
+Si necesitás resetear tu contraseña hace clic <a href='https://recovery.iae.edu.ar'>acá</a>, por cualquier otra consulta ingresá al <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+Atentamente,
+<br/>
+La Dirección del Programa.
+<br/>
+<br/>
+</div>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana;">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+No responda a este mensaje ya que el remitente es una casilla automática.	
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+Prohibida la reproducción total o parcial sin previa autorización expresa de la institución. Todos los derechos reservados<br/>
+</div>
+<br/>
+<br/>
+
+
+<div style="font-family:Verdana;font-size:10pt;">
+Welcome to IAE Business School! We have been very pleased to learn that you will be joining our <b>|Programa|</b>, and, to that end, you will need to access your program materials. <br /><br/>
+Here are the instructions to log onto our Portal. Please check if it contains important information that you should review before attending your classes. <br /><br />
+These are your user name and password: <br />
+<ul>
+<li><b>User Name =</b> |Usuario|</li>
+<li><b>Password =</b> |Password|</li>
+<li><b>Module Number =</b> |NumeroModulo|</li>
+<li><b>Date and Time when Module starts = </b>|Fecha| |Hora| hs</li>
+</ul>
+<br />
+</div>
+<div style="border: 1px solid black; background:lightgray;font-style:Italic;font-family: 'Arial Narrow', Arial, sans-serif;font-size:9pt; padding: 5px">
+<b><u>System Requirements</u></b>
+<ul>
+<li><b>Mobile User:</b> Android (Chrome), iOS (Safari)</li>
+<li><b>Windows User:</b> Internet Explorer 9 or higher, Chrome.</li>
+<li><b>MAC User:</b> Safari.</li>
+</ul>
+<b><u>NOTE</u>:</b> For better material handling and/or reading, please use Adobe Acrobat Reader.<br/>
+</div>
+<br/>
+<div style="font-family:Verdana;font-size:10pt;">
+To access our portal, please click on the following link: <a href="http://materialacademico.iae.edu.ar">http://materialacademico.iae.edu.ar</a>
+<br/>
+<br/>
+If you need to reset your password, click <a href='https://recovery.iae.edu.ar'>here</a>.
+<br/>
+<br/>
+If you have any queries you can contact our Help Desk at <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+Kind regards,
+<br/>
+<br/>
+Program Heads
+<br/>
+<br/>
+</div>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana;">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+Please do not reply this email, as it has been sent from an automatic email address. 
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+This message cannot be reproduced totally or partially without written permission from IAE. All rights reserved.<br/>
+</div>
+<br/>
+<br/>
+
+]]></body>
+</mail>

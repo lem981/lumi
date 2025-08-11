@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetParticipanteByMatId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Materia" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Edicion" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetParticipanteByMatIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetParticipanteByMatIdResult" type="tns:ArrayOfParticipante" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfParticipante">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Participante" nillable="true" type="tns:Participante" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Participante">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="idSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="segundo_nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nacionalidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre_aula" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="tipo_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="numero_doc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMateriaByid">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idMateria" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMateriaByidResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMateriaByidResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ArrayOfParticipante" nillable="true" type="tns:ArrayOfParticipante" />
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetParticipanteByMatIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetParticipanteByMatId" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipanteByMatIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetParticipanteByMatIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMateriaByid" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMateriaByidResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipanteByMatIdHttpGetIn">
+    <wsdl:part name="Materia" type="s:string" />
+    <wsdl:part name="Edicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipanteByMatIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipante" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidHttpGetIn">
+    <wsdl:part name="idMateria" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipanteByMatIdHttpPostIn">
+    <wsdl:part name="Materia" type="s:string" />
+    <wsdl:part name="Edicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipanteByMatIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipante" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidHttpPostIn">
+    <wsdl:part name="idMateria" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriaByidHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="InterfaceMateriasSoap">
+    <wsdl:operation name="GetParticipanteByMatId">
+      <wsdl:input message="tns:GetParticipanteByMatIdSoapIn" />
+      <wsdl:output message="tns:GetParticipanteByMatIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <wsdl:input message="tns:GetMateriaByidSoapIn" />
+      <wsdl:output message="tns:GetMateriaByidSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceMateriasHttpGet">
+    <wsdl:operation name="GetParticipanteByMatId">
+      <wsdl:input message="tns:GetParticipanteByMatIdHttpGetIn" />
+      <wsdl:output message="tns:GetParticipanteByMatIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <wsdl:input message="tns:GetMateriaByidHttpGetIn" />
+      <wsdl:output message="tns:GetMateriaByidHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceMateriasHttpPost">
+    <wsdl:operation name="GetParticipanteByMatId">
+      <wsdl:input message="tns:GetParticipanteByMatIdHttpPostIn" />
+      <wsdl:output message="tns:GetParticipanteByMatIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <wsdl:input message="tns:GetMateriaByidHttpPostIn" />
+      <wsdl:output message="tns:GetMateriaByidHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="InterfaceMateriasSoap" type="tns:InterfaceMateriasSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetParticipanteByMatId">
+      <soap:operation soapAction="http://tempuri.org/GetParticipanteByMatId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <soap:operation soapAction="http://tempuri.org/GetMateriaByid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceMateriasSoap12" type="tns:InterfaceMateriasSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetParticipanteByMatId">
+      <soap12:operation soapAction="http://tempuri.org/GetParticipanteByMatId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <soap12:operation soapAction="http://tempuri.org/GetMateriaByid" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceMateriasHttpGet" type="tns:InterfaceMateriasHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetParticipanteByMatId">
+      <http:operation location="/GetParticipanteByMatId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <http:operation location="/GetMateriaByid" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceMateriasHttpPost" type="tns:InterfaceMateriasHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetParticipanteByMatId">
+      <http:operation location="/GetParticipanteByMatId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriaByid">
+      <http:operation location="/GetMateriaByid" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InterfaceMaterias">
+    <wsdl:port name="InterfaceMateriasSoap" binding="tns:InterfaceMateriasSoap">
+      <soap:address location="http://10.80.200.30:4545/interfacematerias.ASMX" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceMateriasSoap12" binding="tns:InterfaceMateriasSoap12">
+      <soap12:address location="http://10.80.200.30:4545/interfacematerias.ASMX" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceMateriasHttpGet" binding="tns:InterfaceMateriasHttpGet">
+      <http:address location="http://10.80.200.30:4545/interfacematerias.ASMX" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceMateriasHttpPost" binding="tns:InterfaceMateriasHttpPost">
+      <http:address location="http://10.80.200.30:4545/interfacematerias.ASMX" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

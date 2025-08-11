@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>Novedades</title>
+
+    <meta content="text/html; charset=unicode" http-equiv="Content-Type"/>
+    <style type="text/css">
+
+.materialAcademico {
+	MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px
+}
+.tit_secciones {
+	    padding: 4px;
+        TEXT-ALIGN: left;     TEXT-TRANSFORM: uppercase !important;     BACKGROUND-COLOR: #ede8dc !important;
+<<<<<<< HEAD
+        WIDTH: 100%;     FONT-FAMILY: Arial, Helvetica, sans-serif !important;     HEIGHT: 2em !important;     COLOR: #003772 !important;     FONT-SIZE: 12px !important;     FONT-WEIGHT: bold;
+        }
+.material_area {
+	TEXT-ALIGN: left !important; FONT-FAMILY: Tahoma !important; COLOR: #a2a2a2 !important; FONT-SIZE: 11px !important; VERTICAL-ALIGN: middle !important; PADDING-TOP: 10px
+}
+A.autores:link {
+	FONT-STYLE: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:visited {
+	FONT-STYLE: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+
+SPAN.autores {
+FONT-STYLE: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:active {
+	FONT-STYLE: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:hover {
+	FONT-STYLE: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: underline !important
+}
+SPAN.titulo {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:link {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:visited {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:active {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:hover {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 13px !important; TEXT-DECORATION: underline
+=======
+        WIDTH: 100%;     FONT-FAMILY: Arial, Helvetica, sans-serif !important;     HEIGHT: 2em !important;     COLOR: #003772 !important;     FONT-SIZC: 12px !important;     FONT-WEIGHT: bold;
+        }
+.material_area {
+	TEXT-ALIGN: left !important; FONT-FAMILY: Tahoma !important; COLOR: #a2a2a2 !important; FONT-SIZC: 11px !important; VERTICAL-ALIGN: middle !important; PADDING-TOP: 10px
+}
+A.autores:link {
+	FONT-STYLC: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:visited {
+	FONT-STYLC: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+
+SPAN.autores {
+FONT-STYLC: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:active {
+	FONT-STYLC: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: none !important
+}
+A.autores:hover {
+	FONT-STYLC: italic !important; FONT-FAMILY: Tahoma !important; MARGIN-BOTTOM: 2px !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; FONT-WEIGHT: bold !important; TEXT-DECORATION: underline !important
+}
+SPAN.titulo {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:link {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:visited {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:active {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 13px !important; TEXT-DECORATION: none
+}
+A.titulo:hover {
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 13px !important; TEXT-DECORATION: underline
+>>>>>>> fe04b76baf65f3d6cf42bcf657043aa62f27454a
+}
+.materialAcademico .abstracto {
+	PADDING-BOTTOM: 4px !important; PADDING-TOP: 4px !important
+}
+.abstract {
+<<<<<<< HEAD
+	FONT-FAMILY: Tahoma !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; TEXT-DECORATION: none !important
+}
+A.abstract:link {
+	FONT-FAMILY: Tahoma !important; COLOR: #505d65 !important; FONT-SIZE: 11px !important; TEXT-DECORATION: none !important
+=======
+	FONT-FAMILY: Tahoma !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; TEXT-DECORATION: none !important
+}
+A.abstract:link {
+	FONT-FAMILY: Tahoma !important; COLOR: #505d65 !important; FONT-SIZC: 11px !important; TEXT-DECORATION: none !important
+>>>>>>> fe04b76baf65f3d6cf42bcf657043aa62f27454a
+}
+.materialAcademico .otros-datos {
+	PADDING-BOTTOM: 4px !important; PADDING-TOP: 4px !important
+}
+.otros-datos {
+<<<<<<< HEAD
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZE: 12px !important
+=======
+	FONT-FAMILY: Tahoma !important; COLOR: #a12647 !important; FONT-SIZC: 12px !important
+>>>>>>> fe04b76baf65f3d6cf42bcf657043aa62f27454a
+}
+.carrito {
+	TEXT-ALIGN: left; BACKGROUND-COLOR: #f3efe5; PADDING-LEFT: 4px; WIDTH: 100%; PADDING-RIGHT: 4px; HEIGHT: 23px; VERTICAL-ALIGN: middle
+}
+.codigo {
+<<<<<<< HEAD
+TEXT-ALIGN: center; TEXT-TRANSFORM: uppercase !important; FONT-FAMILY: Tahoma !important; HEIGHT: 100%; COLOR: #a12647 !important; FONT-SIZE: 10px !important; VERTICAL-ALIGN: middle
+        }
+.final_materialAcademico {
+	BACKGROUND-IMAGE: url('http://testpublishing.iae.edu.ar/PublishingImages/IAE/linea_punteada_gris.jpg'); 
+=======
+TEXT-ALIGN: center; TEXT-TRANSFORM: uppercase !important; FONT-FAMILY: Tahoma !important; HEIGHT: 100%; COLOR: #a12647 !important; FONT-SIZC: 10px !important; VERTICAL-ALIGN: middle
+        }
+.final_materialAcademico {
+	BACKGROUND-IMAGC: url('http://testpublishing.iae.edu.ar/PublishingImages/IAE/linea_punteada_gris.jpg'); 
+>>>>>>> fe04b76baf65f3d6cf42bcf657043aa62f27454a
+BACKGROUND-REPEAT: repeat-x; BACKGROUND-POSITION: left center; HEIGHT: 10px
+        }
+.final_materialAcademico TD {
+	MARGIN: 10px
+}
+.pagination {
+	PADDING-BOTTOM: 5px; PADDING-LEFT: 5px; PADDING-RIGHT: 5px; PADDING-TOP: 5px
+}
+.pagination DIV TABLE TR TD {
+	PADDING-RIGHT: 4px
+}
+.gris11 {
+	 
+}
+SELECT {
+	    border: 1px solid #aab4b4;
+<<<<<<< HEAD
+            COLOR: #505d65;     FONT-SIZE: 14px;
+        }
+SELECT {
+	FONT-FAMILY: Verdana,sans-serif; FONT-SIZE: 8pt
+=======
+            COLOR: #505d65;     FONT-SIZC: 14px;
+        }
+SELECT {
+	FONT-FAMILY: Verdana,sans-serif; FONT-SIZC: 8pt
+>>>>>>> fe04b76baf65f3d6cf42bcf657043aa62f27454a
+}
+    </style>
+    <meta name="generator" content="CoffeeCup HTML Editor (www.coffeecup.com)"/>
+  </head>
+  <body>
+    <table class="materialAcademico" cellspacing="0" cellpadding="0" width="700" align="center">
+      <tbody>
+        <tr>
+          <td colspan="2">
+            <img src="http://10.80.200.103:8084/decidir/app_themes/Decidir_themes/imagenes/Header.jpg" onclick="window.open('http://publishing.iae.edu.ar','mywindow','width=800,height=600,scrollbars=yes,resizable=yes')" /></a></td>
+        </tr>
+        <tr>
+          <td class="tit_secciones" colspan="2">
+            <span id="ctl00_ctl14_g_a33a187f_b2a3_425b_98c9_a011de9bf7ec_ctl00_lblTitulo">&nbsp;Estimado/a:</span> </td>
+        </tr>
+        <tr>
+          <td width="850">
+            <table style="TEXT-ALIGN: left; WIDTH: 100%" cellspacing="0" cellpadding="0">
+              <tbody>
+                <tr>
+                  <td>
+                    <table cellspacing="0" cellpadding="0" WIDTH="100%">
+                      <tbody>
+                        <tr>
+                          <td class="abstracto">
+                              <div style="TEXT-ALIGN: left; PADDING-BOTTOM: 0px; TEXT-INDENT: 0px; MARGIN: 0px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; OVERFLOW: hidden; PADDING-TOP: 0px" class="abstract">
+                                  <table style="BACKGROUND-COLOR: #ffffff" border="0" cellspacing="2" cellpadding="2" width="298" height="25">
+                                    <tbody>
+                                      <tr align="right" valign="top">
+                                        <td style="valign:top;">
+                                          <p align="right">
+                                            <font size="2">
+                                              <font color="#505d65">
+                                                <strong>Usuario</strong>:</font> </font>
+                                          </p>
+                                        </td>
+                                        <td align="left" style="valign:top;">
+                                          <p align="left">
+                                            <font size="2">
+                                              <font color="#505d65">
+                                                <strong>{user}</strong></font> </font>
+                                        </td>
+                                      </tr>
+                                      <tr valign="top">
+                                        <td align="right" style="valign:top;">
+                                          <p >
+                                            <font size="2">
+                                              <font color="#505d65">
+                                                <strong>Password</strong>:</font> </font>
+                                          </p>
+                                        </td>
+                                        <td align="left" style="valign:top;">
+                                           <p align="left" >
+                                            <font size="2">
+                                              <font color="#505d65">
+                                                <strong>{pass}</strong></font> </font>
+                                          </p>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </font>
+                            <font size="2"></font>
+                          </td>
+                        </tr>
+                        <tr></tr>
+                        <tr>
+                          <td class="otros-datos">                            
+                              <br/>
+                              <br/>
+                              <font color="#505d65">
+                                <font size="2">
+                                  <span style="FONT-FAMILY: ">Ante cualquier duda o inconveniente, por favor, contáctese con nuestro servicio de Help-Desk.</span> </font>
+                              </font>
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div style="TEXT-ALIGN: left; PADDING-BOTTOM: 0px; TEXT-INDENT: 0px; MARGIN: 0px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; PADDING-TOP: 0px" align="left">
+                      <font color="#505d65" size="2" face="Tahoma">
+                        <table border="0">
+                          <tbody>
+                            <tr>
+                              <td width="584"></td>
+                              <td>
+                                <p><font color="#505d65" size="2" face="Tahoma"><a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a><br/></font> </p>
+                              </td><!-- Col 2 --></tr>
+                          </tbody>
+                        </table>
+                        <br/>
+                      </font>
+                      <a></a>
+                    </div>
+                    <a></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="WIDTH: 85%" class="carrito" width="850">            
+              <table class="Mg_t_14" border="0" cellspacing="1" cellpadding="1" width="778">
+                <tbody>
+					<tr>
+						<td>
+						<font size="2">
+							<font face="Tahoma">
+								<font color="#000000">
+								<strong>Direcci&oacute;n de Publishing</strong> -&nbsp;IAE Business School<br/></font>
+						</font>
+						</td>
+					</tr>
+					<tr>
+						<td class="Footer-Direccion" width="650" align="left">
+						  <font size="1" face="Tahoma">Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina. Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050</font> </td>
+					</tr>
+					<tr>
+						<td class="Footer-Direccion" width="650" align="left">
+						  <font size="1" face="Tahoma">Prohibida la reproducci&oacute;n total o parcial sin previa autorizaci&oacute;n expresa de la instituci&oacute;n. Todos los derechos reservados.</font> </td>
+					 </tr>
+                </tbody>
+              </table>
+            </font>
+          </td>
+          <td style="WIDTH: 15%" class="codigo">&nbsp;</td>
+        </tr>
+        <tr class="final_materialAcademico">
+          <td colspan="2"></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

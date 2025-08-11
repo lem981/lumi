@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="73fe5bfe-0185-47b1-ab47-4a30f9c85b66" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.80.200.25:8091/serviciospac.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ServiciosPAC.xsd" MetadataType="Schema" ID="afbd5be3-1e14-4f7e-87d4-eef821c411b2" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd0" />
+    <MetadataFile FileName="ServiciosPAC1.xsd" MetadataType="Schema" ID="bdbfd7e1-5087-41a8-93dd-c4916355b656" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd6" />
+    <MetadataFile FileName="ServiciosPAC2.xsd" MetadataType="Schema" ID="9787323f-9ebf-4592-97e3-6bc6c9579c9f" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd1" />
+    <MetadataFile FileName="ServiciosPAC3.xsd" MetadataType="Schema" ID="c6423058-4296-4135-8ffc-93aa6f8840d7" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd5" />
+    <MetadataFile FileName="ServiciosWeb.wsdl" MetadataType="Wsdl" ID="9af175f7-69b4-4460-9899-28e183b525f0" SourceId="1" SourceUrl="http://10.80.200.25:8091/serviciospac.svc?wsdl" />
+    <MetadataFile FileName="ServiciosPAC4.xsd" MetadataType="Schema" ID="f6171f8a-a16a-42fe-8afe-67d0d72b3dec" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd2" />
+    <MetadataFile FileName="ServiciosPAC5.xsd" MetadataType="Schema" ID="aecb768b-5108-4b12-989c-ffea83515626" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd4" />
+    <MetadataFile FileName="ServiciosPAC6.xsd" MetadataType="Schema" ID="aa10efd5-13d0-44ed-aa01-5c0f25fdffb6" SourceId="1" SourceUrl="http://srv-test-shp1.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

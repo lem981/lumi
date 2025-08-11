@@ -1,0 +1,94 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Contenedor.Master.cs"
+    Inherits="Lumini.Contenedor" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<%@ Register Src="Controles/CuadroMensaje.ascx" TagName="CuadroMensaje" TagPrefix="uc2" %>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+    <title>Lumini</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link href="Imagenes/plng.ico" rel="SHORTCUT ICON" />
+    <link href="App_Themes/Principal/default.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .style1
+        {
+            width: 112px;
+        }
+        .style2
+        {
+            width: 719px;
+        }
+    </style>
+    <script type="text/javascript">
+        function unLoadRefresh() {
+            try
+            {
+                PageMethods.pageRefreshUnLoad();
+            }
+            catch(_err)
+            {}
+            finally{}
+        }
+
+        function onLoadRefresh() {
+            try
+            {
+                PageMethods.pageRefreshOnLoad();           
+            }
+            catch(_err)
+            {}
+            finally{}
+        }
+    </script>
+</head>
+<body onbeforeunload="unLoadRefresh()" onunload="unLoadRefresh()" onload="onLoadRefresh()"  >
+    <form id="form1" runat="server" >        
+    <asp:ScriptManager ID="Scriptmanager1" runat="server" EnablePartialRendering="true" EnablePageMethods="true"
+        AsyncPostBackTimeout="1000000">
+    </asp:ScriptManager>
+    <div class="navegacionTop" runat="server" id="div_master">
+        <table id="tablaMenu" border="0" cellpadding="0" align="center" cellspacing="0" style="width: 900px;">
+            <tr valign="bottom">
+                <td valign="bottom" width="93px">
+                    <img alt="" class="imgLogo" height="90" width="93" src="Imagenes/logo_iae.jpg" />
+                </td>
+                <td align="center">
+                    <table border="0" cellpadding="0" cellspacing="0" align="center">
+                        <tr>
+                            <td>
+                                <telerik:RadMenu ID="MenuPrincipal" CssClass="top_link" runat="server" Skin="Default">
+                                </telerik:RadMenu>                            
+                            </td>
+                        </tr>
+                    </table>
+
+                </td>
+                <td style="width:90px;">
+                    <img alt="" class="imgLogo" height="90" width="93" src="Imagenes/logoLumini.jpg" />
+                </td>
+            </tr>
+            <tr>
+                <td align="right" style="width:93px;" valign="top">
+                    <img alt="Universidad Austral" height="20" width="93" src="Imagenes/logo_ua2.jpg" />
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td align="right" style="width:90px;">
+                    <asp:Label ID="username" runat="server" CssClass="txtUserName"></asp:Label>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div>
+        <asp:ContentPlaceHolder ID="body" runat="server">
+        </asp:ContentPlaceHolder>
+        <uc2:CuadroMensaje ID="CuadroMensaje1" runat="server" />
+    </div>
+    </form>
+</body>
+</html>

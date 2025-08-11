@@ -1,0 +1,368 @@
+﻿@model FrontEnd.Models.HomeViewModel
+@using FrontEnd.Entities;
+@using System.Web;
+@using Resources;
+@{
+    var culture = System.Threading.Thread.CurrentThread.CurrentUICulture;
+}
+
+<!--<button id="mibotonprueba" onclick='javascript:printpage()'>IMPRIMO</button>-->
+<div class="row rowGridTop darkOpacity">
+    <div class="col-xs-6 linkDescargaTop" style="width:40%;">
+        @{  
+            var ClientIp = Request.ServerVariables["REMOTE_ADDR"].ToString();
+            string linkEnvio = string.Empty;
+
+            if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+            {
+                linkEnvio = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("Envio", "Descarga", new { linkParams = Model.LinkEnvio, idModulo = System.Convert.ToInt32(Model.ModuloId) });
+            }
+            else
+            {
+                linkEnvio = Url.Action("Envio", "Descarga", new { linkParams = Model.LinkEnvio, idModulo = System.Convert.ToInt32(Model.ModuloId) });
+            }
+            
+           var tienePeso = false;
+           foreach (var bloqueNombre in Model.BloquesListado)
+           {
+               if (bloqueNombre.CantidadMateriales > 0 && tienePeso == false)
+               {
+                   var pesoBloqueString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(bloqueNombre.PesoTotal) / 1024) / 1024) * 100)) / 100);
+                   if (bloqueNombre.PesoTotal > 0)
+                   {
+                       if (pesoBloqueString == "0,00") 
+                       { 
+                           pesoBloqueString = "0,01";
+                           tienePeso = true;
+                       }
+                   }
+               }
+           }
+            
+            if ((Model.PesoEnvio == "0,00" || Model.PesoEnvio == "0.00") && tienePeso == true)
+            { 
+                @Resources.DescargarTitulo<label style="margin-left: 15px; font-size: 85%;">0,01 MB</label>
+            <a class="descargaTopBtn" title="@Resources.DescargarMateriales" href="@linkEnvio" style="margin-left:5px;">
+                <img src="/Images/descargas-2.png" alt="" />
+            </a>  
+            }
+            else if (Model.PesoEnvio != "0,00" && Model.PesoEnvio != "0.00")
+            {
+                @Resources.DescargarTitulo<label style="margin-left: 15px; font-size: 85%;">@Model.PesoEnvio MB</label>
+             <a class="descargaTopBtn" title="@Resources.DescargarMateriales" href="@linkEnvio" style="margin-left:5px;">
+                <img src="/Images/descargas-2.png" alt="" />
+            </a>  
+            }      
+        }
+        @{ var linkDescargaPDF = Url.Action("GenerarPDF", "Home");       
+        }
+            <a class="linkCaso" title="@Resources.TooltipPDF" target="_blank" href="@linkDescargaPDF";>
+                <img alt="" src="/Images/icoGenerarPDF.png" style="margin-left: 10px; margin-right: 10px; margin-bottom: 5px;" />
+            </a>
+        @if (!Model.FechaListado.Equals(DateTime.MinValue))
+        {
+            <a class="volverBtn" onclick="mostrarCronograma('/Home/BindGrid','@Model.FechaListado')" style="margin-left:5px;">
+                <img src="/Images/Back.png" alt="" />
+            </a>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(Model.LinkOneDrive))
+    {
+        <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px;
+            width: 13%">
+            <img alt="" src="/Images/img_cloud.png" class="imgFooter" /><a class="linkCaso" target="_blank" href="@Model.LinkOneDrive">@Resources.LinkOneDrive</a>
+        </div>
+        <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px; width: 23%">
+            |<img alt="" src="/Images/info-general.png" class="imgFooter" style="margin-left: 10px; margin-right: 10px;" /><a class="linkCaso" target="_blank" href="@Url.Action("MaterialExtracurricular", "Descarga", new { linkParams = Model.LinkMaterialExtracurricular })">@Resources.PresentacionPrograma</a>
+        </div>            
+    }
+    else
+    { 
+        <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px; width: 37%">
+            |<img alt="" src="/Images/info-general.png" class="imgFooter" style="margin-left: 10px; margin-right: 10px;" /><a class="linkCaso" target="_blank" href="@Url.Action("MaterialExtracurricular", "Descarga", new { linkParams = Model.LinkMaterialExtracurricular })">@Resources.PresentacionPrograma</a>
+        </div>     
+    }
+
+    <div class="col-xs-3" style="padding-top: 10px; width: 22%; padding-left: 0px; text-align: right;
+        float: right;">
+        |<img src="/Images/icoEstudiarCaso.png" style="margin-left: 10px; margin-right: 10px;
+                margin-bottom: 5px;" /><a class="linkCaso" target="_blank" href="@Resources.LinkEnlaceCaso">@Resources.LinkCaso
+                </a>
+    </div>
+</div>
+@{
+    var groupbyFecha = Model.BloquesListado.OrderBy(b => b.Fecha).ThenBy(b => b.Turno).GroupBy(bl => bl.Fecha);
+}
+@foreach (var bf in groupbyFecha)
+{
+
+    <div class="row" style="margin-bottom: 4px; margin-left: 0px; margin-right: 0px">
+        @foreach (var bloque in bf)
+        {
+
+            <div class="row mainRowListado">
+                <div class="container2">
+                    <div class="container1">
+                        <div class="col-xs-3 listadoBloqueCell">
+                            @if (bloque.GestionDeCambioPendiente || bloque.GestionDeCambioBloquePendiente)
+                            {
+                                <div class="gdcListado">
+                                    <img id="gdcImage" src="/Images/gdcListado.PNG" style="width: 100%; height: 100%;"
+                                        alt="" title="@Resources.TooltipGDC" />
+                                </div>
+                            }
+                            <div class="tituloListado">
+                                <label>@bloque.Materia</label><br />
+                                <label style="font-weight: normal !important">@bloque.Titulo</label><br />
+                            </div>
+                            <div class="fechaListado">
+                                @{
+
+                                    var fecha = String.Empty;
+                                    if (culture.Name.Contains("es"))
+                                    {
+                                        fecha = culture.TextInfo.ToTitleCase(bloque.Fecha.ToString("dddd d/MM"));
+
+                                    }
+                                    else
+                                    {
+                                        fecha = culture.TextInfo.ToTitleCase(bloque.Fecha.ToString("dddd MM/d"));
+                                    }
+                                }
+                                @if (bloque.ModificacionesBloque.Any(m => m.TipoCambio.Equals(ModificacionBloqueFrontEnd.TipoCambioEnum.Horario)))
+                                {
+                                    <div class="col-xs-5" style="padding-left: 0px; padding-right: 0px;">
+                                        @fecha
+                                        <br />
+                                        @bloque.Horario
+                                    </div>
+                                    <div class="col-xs-5" style="padding-left: 0px; height: 100%">
+                                        <img src="/Images/warning.png" style="width: 20px; height: 20px; margin-top: 10px"
+                                            alt="" title="Cambio de Horario" />
+                                    </div>
+                                }
+                                else
+                                {
+                                    @fecha
+                                    <br />
+                                    @bloque.Horario
+                                }
+                            </div>
+                            @if (bloque.Profesores.Count > 0)
+                            {
+                                <div class="profesoresListado">
+                                    @{
+                                        var profesores = bloque.Profesores.OrderBy(prof => prof.Apellido).ThenBy(prof => prof.FechaAlta).GroupBy(pr => new { pr.Nombre, pr.Apellido, pr.Titulo }).Select(g => g.First());
+                                        foreach (var p in profesores.Take(5))
+                                        {
+                                            var urlProfesor = (culture.Name.Contains("es")) ? p.UrlCVEs : p.UrlCVEn;
+                                            if (p.Dedicacion.Trim().ToLower().Equals("full time") || p.Dedicacion.Trim().ToLower().Equals("part time"))
+                                            {
+                                        <label><a href="@urlProfesor" target="_blank">@p.Titulo @p.Nombre @p.Apellido</a>
+                                        </label>                                                                                   
+                                            }
+                                            else
+                                            {
+                                                //se elimina el Link al CV en el caso de los Profesores Invitados.
+                                            <label>@p.Titulo @p.Nombre @p.Apellido</label> 
+                                            }
+                                            if (p.EsNuevo)
+                                            {
+                                        <img src="/Images/warning.png" style="width: 12px; height: 12px;" alt="" title="Cambio de Profesor" />
+                                            }<br />
+                                        }
+                                    }
+                                    @if (profesores.Count() > 5)
+                                    {
+                                        <label>
+                                            ...</label>
+                                    }
+                                </div>
+                                        }
+                            <div class="aulaListado">
+                                @{
+                                    var aula = String.Empty;
+                                    if (culture.Name.Contains("es"))
+                                    {
+                                        aula = bloque.Aula.Replace("EDIFICIO", "EDIF.").Trim();
+                                    }
+                                    else
+                                    {
+                                        aula = bloque.Aula.Replace("EDIFICIO", "Building: ").Replace("AULA", "Room");
+                                    }
+                                }
+                                @aula
+                                @if (bloque.ModificacionesBloque.Any(m => m.TipoCambio.Equals(ModificacionBloqueFrontEnd.TipoCambioEnum.Aula)))
+                                {
+                                    <img src="/Images/warning.png" style="width: 14px; height: 14px;" alt="" title="Cambio de Aula" />
+                                }
+                            </div>
+                            <div class="equipoListado">
+                                @{
+                                    var equipo = String.Empty;
+                                    if (!String.IsNullOrEmpty(bloque.Equipo) && bloque.Equipo != "[]")
+                                    {
+                                        if (culture.Name.Contains("es"))
+                                        {
+                                            equipo = "Equipos Presenciales: " + String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                        }
+                                        else
+                                        {
+                                            equipo = "Teams: " + String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                        }
+                                    }
+                                }
+                                @equipo
+                                
+                            </div>
+                        </div>
+                        <div class="col-xs-8 materialesCell">
+                            <table style="width: 100%">
+                                @if (bloque.CantidadMateriales > 0)
+                                {
+                                    var pesoBloqueString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(bloque.PesoTotal) / 1024) / 1024) * 100)) / 100);
+
+                                    if (bloque.PesoTotal > 0)
+                                    {
+                                        <tr class="headerRowListado">
+                                            <td colspan="3" style="">
+                                                @Resources.DescargarMateriales
+                                            </td>
+                                            <td colspan="2" style="text-align: right;">
+                                                @if (pesoBloqueString == "0,00")
+                                                { pesoBloqueString = "0,01"; }
+                                                @pesoBloqueString MB
+                                            </td>
+                                            <td style="text-align: center; padding-right: 10px;">
+                                                @{ 
+                                                string linkBloque = string.Empty;
+
+                                                if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+                                                {
+                                                    linkBloque = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("Bloque", "Descarga", new { linkParams = bloque.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, idBloque = bloque.IdBloque, materia = bloque.Materia, horario = bloque.Horario });
+                                                }
+                                                else
+                                                {
+                                                    linkBloque = Url.Action("Bloque", "Descarga", new { linkParams = bloque.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, idBloque = bloque.IdBloque, materia = bloque.Materia, horario = bloque.Horario });
+                                                }
+                                                }
+                                                <a class="" href="@linkBloque">
+                                                    <img src="/Images/descargas-2.png" alt="" />
+                                                </a>                                                
+                                            </td>
+                                        </tr>                                        
+                                    }
+
+                                }
+                                @foreach (var a in bloque.Actividades)
+                                {
+                                    
+                                    <tr class="actividadRow">
+                                        <td style="padding-left: 5px; width: 16.8%;" colspan="2">@a.Horario
+                                        </td>
+                                        <td colspan="4">@a.Titulo&nbsp&nbsp
+                                            @if (a.EsNueva)
+                                            {
+                                                <img src="/Images/warning.png" style="width: 14px; height: 14px; margin-bottom: 3px;"
+                                                    alt="ModificacionActividad" title="@Resources.CambioActividades" />
+                                            }
+                                        </td>
+                                    </tr>
+                                            foreach (var m in a.Materiales)
+                                            {
+                                    <tr class="materialRow materialExistente">
+                                        <td style="width: 18%; padding-left: 5px;">
+                                            @m.Tipo:
+                                        </td>
+                                        <td style="width: 5%; text-align: center;">
+                                            @if (m.GestionDeCambioPendiente)
+                                            {
+                                                <img src="/Images/warning.png" style="width: 14px; height: 14px; margin-bottom: 3px;"
+                                                    alt="ModificacionMaterial" title="@Resources.MaterialNuevo" />
+                                            }
+                                        </td>
+                                        <td style="font-style: italic; width: 20%;">
+                                            @m.Codigo
+                                        </td>
+                                        <td style="font-weight: bold; width: 50%;">
+                                            @{
+                                            var comentario = string.IsNullOrEmpty(m.Comentario) ? string.Empty : " (" + m.Comentario + ")";
+                                            var tituloMaterial = m.EnCarpeta ? m.Titulo : m.Titulo + " " + @Resources.ComentarioEnCarpeta;
+
+                                            tituloMaterial = tituloMaterial + comentario;
+                                            }
+
+                                            @if (!m.EnCarpeta)
+                                            {
+                                                <label>@tituloMaterial</label>
+                                            }
+                                            else
+                                            {
+
+                                                if (String.IsNullOrEmpty(m.LinkSingleClick))
+                                                {
+                                                    string linkMaterial = string.Empty;
+                                                    DateTime? fechagrilla = DateTime.MinValue;
+
+                                                    if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+                                                    {
+                                                        linkMaterial = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("Material", "Descarga", new { linkParams = m.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, fechaGrilla = fechagrilla, idBloque = bloque.IdBloque, idMaterial = m.IdMaterial, codigoMaterial = m.Codigo, tituloMaterial = m.Titulo });
+                                                    }
+                                                    else
+                                                    {
+                                                        linkMaterial = Url.Action("Material", "Descarga", new { linkParams = m.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, fechaGrilla = fechagrilla, idBloque = bloque.IdBloque, idMaterial = m.IdMaterial, codigoMaterial = m.Codigo, tituloMaterial = m.Titulo });
+                                                    }
+
+                                                    <a href="@linkMaterial" target="_blank">@tituloMaterial</a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@m.LinkSingleClick" target="_blank">@tituloMaterial</a>
+                                                }
+                                            }
+                                        </td>
+                                        <td style="font-weight: bold; width: 50%;">
+                                            @{var pesoMaterialString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(m.Peso) / 1024) / 1024) * 100)) / 100);
+                                            }
+                                            @if (m.Peso > 0 && pesoMaterialString == "0,00") { pesoMaterialString = "0,01"; }
+                                            @if (m.EnCarpeta == true)
+                                            {
+                                                var lblPeso = pesoMaterialString + " MB";
+                                            @lblPeso
+                                            } 
+                                        </td>
+                                        <td style="text-align: right; width: 10%">
+                                            @{ 
+                                            string linkMaterialZip = string.Empty;
+                                            DateTime? fechagrid = DateTime.MinValue;
+
+                                            if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+                                            {
+                                                linkMaterialZip = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("MaterialZip", "Descarga", new { linkParams = m.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, fechaGrilla = fechagrid, idBloque = bloque.IdBloque, idMaterial = m.IdMaterial, codigoMaterial = m.Codigo, tituloMaterial = m.Titulo });
+                                            }
+                                            else
+                                            {
+                                                linkMaterialZip = Url.Action("MaterialZip", "Descarga", new { linkParams = m.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, fechaGrilla = fechagrid, idBloque = bloque.IdBloque, idMaterial = m.IdMaterial, codigoMaterial = m.Codigo, tituloMaterial = m.Titulo });
+                                            }
+                                            }
+                                            @if (m.EnCarpeta)
+                                            {
+                                                <a class="" href="@linkMaterialZip">
+                                                    <img src="/Images/descargas-2.png" alt="" />
+                                                </a>
+                                            }
+                                        </td>
+                                    </tr>
+                                        
+                                            }
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        }
+    </div>  
+
+}

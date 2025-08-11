@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="b7fe6a26-3323-4624-8fa1-cf45a047e2f6" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.80.200.25:1650/CampusWebService.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="CampusWebService.xsd" MetadataType="Schema" ID="d68e5265-1c09-4796-8b84-75f837e92a08" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CampusWebService1.xsd" MetadataType="Schema" ID="b84d5870-95a7-493e-aeaa-dd004dea7800" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd7" />
+    <MetadataFile FileName="CampusWebService2.xsd" MetadataType="Schema" ID="b0ed6108-dc39-4dd6-a239-3b9275b87267" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd4" />
+    <MetadataFile FileName="CampusWebService.wsdl" MetadataType="Wsdl" ID="efce59b5-8451-464f-8b12-44c68e15a20d" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?wsdl" />
+    <MetadataFile FileName="CampusWebService3.xsd" MetadataType="Schema" ID="12ed6eae-ae6b-4253-bd36-26e4757bb871" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd5" />
+    <MetadataFile FileName="CampusWebService4.xsd" MetadataType="Schema" ID="c73811f3-8d6b-4b82-99d8-14d1517de879" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CampusWebService5.xsd" MetadataType="Schema" ID="da691a4f-c3f9-4d0c-8865-5b0e6d45606d" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd8" />
+    <MetadataFile FileName="CampusWebService6.xsd" MetadataType="Schema" ID="3312cdf7-11ae-4fe9-a23e-010ef315d948" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CampusWebService7.xsd" MetadataType="Schema" ID="91f2196a-36f4-43be-a0de-d8c3444e23ce" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd6" />
+    <MetadataFile FileName="CampusWebService8.xsd" MetadataType="Schema" ID="43c54d58-6b9d-42b0-a48c-b6c80bc8c04a" SourceId="1" SourceUrl="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

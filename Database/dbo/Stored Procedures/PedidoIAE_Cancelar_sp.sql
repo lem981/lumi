@@ -1,0 +1,9 @@
+﻿CREATE PROCEDURE dbo.PedidoIAE_Cancelar_sp
+@idPedidoIAEP int
+AS
+BEGIN TRANSACTION
+	DELETE PedidoIAEP_Detalle WHERE id_PedidoIAEPublishing = @idPedidoIAEP
+	DELETE PedidoIAEPublishing WHERE id = @idPedidoIAEP
+IF(@@ERROR > 0)
+	ROLLBACK TRANSACTION
+COMMIT TRANSACTION

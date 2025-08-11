@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="Lumini.wcf.MaterialAcademico.Service1" CodeBehind="MaterialAcademico.svc.cs" %>

@@ -1,0 +1,731 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{0b8c82cb-616e-452b-95c8-48e79bd6a2ca}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql100DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Database</RootNamespace>
+    <AssemblyName>Database</AssemblyName>
+    <ModelCollation>1033,CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <DefaultCollation>Latin1_General_CI_AI</DefaultCollation>
+    <IsChangeTrackingOn>False</IsChangeTrackingOn>
+    <IsChangeTrackingAutoCleanupOn>True</IsChangeTrackingAutoCleanupOn>
+    <ChangeTrackingRetentionPeriod>2</ChangeTrackingRetentionPeriod>
+    <ChangeTrackingRetentionUnit>Days</ChangeTrackingRetentionUnit>
+    <IsEncryptionOn>False</IsEncryptionOn>
+    <IsBrokerPriorityHonored>False</IsBrokerPriorityHonored>
+    <Trustworthy>False</Trustworthy>
+    <AutoUpdateStatisticsAsynchronously>False</AutoUpdateStatisticsAsynchronously>
+    <PageVerify>NONE</PageVerify>
+    <ServiceBrokerOption>DisableBroker</ServiceBrokerOption>
+    <DateCorrelationOptimizationOn>False</DateCorrelationOptimizationOn>
+    <Parameterization>SIMPLE</Parameterization>
+    <AllowSnapshotIsolation>False</AllowSnapshotIsolation>
+    <ReadCommittedSnapshot>False</ReadCommittedSnapshot>
+    <VardecimalStorageFormatOn>True</VardecimalStorageFormatOn>
+    <SupplementalLoggingOn>False</SupplementalLoggingOn>
+    <CompatibilityMode>100</CompatibilityMode>
+    <AnsiNullDefault>True</AnsiNullDefault>
+    <AnsiNulls>True</AnsiNulls>
+    <AnsiPadding>True</AnsiPadding>
+    <AnsiWarnings>True</AnsiWarnings>
+    <ArithAbort>True</ArithAbort>
+    <ConcatNullYieldsNull>True</ConcatNullYieldsNull>
+    <QuotedIdentifier>True</QuotedIdentifier>
+    <NumericRoundAbort>False</NumericRoundAbort>
+    <RecursiveTriggersEnabled>False</RecursiveTriggersEnabled>
+    <DatabaseChaining>False</DatabaseChaining>
+    <DatabaseState>ONLINE</DatabaseState>
+    <CloseCursorOnCommitEnabled>False</CloseCursorOnCommitEnabled>
+    <DefaultCursor>LOCAL</DefaultCursor>
+    <AutoClose>False</AutoClose>
+    <AutoCreateStatistics>True</AutoCreateStatistics>
+    <AutoShrink>False</AutoShrink>
+    <AutoUpdateStatistics>True</AutoUpdateStatistics>
+    <TornPageDetection>False</TornPageDetection>
+    <DatabaseAccess>MULTI_USER</DatabaseAccess>
+    <Recovery>FULL</Recovery>
+    <EnableFullTextSearch>True</EnableFullTextSearch>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
+    <ValidateCasingOnIdentifiers>False</ValidateCasingOnIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="dbo\Stored Procedures\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\TipoDocumento.sql" />
+    <Build Include="dbo\Tables\Envio_Estado.sql" />
+    <Build Include="dbo\Tables\Envio_GestionDeCambio.sql" />
+    <Build Include="dbo\Tables\Persona.sql" />
+    <Build Include="dbo\Tables\Origen.sql" />
+    <Build Include="dbo\Tables\Envio_ModificacionBloque.sql" />
+    <Build Include="dbo\Tables\Envio_MaterialCambio.sql" />
+    <Build Include="dbo\Tables\Envio_Destinatario_Notificacion.sql" />
+    <Build Include="dbo\Tables\Region.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Material_Adjunto.sql" />
+    <Build Include="dbo\Tables\Envio_Destinatario_GC_Notificacion.sql" />
+    <Build Include="dbo\Tables\Pais.sql" />
+    <Build Include="dbo\Tables\TipoTituloAplicacion.sql" />
+    <Build Include="dbo\Tables\cdosysmail_failures.sql" />
+    <Build Include="dbo\Tables\Envio_MotivoRechazo.sql" />
+    <Build Include="dbo\Tables\NotificacionesWorkflow.sql" />
+    <Build Include="dbo\Tables\MaterialExtracurricularTrace.sql" />
+    <Build Include="dbo\Tables\Envio_Estado_Log.sql" />
+    <Build Include="dbo\Tables\TipoMaterial.sql" />
+    <Build Include="dbo\Tables\ModuloMaterialExtracurricular.sql" />
+    <Build Include="dbo\Tables\Envio.sql" />
+    <Build Include="dbo\Tables\Envio_Destinatario.sql" />
+    <Build Include="dbo\Tables\NotificacionesWorkflow_Subjet_Cuerpo.sql" />
+    <Build Include="dbo\Tables\AD_Aprobador.sql" />
+    <Build Include="dbo\Tables\Envio_Log.sql" />
+    <Build Include="dbo\Tables\LUMINI_Material_Academico.sql" />
+    <Build Include="dbo\Tables\Envio_Bloque.sql" />
+    <Build Include="dbo\Tables\Envio_Actividad.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Log_Descargas.sql" />
+    <Build Include="dbo\Tables\Ciudad.sql" />
+    <Build Include="dbo\Tables\Envio_Material_Adjunto.sql" />
+    <Build Include="dbo\Tables\Envio_Material.sql" />
+    <Build Include="dbo\Tables\DocumentosBK_Rango.sql" />
+    <Build Include="dbo\Tables\Envio_Material_Extracurricular.sql" />
+    <Build Include="dbo\Tables\MaterialAcademicoRelacionado.sql" />
+    <Build Include="dbo\Tables\Envio_Profesor.sql" />
+    <Build Include="dbo\Tables\Envio_Aprobador_Notificacion.sql" />
+    <Build Include="dbo\Tables\Funcion.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Aprobador_Notificacion.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Destinatario_Notificacion.sql" />
+    <Build Include="dbo\Tables\NotificarUsuario.sql" />
+    <Build Include="dbo\Tables\Mencion.sql" />
+    <Build Include="dbo\Tables\Envio_Log_Descargas.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_Mencion.sql" />
+    <Build Include="dbo\Tables\Idioma.sql" />
+    <Build Include="dbo\Tables\AreaAcademica.sql" />
+    <Build Include="dbo\Tables\Envio_Notificacion_Operativa.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_AreaAcademica.sql" />
+    <Build Include="dbo\Tables\Estado.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico.sql" />
+    <Build Include="dbo\Tables\FuenteContexto.sql" />
+    <Build Include="dbo\Tables\SectorEspecifico.sql" />
+    <Build Include="dbo\Tables\Envio_Secretaria_Notificacion.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Destinatario.sql" />
+    <Build Include="dbo\Tables\UsuarioIAEPublishing.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_PalabraClave.sql" />
+    <Build Include="dbo\Tables\Dear.sql" />
+    <Build Include="dbo\Tables\PalabraClave.sql" />
+    <Build Include="dbo\Tables\HistoriaUsuario.sql" />
+    <Build Include="dbo\Tables\Objeto.sql" />
+    <Build Include="dbo\Tables\DecidirResultado.sql" />
+    <Build Include="dbo\Tables\Envio_Log_Error.sql" />
+    <Build Include="dbo\Tables\ParametroSeguridad.sql" />
+    <Build Include="dbo\Tables\DRM_Manual_Documentos.sql" />
+    <Build Include="dbo\Tables\Envio_TipoExcepcion.sql" />
+    <Build Include="dbo\Tables\Rol.sql" />
+    <Build Include="dbo\Tables\DRM_validacion.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Usuario.sql" />
+    <Build Include="dbo\Tables\Envio_DRM.sql" />
+    <Build Include="dbo\Tables\Propiedad.sql" />
+    <Build Include="dbo\Tables\EstadoPedido.sql" />
+    <Build Include="dbo\Tables\AuditoriaNegocio.sql" />
+    <Build Include="dbo\Tables\Encriptaciones.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_ListaPrecio.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_GrupoAcademico.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Material.sql" />
+    <Build Include="dbo\Tables\GrupoAcademico.sql" />
+    <Build Include="dbo\Tables\Notificaciones.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_MotivoRechazo.sql" />
+    <Build Include="dbo\Tables\Rol_Funcion.sql" />
+    <Build Include="dbo\Tables\PedidoIAEP_Detalle.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Estado.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Estado_Log.sql" />
+    <Build Include="dbo\Tables\PedidoIAEPublishingHistoricoEstado.sql" />
+    <Build Include="dbo\Tables\PedidoIAEPublishing.sql" />
+    <Build Include="dbo\Tables\CantidadEmpleados.sql" />
+    <Build Include="dbo\Tables\Envio_Usuario.sql" />
+    <Build Include="dbo\Tables\TipoCambio.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_TipoExcepcion.sql" />
+    <Build Include="dbo\Tables\TipoMaterial_ListaPrecio.sql" />
+    <Build Include="dbo\Tables\FacturacionAnual.sql" />
+    <Build Include="dbo\Tables\TipoPago.sql" />
+    <Build Include="dbo\Tables\Envio_DRM_Log_Error.sql" />
+    <Build Include="dbo\Tables\MaterialAcademico_PersonasDelegados.sql" />
+    <Build Include="dbo\Tables\TipoUsuario.sql" />
+    <Build Include="dbo\Tables\MaterialAcademicoHistoricoEstados.sql" />
+    <Build Include="dbo\Tables\DocumentosBK.sql" />
+    <Build Include="dbo\Tables\Industria.sql" />
+    <Build Include="dbo\Tables\Usuario_CPGD.sql" />
+    <Build Include="dbo\Views\Materiales_Academicos_Lumini_VW.sql" />
+    <Build Include="dbo\Views\InformeMateriales.sql" />
+    <Build Include="dbo\Views\MaterialesCargadosPorPersona.sql" />
+    <Build Include="Security\Rol_Lumini.sql" />
+    <Build Include="dbo\Functions\GetTipoCambio.sql" />
+    <Build Include="dbo\Functions\GetPrecioUSDMaterial.sql" />
+    <Build Include="dbo\Functions\function_string_to_table.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_GestionDeCambio_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Mencion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_FiltrosFrontEndEnCalidad_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaNegocio_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_GestionDeCambio_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Mencion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Extracurricular_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaNegocio_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_GestionDeCambio_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Mencion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaNegocio_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Mencion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAE_Cancelar_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaNegocio_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Log_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pedido_CambiarEstado_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaDatos_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FuenteContexto_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Log_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_GetByRol_Funcion_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FuenteContexto_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_CredencialesEnviadas_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DocumentosBK_Ins_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_BloqueFrontEndFechas_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaCabecera_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FuenteContexto_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_GestionDeCambio_a.sql" />
+    <Build Include="dbo\Stored Procedures\DocumentosBK_GetAllMateriales.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_GetBy_Pedido_sp.sql" />
+    <Build Include="dbo\Stored Procedures\EnvioEnCalidad_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FuenteContexto_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DocumentosRango_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Enviados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Casoteca_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Idioma_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_GetById_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SharePointMaterialesRelecionados_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Idioma_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Estado_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Estado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_SharePiont_Sel_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Idioma_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Usuario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishingHistoricoEstado_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Log_Error_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Refinado_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Idioma_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\OPNVENCIDOS_GET_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishingHistoricoEstado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Objeto_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Idioma_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishingHistoricoEstado_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Objeto_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_PalabraClave_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Get_Estados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_GetAdjunto_sp.sql" />
+    <Build Include="dbo\Stored Procedures\EstadoPedido_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Actividad_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Objeto_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Origen_ByDescripcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\EstadoPedido_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Actividad_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Objeto_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SP_NotificacionesWorkflow_Ins.sql" />
+    <Build Include="dbo\Stored Procedures\EstadoPedido_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Actividad_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Objeto_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_GetIdByDescripcion.sql" />
+    <Build Include="dbo\Stored Procedures\EstadoPedido_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GC_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_MaterialCambio_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Region_ByDescripcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Adjunto_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\EstadoPedido_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GC_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Adjunto_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificacionesListaOPNByUserCPGD_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_GetByUserName_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_TEST_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_MaterialCambio_GetFromGestionDeCambio_sp.sql" />
+    <Build Include="dbo\Stored Procedures\biAlarmas.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_ByMeterialAcademico_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Notificacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Adjunto_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificacionesWorkflow_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_ModificacionBloque_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\erroresDRM.sql" />
+    <Build Include="dbo\Stored Procedures\Region_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Get_ByFecha_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_ModificacionBloque_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Region_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Profesor_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\sp_send_cdosysmail.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GC_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoTituloAplicacion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Region_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Profesor_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GC_Notificacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoTituloAplicacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_MotivoRechazo_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Region_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Profesor_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoTituloAplicacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Region_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_BloqueFrontEnd_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoTituloAplicacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Enviado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoPago_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_GrupoAcademico_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Notificacion_Pendientes_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoPago_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Log_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoPago_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Envios_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AD_Aprobador_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Adjunto_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoPago_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Id_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Log_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoPago_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Enviados_Eliminador_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Upd_Rechazo_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Grid_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_GetTipo_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Upd_CambioEstado_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Mencion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Log_Ver.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIaePublishing_Sel_grd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Actividad_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIntellisense_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_AreaBloque_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\ListaPreciosExcepciones_Get_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_FiltrosModulosFrontEnd.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PalabraClave_ByDescripcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_FiltrosModulosFrontEndEnCalidad.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_ByMateiralAcademico_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Secretaria_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_PorMaterias_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_ByDescripcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Log_Descargas_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Secretaria_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Enviado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AreaAcademica_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Secretaria_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Secretaria_Notificacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_Manual_Documentos_upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DecidirResultado_Ins_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_GetByID_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\GestionDeCambio_GetBody_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Log_Descargas_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Adjunto_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Aprobador_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_validacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PermisosPorDefecto_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Aprobador_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_grd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_MaterialCambio_Ins.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_AreasAcademicas_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PermisosPorDefecto_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Aprobador_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Count_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PermisosPorDefecto_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PermisosPorDefecto_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_validacio_Sel_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_Estado_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIsExcento.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SectorEspecifico_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Estado_DRM_Get_Estados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SectorEspecifico_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Upd_OPN_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoDocumentoByNombre_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SectorEspecifico_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Upd_Estado_Opn_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_MaterialFrontEnd_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SectorEspecifico_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_GET_UPD_OPN_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_GetByID_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Industria_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Ins_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Activos_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_RecPassword_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Material_Adjunto_Envio_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Get_SP.sql" />
+    <Build Include="dbo\Stored Procedures\DecidirResultado_Sel_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_GetByMail_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DecidirResultado_GetNroOperacion_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Pais_Sel_Grid_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DecidirResultado_Get_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Sel_Grid_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Ciudad_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AD_Aprobador_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMatetial_ListaPrecios_Save_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoRelacionado_save_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AD_Aprobador_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_listaPrecio_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_GetPendientes_sp.sql" />
+    <Build Include="dbo\Stored Procedures\AD_Aprobador_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Upd_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_Enviada_Upd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\AD_Aprobador_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Notificacion_Operativa_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEP_Detalle_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_BloqueCV_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoDocumento_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_Pendientes_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoDocumento_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoDocumento_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\GrupoAcademico_ByMateiralAcademico_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\TipoDocumento_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Finalizados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoricoEstados_Get_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Ultimo_Modulo_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Upd_ActualizarVersion_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecios_Ins_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoVersion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecio_Upd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_SincroCampus_Bloque_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SugerirNumeroMaterial_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Destinatario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecio_Del_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_SincroCampus_Material_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_WCF_GetById_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecio_Get_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Enviado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecio_Get_Material_TipoUsuario_SP.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_ListaPrecio_Sel_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GetByUserAndEnvio_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_GetOrigen_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Dear_Ins_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Funcion_GetByRol_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_ByNombre_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Dear_Upd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialRelacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_GetByUserName_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Dear_Del_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Estado_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Dear_Sel_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Notificacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Log_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Dear_Get_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Log_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Mencion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Log_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Mencion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Mencion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_Mencion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Autoria_ByMaterialAcademico_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_Get_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Notificaciones_Envios_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_Ins_SP.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\GrupoAcademico_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Adjunto_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_Upd_Estado_Opn_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Adjunto_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoMaterial_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_GET_OPN_Pendientes_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\GrupoAcademico_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Adjunto_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\CambiarEstado_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_GET_PDF_Pendientes_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Adjunto_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoCambio_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Extracurricular_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_validacion_Ins_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_GET_All_Pendientes_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Extracurricular_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Encriptaciones_Upd_Estado_PDF_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\GrupoAcademico_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Extracurricular_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_EnviosUserName_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Usuario_CPGD_INS_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_Envios_sp.sql" />
+    <Build Include="dbo\Stored Procedures\GrupoAcademico_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Usuario_CPGD_GET_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_Id_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Usuario_CPGD_SEL_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Actividad_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_InsOrUpd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\BorrarProcedure.sql" />
+    <Build Include="dbo\Stored Procedures\CantidadEmpleados_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_Manual_Documentos_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SumaIntentoFallido_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_CredencialesEnviadas_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_Manual_Documentos_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\CheckUsuarioPassword_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Upd_Rechazo_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\CantidadEmpleados_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\LUMINI_Material_Academico_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_Manual_Documentos_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\ParametroSeguridad_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Upd_CambioEstado_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\LUMINI_Material_Academico_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\DRM_validar_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_by_Login_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Upd_ActualizarVersion_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\CantidadEmpleados_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\LUMINI_Material_Academico_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioNotificaciones_Drm_Manual_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_EnCalidad_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Rol_Funcion_GetByRol_sp.sql" />
+    <Build Include="dbo\Stored Procedures\LUMINI_Material_Academico_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificacionesByUserCPGD_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_Enviados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\CantidadEmpleados_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_NoEnviados_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioIAEPublishing_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Get_Enviados_Eliminador_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_Grid_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_MotivoRechazo_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FacturacionAnual_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\SP_ListaPrecios_Get_SP.sql" />
+    <Build Include="dbo\Stored Procedures\UsuarioPassword_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FacturacionAnual_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoUsuario_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FacturacionAnual_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoUsuario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\FacturacionAnual_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificarUsuario_Ins_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoUsuario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_DRM_Log_Error_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Aprobador_Notificacion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificarUsuario_Upd_Sp.sql" />
+    <Build Include="dbo\Stored Procedures\TipoUsuario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Envios_Programas_Terminados.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Aprobador_Notificacion_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\NotificarUsuario_Sel_SP.sql" />
+    <Build Include="dbo\Stored Procedures\TipoUsuario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Aprobador_Notificacion_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoriaUsuario_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_MaterialAcademico_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Persona_ByMeterialAcademicoDelegado_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Aprobador_Notificacion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoriaUsuario_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademico_PersonasDelegados_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoriaUsuario_Ins_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_SincroCampus_BloquePorMateria_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Material_GetAdjunto_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoriaUsuario_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_SincroCampus_MaterialExtracurricular_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\HistoriaUsuario_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_Programa_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_ProgramaEdicion_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Industria_Upd_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Profesor_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Industria_Sel_sp.sql" />
+    <Build Include="dbo\Stored Procedures\PedidoIAEPublishing_GetByUsuarioIAEP_Sel.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Profesor_DelPorEnvio_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Mencion_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Industria_Del_sp.sql" />
+    <Build Include="dbo\Stored Procedures\GetPedidoSharePointNew_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Get_FiltrosFrontEnd.sql" />
+    <Build Include="dbo\Stored Procedures\AuditoriaNegocio_Upd_sp.sql" />
+    <Build Include="Security\Rol_Lumini_1.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Equipos_Get_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Bloque_Get_Fechas_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Usuario_UpdateAll_sp.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_GetAll.sql" />
+    <Build Include="dbo\Stored Procedures\Envio_Destinatario_Upd_spMG.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoIESEUpdate_sp.sql" />
+    <Build Include="dbo\Stored Procedures\MaterialAcademicoIESE_sp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Lumini_Mirror_IC.publish.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Lumini_PROD.publish.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="LuminiTEST.publish.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="LuminiDev.publish.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

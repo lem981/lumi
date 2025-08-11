@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" />
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" />
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" />
+  <xs:element name="CrearProcesamiento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="usuario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="aplicacion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearProcesamientoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearProcesamientoResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LlenarProgramas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idLineaProducto" type="xs:int" />
+        <xs:element minOccurs="0" name="idTipoProducto" type="xs:int" />
+        <xs:element minOccurs="0" name="idEdicion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LlenarProgramasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="LlenarProgramasResult" nillable="true" type="q1:ArrayOfItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarAltaProgramas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q2:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarAltaProgramasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarAltaProgramasResult" nillable="true" type="q3:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarAltaMaterias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q4:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarAltaMateriasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarAltaMateriasResult" nillable="true" type="q5:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearPrograma">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q6:CrearProgramaRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearProgramaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="CrearProgramaResult" nillable="true" type="q7:CrearProgramaResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarProgramasActivos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarProgramasActivosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ListarProgramasActivosResult" nillable="true" type="q8:ListProgramasResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMaterias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+        <xs:element minOccurs="0" name="moduloId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMateriasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="GetMateriasResult" nillable="true" type="q9:ArrayOfItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMateriasXPrograma">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMateriasXProgramaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="GetMateriasXProgramaResult" nillable="true" type="q10:ArrayOfItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuariosParticipantes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuariosParticipantesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" minOccurs="0" name="GetUsuariosParticipantesResult" nillable="true" type="q11:ArrayOfOrgUnitUser" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuarios">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuariosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" minOccurs="0" name="GetUsuariosResult" nillable="true" type="q12:ArrayOfUserData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuario">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuarioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" minOccurs="0" name="GetUsuarioResult" nillable="true" type="q13:UserData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuariosRoles">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuariosRolesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" minOccurs="0" name="GetUsuariosRolesResult" nillable="true" type="q14:ArrayOfOrgUnitUser" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateUsuario">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" minOccurs="0" name="user" nillable="true" type="q15:UserData" />
+        <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateUsuarioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UpdateUsuarioResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModuloActual">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModuloActualResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ObtenerModuloActualResult" nillable="true" type="q16:ItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModuloActualMaterias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModuloActualMateriasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ObtenerModuloActualMateriasResult" nillable="true" type="q17:ItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetModulos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetModulosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="GetModulosResult" nillable="true" type="q18:ListItemResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModulosFinalizadosMayoresHoy">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerModulosFinalizadosMayoresHoyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ObtenerModulosFinalizadosMayoresHoyResult" nillable="true" type="q19:ListItemResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetModulosDelPrograma">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetModulosDelProgramaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="GetModulosDelProgramaResult" nillable="true" type="q20:ListItemResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMateriasdelPrograma">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMateriasdelProgramaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="GetMateriasdelProgramaResult" nillable="true" type="q21:ArrayOfItemDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarMaterias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q22:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarMateriasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarMateriasResult" nillable="true" type="q23:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCalificaciones">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q24:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCalificacionesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ActualizarCalificacionesResult" nillable="true" type="q25:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarParticipantes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q26:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarParticipantesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarParticipantesResult" nillable="true" type="q27:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilParticipantes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q28:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilParticipantesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ActualizarPerfilParticipantesResult" nillable="true" type="q29:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarProfesores">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q30:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarProfesoresResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarProfesoresResult" nillable="true" type="q31:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilProfesores">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q32:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilProfesoresResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ActualizarPerfilProfesoresResult" nillable="true" type="q33:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarResponsables">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q34:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarResponsablesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarResponsablesResult" nillable="true" type="q35:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilResponsables">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q36:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilResponsablesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ActualizarPerfilResponsablesResult" nillable="true" type="q37:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarEventos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q38:ProcesamientoRequest" />
+        <xs:element minOccurs="0" name="fechaFiltro" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarEventosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarEventosResult" nillable="true" type="q39:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarMateriales">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q40:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarMaterialesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarMaterialesResult" nillable="true" type="q41:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarNotificacionGestion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q42:ProcesamientoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcesarNotificacionGestionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ProcesarNotificacionGestionResult" nillable="true" type="q43:ProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HayErrores">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q44:NotificacionErrorRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HayErroresResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="HayErroresResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarErrores">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q45:NotificacionErrorRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarErroresResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ListarErroresResult" nillable="true" type="q46:ListNotificacionErrorResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarErroresPorProgramaModulo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q47:NotificacionErrorPorModuloRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarErroresPorProgramaModuloResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ListarErroresPorProgramaModuloResult" nillable="true" type="q48:ListNotificacionErrorResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarProcesamientos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q49:ListarProcesamientosRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarProcesamientosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ListarProcesamientosResult" nillable="true" type="q50:ListProcesamientoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NuevaNotificacionEmail">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idProcesamiento" type="xs:int" />
+        <xs:element minOccurs="0" name="tipoNotificacion" type="xs:int" />
+        <xs:element minOccurs="0" name="mensaje" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NuevaNotificacionEmailResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="NuevaNotificacionEmailResult" nillable="true" type="q51:NotificacionEmailResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnviadoNotificacionEmail">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNotificacion" type="xs:int" />
+        <xs:element minOccurs="0" name="enviado" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnviadoNotificacionEmailResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerNotificacionSinEnviar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" minOccurs="0" name="request" nillable="true" type="q52:NotificacionRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerNotificacionSinEnviarResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" minOccurs="0" name="ObtenerNotificacionSinEnviarResult" nillable="true" type="q53:NotificacionEmailResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuarioParticipanteEnrolado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPrograma" type="xs:int" />
+        <xs:element minOccurs="0" name="userId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsuarioParticipanteEnroladoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetUsuarioParticipanteEnroladoResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

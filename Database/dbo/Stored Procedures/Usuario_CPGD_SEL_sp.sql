@@ -1,0 +1,4 @@
+﻿
+CREATE PROCEDURE dbo.Usuario_CPGD_SEL_sp
+AS
+SELECT * FROM Usuario_CPGD

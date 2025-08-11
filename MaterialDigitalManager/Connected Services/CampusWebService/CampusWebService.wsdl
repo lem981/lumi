@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="CampusWebService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.OrgUnits" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.Enrollment" />
+      <xsd:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ICampusWebService_CrearProcesamiento_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearProcesamiento" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_CrearProcesamiento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearProcesamientoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_LlenarProgramas_InputMessage">
+    <wsdl:part name="parameters" element="tns:LlenarProgramas" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_LlenarProgramas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LlenarProgramasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarAltaProgramas_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarAltaProgramas" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarAltaProgramas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarAltaProgramasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarAltaMaterias_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarAltaMaterias" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarAltaMaterias_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarAltaMateriasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_CrearPrograma_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearPrograma" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_CrearPrograma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarProgramasActivos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListarProgramasActivos" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarProgramasActivos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListarProgramasActivosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMaterias_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMaterias" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMaterias_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMateriasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMateriasXPrograma_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMateriasXPrograma" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMateriasXPrograma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMateriasXProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuariosParticipantes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuariosParticipantes" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuariosParticipantes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuariosParticipantesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuarios_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuarios" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuarios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuariosRoles_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuariosRoles" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuariosRoles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuariosRolesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_UpdateUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_UpdateUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModuloActual_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModuloActual" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModuloActual_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModuloActualResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModuloActualMaterias_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModuloActualMaterias" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModuloActualMaterias_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModuloActualMateriasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetModulos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetModulos" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetModulos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetModulosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModulosFinalizadosMayoresHoy_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModulosFinalizadosMayoresHoy" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerModulosFinalizadosMayoresHoy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerModulosFinalizadosMayoresHoyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetModulosDelPrograma_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetModulosDelPrograma" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetModulosDelPrograma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetModulosDelProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMateriasdelPrograma_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMateriasdelPrograma" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetMateriasdelPrograma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMateriasdelProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarMaterias_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarMaterias" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarMaterias_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarMateriasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarCalificaciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCalificaciones" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarCalificaciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCalificacionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarParticipantes_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarParticipantes" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarParticipantes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarParticipantesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilParticipantes_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilParticipantes" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilParticipantes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilParticipantesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarProfesores_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarProfesores" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarProfesores_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarProfesoresResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilProfesores_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilProfesores" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilProfesores_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilProfesoresResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarResponsables_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarResponsables" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarResponsables_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarResponsablesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilResponsables_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilResponsables" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ActualizarPerfilResponsables_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPerfilResponsablesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarEventos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarEventos" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarEventos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarEventosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarMateriales_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarMateriales" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarMateriales_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarMaterialesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarNotificacionGestion_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarNotificacionGestion" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ProcesarNotificacionGestion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcesarNotificacionGestionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_HayErrores_InputMessage">
+    <wsdl:part name="parameters" element="tns:HayErrores" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_HayErrores_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HayErroresResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarErrores_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListarErrores" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarErrores_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListarErroresResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarErroresPorProgramaModulo_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListarErroresPorProgramaModulo" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarErroresPorProgramaModulo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListarErroresPorProgramaModuloResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarProcesamientos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListarProcesamientos" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ListarProcesamientos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListarProcesamientosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_NuevaNotificacionEmail_InputMessage">
+    <wsdl:part name="parameters" element="tns:NuevaNotificacionEmail" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_NuevaNotificacionEmail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NuevaNotificacionEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_SetEnviadoNotificacionEmail_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnviadoNotificacionEmail" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_SetEnviadoNotificacionEmail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnviadoNotificacionEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerNotificacionSinEnviar_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerNotificacionSinEnviar" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_ObtenerNotificacionSinEnviar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerNotificacionSinEnviarResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuarioParticipanteEnrolado_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuarioParticipanteEnrolado" />
+  </wsdl:message>
+  <wsdl:message name="ICampusWebService_GetUsuarioParticipanteEnrolado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsuarioParticipanteEnroladoResponse" />
+  </wsdl:message>
+  <wsdl:portType msc:usingSession="false" name="ICampusWebService">
+    <wsdl:operation name="CrearProcesamiento">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/CrearProcesamiento" message="tns:ICampusWebService_CrearProcesamiento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/CrearProcesamientoResponse" message="tns:ICampusWebService_CrearProcesamiento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LlenarProgramas">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/LlenarProgramas" message="tns:ICampusWebService_LlenarProgramas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/LlenarProgramasResponse" message="tns:ICampusWebService_LlenarProgramas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarAltaProgramas">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarAltaProgramas" message="tns:ICampusWebService_ProcesarAltaProgramas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarAltaProgramasResponse" message="tns:ICampusWebService_ProcesarAltaProgramas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarAltaMaterias">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarAltaMaterias" message="tns:ICampusWebService_ProcesarAltaMaterias_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarAltaMateriasResponse" message="tns:ICampusWebService_ProcesarAltaMaterias_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearPrograma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/CrearPrograma" message="tns:ICampusWebService_CrearPrograma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/CrearProgramaResponse" message="tns:ICampusWebService_CrearPrograma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarProgramasActivos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ListarProgramasActivos" message="tns:ICampusWebService_ListarProgramasActivos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ListarProgramasActivosResponse" message="tns:ICampusWebService_ListarProgramasActivos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaterias">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetMaterias" message="tns:ICampusWebService_GetMaterias_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetMateriasResponse" message="tns:ICampusWebService_GetMaterias_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriasXPrograma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetMateriasXPrograma" message="tns:ICampusWebService_GetMateriasXPrograma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetMateriasXProgramaResponse" message="tns:ICampusWebService_GetMateriasXPrograma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuariosParticipantes">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuariosParticipantes" message="tns:ICampusWebService_GetUsuariosParticipantes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuariosParticipantesResponse" message="tns:ICampusWebService_GetUsuariosParticipantes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuarios">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuarios" message="tns:ICampusWebService_GetUsuarios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuariosResponse" message="tns:ICampusWebService_GetUsuarios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuario" message="tns:ICampusWebService_GetUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuarioResponse" message="tns:ICampusWebService_GetUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuariosRoles">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuariosRoles" message="tns:ICampusWebService_GetUsuariosRoles_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuariosRolesResponse" message="tns:ICampusWebService_GetUsuariosRoles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/UpdateUsuario" message="tns:ICampusWebService_UpdateUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/UpdateUsuarioResponse" message="tns:ICampusWebService_UpdateUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModuloActual">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModuloActual" message="tns:ICampusWebService_ObtenerModuloActual_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModuloActualResponse" message="tns:ICampusWebService_ObtenerModuloActual_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModuloActualMaterias">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModuloActualMaterias" message="tns:ICampusWebService_ObtenerModuloActualMaterias_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModuloActualMateriasResponse" message="tns:ICampusWebService_ObtenerModuloActualMaterias_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModulos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetModulos" message="tns:ICampusWebService_GetModulos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetModulosResponse" message="tns:ICampusWebService_GetModulos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModulosFinalizadosMayoresHoy">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModulosFinalizadosMayoresHoy" message="tns:ICampusWebService_ObtenerModulosFinalizadosMayoresHoy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerModulosFinalizadosMayoresHoyResponse" message="tns:ICampusWebService_ObtenerModulosFinalizadosMayoresHoy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModulosDelPrograma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetModulosDelPrograma" message="tns:ICampusWebService_GetModulosDelPrograma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetModulosDelProgramaResponse" message="tns:ICampusWebService_GetModulosDelPrograma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriasdelPrograma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetMateriasdelPrograma" message="tns:ICampusWebService_GetMateriasdelPrograma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetMateriasdelProgramaResponse" message="tns:ICampusWebService_GetMateriasdelPrograma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarMaterias">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarMaterias" message="tns:ICampusWebService_ProcesarMaterias_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarMateriasResponse" message="tns:ICampusWebService_ProcesarMaterias_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCalificaciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarCalificaciones" message="tns:ICampusWebService_ActualizarCalificaciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarCalificacionesResponse" message="tns:ICampusWebService_ActualizarCalificaciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarParticipantes">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarParticipantes" message="tns:ICampusWebService_ProcesarParticipantes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarParticipantesResponse" message="tns:ICampusWebService_ProcesarParticipantes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilParticipantes">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilParticipantes" message="tns:ICampusWebService_ActualizarPerfilParticipantes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilParticipantesResponse" message="tns:ICampusWebService_ActualizarPerfilParticipantes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarProfesores">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarProfesores" message="tns:ICampusWebService_ProcesarProfesores_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarProfesoresResponse" message="tns:ICampusWebService_ProcesarProfesores_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilProfesores">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilProfesores" message="tns:ICampusWebService_ActualizarPerfilProfesores_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilProfesoresResponse" message="tns:ICampusWebService_ActualizarPerfilProfesores_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarResponsables">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarResponsables" message="tns:ICampusWebService_ProcesarResponsables_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarResponsablesResponse" message="tns:ICampusWebService_ProcesarResponsables_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilResponsables">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilResponsables" message="tns:ICampusWebService_ActualizarPerfilResponsables_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ActualizarPerfilResponsablesResponse" message="tns:ICampusWebService_ActualizarPerfilResponsables_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarEventos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarEventos" message="tns:ICampusWebService_ProcesarEventos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarEventosResponse" message="tns:ICampusWebService_ProcesarEventos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarMateriales">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarMateriales" message="tns:ICampusWebService_ProcesarMateriales_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarMaterialesResponse" message="tns:ICampusWebService_ProcesarMateriales_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarNotificacionGestion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarNotificacionGestion" message="tns:ICampusWebService_ProcesarNotificacionGestion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ProcesarNotificacionGestionResponse" message="tns:ICampusWebService_ProcesarNotificacionGestion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HayErrores">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/HayErrores" message="tns:ICampusWebService_HayErrores_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/HayErroresResponse" message="tns:ICampusWebService_HayErrores_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarErrores">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ListarErrores" message="tns:ICampusWebService_ListarErrores_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ListarErroresResponse" message="tns:ICampusWebService_ListarErrores_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarErroresPorProgramaModulo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ListarErroresPorProgramaModulo" message="tns:ICampusWebService_ListarErroresPorProgramaModulo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ListarErroresPorProgramaModuloResponse" message="tns:ICampusWebService_ListarErroresPorProgramaModulo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarProcesamientos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ListarProcesamientos" message="tns:ICampusWebService_ListarProcesamientos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ListarProcesamientosResponse" message="tns:ICampusWebService_ListarProcesamientos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NuevaNotificacionEmail">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/NuevaNotificacionEmail" message="tns:ICampusWebService_NuevaNotificacionEmail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/NuevaNotificacionEmailResponse" message="tns:ICampusWebService_NuevaNotificacionEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnviadoNotificacionEmail">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/SetEnviadoNotificacionEmail" message="tns:ICampusWebService_SetEnviadoNotificacionEmail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/SetEnviadoNotificacionEmailResponse" message="tns:ICampusWebService_SetEnviadoNotificacionEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerNotificacionSinEnviar">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerNotificacionSinEnviar" message="tns:ICampusWebService_ObtenerNotificacionSinEnviar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/ObtenerNotificacionSinEnviarResponse" message="tns:ICampusWebService_ObtenerNotificacionSinEnviar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuarioParticipanteEnrolado">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuarioParticipanteEnrolado" message="tns:ICampusWebService_GetUsuarioParticipanteEnrolado_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICampusWebService/GetUsuarioParticipanteEnroladoResponse" message="tns:ICampusWebService_GetUsuarioParticipanteEnrolado_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CampusWebService" type="tns:ICampusWebService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CrearProcesamiento">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/CrearProcesamiento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LlenarProgramas">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/LlenarProgramas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarAltaProgramas">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarAltaProgramas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarAltaMaterias">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarAltaMaterias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearPrograma">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/CrearPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProgramasActivos">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ListarProgramasActivos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaterias">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetMaterias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriasXPrograma">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetMateriasXPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuariosParticipantes">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetUsuariosParticipantes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuarios">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetUsuarios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuario">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuariosRoles">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetUsuariosRoles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUsuario">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/UpdateUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModuloActual">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ObtenerModuloActual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModuloActualMaterias">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ObtenerModuloActualMaterias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModulos">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetModulos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerModulosFinalizadosMayoresHoy">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ObtenerModulosFinalizadosMayoresHoy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModulosDelPrograma">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetModulosDelPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMateriasdelPrograma">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetMateriasdelPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarMaterias">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarMaterias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCalificaciones">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ActualizarCalificaciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarParticipantes">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarParticipantes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilParticipantes">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ActualizarPerfilParticipantes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarProfesores">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarProfesores" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilProfesores">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ActualizarPerfilProfesores" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarResponsables">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarResponsables" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPerfilResponsables">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ActualizarPerfilResponsables" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarEventos">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarEventos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarMateriales">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarMateriales" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarNotificacionGestion">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ProcesarNotificacionGestion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HayErrores">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/HayErrores" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarErrores">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ListarErrores" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarErroresPorProgramaModulo">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ListarErroresPorProgramaModulo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProcesamientos">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ListarProcesamientos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NuevaNotificacionEmail">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/NuevaNotificacionEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEnviadoNotificacionEmail">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/SetEnviadoNotificacionEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerNotificacionSinEnviar">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/ObtenerNotificacionSinEnviar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsuarioParticipanteEnrolado">
+      <soap:operation soapAction="http://tempuri.org/ICampusWebService/GetUsuarioParticipanteEnrolado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CampusWebService">
+    <wsdl:port name="CampusWebService" binding="tns:CampusWebService">
+      <soap:address location="http://10.80.200.25:1650/CampusWebService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,283 @@
+﻿<!DOCTYPE HTML >
+<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="shortcut icon" href="/assets/ico/favicon.png">
+    <title>IAE FRONT END</title>
+    <!-- Bootstrap core CSS -->
+    <link href="/dist/css/bootstrap.css" rel="stylesheet" type="text/css" />
+    <!-- Custom styles for this template -->
+    <link href="/Content/jumbotron.css" rel="stylesheet" type="text/css" />
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="/assets/js/html5shiv.js"></script>
+      <script src="/assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    
+</head>
+<body class="blueBody">
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar">
+                    </span>
+                </button>
+                <a class="navbar-brand" href="#">Envío digital de materiales</a>
+            </div>
+            <div class="navbar-collapse collapse">
+                @*<ul class="nav navbar-nav navbar-right" style="display: none;">
+                    <li class="active"><a href="#">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    
+                </ul>*@
+                <form class="navbar-form navbar-right">
+                <div class="form-group">
+                    <input type="text" placeholder="Email" class="form-control">
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success">
+                    Sign in</button>
+                </form>
+            </div>
+            <!--/.navbar-collapse -->
+        </div>
+    </div>
+    <div id="body" style="color: white; /* for ie8 and earlier */">
+        <div class="container" style="margin-top: 10px; margin-bottom: 10px;">
+            <div class="row">
+                <div class="col-xs-6" style="padding-left: 0px;">
+                    <img src="/Images/logo-IAE.png" style="width: 150px;height:160px;" />
+                </div>
+                <div class="col-xs-6" style="padding-right: 0px;">    
+                    @Html.Partial("FiltrosPartialView")
+                </div>
+            </div>
+        </div>
+        @RenderSection("featured", required: false)
+        <section class="content-wrapper main-content clear-fix">
+            @RenderBody()
+        </section>
+    </div>
+    <div id="footer" class="container" style="margin-top: 30px;">
+        <div class="row darkOpacity footerText" style="height: 40px;">
+            <div class="col-xs-3 footerLeftItem footerItem">
+                <a href="/Descarga/Ayuda" target="_blank" class="helpdeskLink">
+                <img src="/Images/ayuda.png" class="imgFooter" />Ayuda
+                </a>
+            </div>
+            <div class="col-xs-3 footerCenterItem footerItem">
+                <a href="https://portal.austral.edu.ar" target="_blank" class="helpdeskLink"><img src="/Images/helpdesk.png" class="imgFooter" />Portal de Autogestion de la Universidad Austral</a>
+            </div>
+            <div class="col-xs-3 footerCenterItem footerItem">
+                <img src="/Images/info-general.png" class="imgFooter" />Información General
+            </div>
+            <div class="col-xs-3 footerRightItem footerItem">
+                <img src="/Images/horario.png" class="imgFooter" />Horario
+            </div>
+            
+        </div>
+        <div class="row grayOpacity footerBottomText" style="margin-top: 2px;height: 40px;" >
+            <div class="col-xs-4  footerLeftItem footerItem footerBottomItem">
+                <img src="/Images/descargas.png" class="imgFooter" />Descargar material académico
+            </div>
+            <div class="col-xs-3 footerCenterItem footerItem footerBottomItem" style="padding-right: 5px;white-space:nowrap">
+                <img src="/Images/horarios.png" class="imgFooter" />Visualizar material por horarios
+            </div>
+            <div class="col-xs-4 footerRightItem footerItem footerBottomItem" style="white-space:nowrap">
+                <img src="/Images/alerta.png" class="imgFooter" />Existe un cambio que requiere su atención
+            </div>
+        </div>
+
+    </div>
+    <!-- Bootstrap core JavaScript ==================================================
+    -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/assets/js/jquery.js" type="text/javascript"></script>
+    <script src="/dist/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="/Scripts/jquery-1.9.1.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        function ddlProgramaChange() {
+
+            var selectedProgramaId = $('#ddlPrograma').val();
+            var modulosSelect = $('#ddlModulo');
+            $('#ddlMateria').empty().append($('<option/>').attr('value', 0).text('<Seleccionar>')).prop("disabled", true);
+            if (selectedProgramaId != 0) {
+
+                $.getJSON('@Url.Action("../Filtros/GetModulos")', { programaId: selectedProgramaId }, function (modulos) {
+
+
+                    modulosSelect.empty();
+                    modulosSelect.append($('<option/>').attr('value', 0).text('<Seleccionar>'));
+                    modulosSelect.prop("disabled", false);
+                    $.each(modulos, function (index, modulo) {
+
+                        modulosSelect.append(
+
+                        $('<option/>')
+                            .attr('value', modulo.Id)
+                            .text(modulo.Valor)
+                    );
+                    });
+                });
+            } else {
+
+                modulosSelect.empty();
+                modulosSelect.append($('<option/>').attr('value', 0).text('<Seleccionar>'));
+                modulosSelect.prop("disabled", true);
+                $('#ddlMateria').empty().append($('<option/>').attr('value', 0).text('<Seleccionar>')).prop("disabled", true);
+
+            }
+        }
+
+        function ddlModuloChange() {
+            var selectedProgramaId = $('#ddlPrograma').val();
+            var selectedModuloId = $('#ddlModulo').val();
+            var materiasSelect = $('#ddlMateria');
+            if (selectedModuloId != 0) {
+                $.getJSON('@Url.Action("../Filtros/GetMaterias")', { programaId: selectedProgramaId, moduloId: selectedModuloId }, function (materias) {
+
+
+                    materiasSelect.empty();
+                    materiasSelect.append($('<option/>').attr('value', 0).text('<Seleccionar>'));
+                    materiasSelect.prop("disabled", true);
+                    $.each(materias, function (index, materia) {
+                        if (materia.Id != -1) {
+                            materiasSelect.prop("disabled", false);
+                            materiasSelect.append($('<option/>').attr('value', materia.Id).text(materia.Valor));
+                        }
+                    });
+                });
+            } else {
+                materiasSelect.empty().append($('<option/>').attr('value', 0).text('<Seleccionar>'));
+                materiasSelect.prop("disabled", true);
+            }
+
+        }
+
+        function mostrarCronograma(url, fecha) {
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+            if (programaId != 0 && moduloId != 0) {
+                $.get(url, { "fecha": fecha, "programa": programaId, "modulo": moduloId, "materia": materiaId }, function (data) {
+                    if (data != null) {
+
+                        $("#grilla").html(data);
+                        $("#listado").fadeOut();
+                        $('#welcomeContainer').fadeOut(function () { $('#grilla').fadeIn("slow"); });
+
+                    }
+                });
+            }
+
+        }
+
+        function mostrarListado(url) {
+
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+
+            if (programaId != 0 && moduloId != 0) {
+                $.get(url, { "programa": programaId, "modulo": moduloId, "materia": materiaId }, function (data) {
+                    if (data != null) {
+                        $("#listado").html(data);
+                        $("#grilla").fadeOut(function () {
+                            $("#welcomeContainer").fadeOut(function () {
+                                $("#listado").fadeIn("slow")
+                            });
+                        });
+                    }
+                });
+            }
+        }
+
+        function mostrarListadoBloque(url, idBloque) {
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+
+            if (programaId != 0 && moduloId != 0) {
+                $.get(url, { "programa": programaId, "modulo": moduloId, "materia": materiaId, "idBloque": idBloque }, function (data) {
+                    if (data != null) {
+                        $("#listado").html(data);
+                        $("#grilla").fadeOut(function () {
+
+                            $("#listado").fadeIn("slow")
+
+                        });
+                    }
+                });
+            }
+        }
+
+        function mostrarListadoFecha(url, fecha) {
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+
+            if (programaId != 0 && moduloId != 0) {
+                $.get(url, { "programa": programaId, "modulo": moduloId, "materia": materiaId, "fecha": fecha }, function (data) {
+                    if (data != null) {
+                        $("#listado").html(data);
+                        $("#grilla").fadeOut(function () {
+
+                            $("#listado").fadeIn("slow")
+
+                        });
+                    }
+                });
+            }
+        }
+
+
+        //paginado de grilla
+        function updateHeaderBack(fecha, fechaInicio, url) {
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+            $.get(url, { "fecha": fecha, "programa": programaId, "modulo": moduloId, "materia": materiaId, "fechaInicio": fechaInicio }, function (data) {
+                $("#grilla").html(data);
+            });
+        }
+
+        function updateHeaderNext(fecha, fechaFin, url) {
+            var programaId = $('#ddlPrograma').val();
+            var moduloId = $('#ddlModulo').val();
+            var materiaId = $('#ddlMateria').val();
+            if (materiaId == 0) {
+                materiaId = -1;
+            }
+            $.get(url, { "fecha": fecha, "programa": programaId, "modulo": moduloId, "materia": materiaId, "fechaFin": fechaFin }, function (data) {
+                $("#grilla").html(data);
+            });
+        }
+    </script>
+</body>
+</html>
+

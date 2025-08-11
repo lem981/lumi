@@ -1,0 +1,41 @@
+<configuration>
+<pages></pages>
+<pagesSplit>20</pagesSplit>
+<PDFpass></PDFpass>
+<swfQuality>85</swfQuality>
+<convertText>false</convertText>
+<convertFlat>false</convertFlat>
+<convertNoLinks>false</convertNoLinks>
+<convertPoly>false</convertPoly>
+<convertVectoBitmap>false</convertVectoBitmap>
+<convertCap></convertCap>
+<convertSpline></convertSpline>
+<convertminWidth></convertminWidth>
+<convertManual></convertManual>
+<display>vertical</display>
+<overrideServer>false</overrideServer>
+<printQ userDisable='false'>vector</printQ>
+<printO userDisable='false'>vertical</printO>
+<printS userDisable='false'>fit</printS>
+<authKey>f8385a1a065cdb55bf2348d612999011</authKey>
+<authDo>true</authDo>
+<authOptions copy='true' print='true' save='true'></authOptions>
+<authType>UNP</authType>
+<authURL>http://testvalidardrm.iae.edu.ar/DrmValidar.aspx</authURL>
+<authError>SendAnyway</authError>
+<authEncryptHeaders>true</authEncryptHeaders>
+<shareEnable>true</shareEnable>
+<shareEmbed>true</shareEmbed>
+<shareEmail>false</shareEmail>
+<shareEmailDeamon></shareEmailDeamon>
+<shareSocial>false</shareSocial>
+<shareSocialDesc></shareSocialDesc>
+<serviceID>serv</serviceID>
+<ident3ID>ID3</ident3ID>
+<ident4ID>ID4</ident4ID>
+<splitFile>false</splitFile>
+<authLogURL>http://testvalidardrm.iae.edu.ar/DrmValidar.aspx</authLogURL>
+<authTrack>false</authTrack>
+<customHeaders></customHeaders>
+<licenseFile>D:\Clientes\IAE\converter\ConverterV2\License.opl</licenseFile>
+</configuration>

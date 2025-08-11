@@ -1,0 +1,24 @@
+﻿@using System.Web.Optimization
+@model FrontEnd.Models.HomeViewModel
+@{
+    
+    Layout = "~/Views/Shared/_Layout.Mobile.cshtml";
+}
+
+
+<div id="HomeContainer" class="pageContainer">
+   @Html.Partial("HomeMobilePartialView",Model)
+</div>
+
+<div id="FechasContainer" class="pageContainer" style="display:none;">
+    @Html.Partial("FechasMobilePartialView",Model)
+</div>
+
+<div id="ListadoContainer" class="pageContainer" style="display:none;">
+    @Html.Partial("ListadoMobilePartialView",Model)
+</div>
+
+
+
+
+

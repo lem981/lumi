@@ -1,0 +1,8 @@
+﻿@model FrontEnd.Models.FiltrosViewModel
+
+@{
+    
+    var programa = Model.GetProgramas().First();  
+}
+
+<label>@programa.Valor</label>

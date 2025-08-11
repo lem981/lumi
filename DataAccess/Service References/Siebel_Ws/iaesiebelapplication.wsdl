@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ListarIntegrantes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programa" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="edicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarIntegrantesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarIntegrantesResult" type="tns:ArrayOfContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfContactSiebel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContactSiebel" nillable="true" type="tns:ContactSiebel" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContactSiebel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="getEmpresa" type="tns:Empresa" />
+          <s:element minOccurs="0" maxOccurs="1" name="getLInfoPrograma" type="tns:ArrayOfInfoProgram" />
+          <s:element minOccurs="0" maxOccurs="1" name="getLRedSocial" type="tns:ArrayOfTRedSocial" />
+          <s:element minOccurs="0" maxOccurs="1" name="idSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="version" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="segundonombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="dni" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="pais" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ciudad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="cargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="direccion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="localidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="telefono" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="tantiguo" type="tns:TipoAntiguo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Empresa">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Direccion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Localidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoPostal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInfoProgram">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InfoProgram" nillable="true" type="tns:InfoProgram" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InfoProgram">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Tintegrante" type="tns:TipoIntegrante" />
+          <s:element minOccurs="0" maxOccurs="1" name="Programa" type="tns:ProgramSiebel" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TipoIntegrante">
+        <s:restriction base="s:string">
+          <s:enumeration value="presidente" />
+          <s:enumeration value="secretario" />
+          <s:enumeration value="alumno" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ProgramSiebel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Programa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Version" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Anio" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTRedSocial">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TRedSocial" type="tns:TRedSocial" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TRedSocial">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RedSocial" type="tns:TipoRedSocial" />
+          <s:element minOccurs="0" maxOccurs="1" name="Url" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TipoRedSocial">
+        <s:restriction base="s:string">
+          <s:enumeration value="Facebook" />
+          <s:enumeration value="LinkedIn" />
+          <s:enumeration value="Twitter" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="TipoAntiguo">
+        <s:restriction base="s:string">
+          <s:enumeration value="antiguo" />
+          <s:enumeration value="miembro" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ListarAniosPromocion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nombrePrograma" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarAniosPromocionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarAniosPromocionResult" type="tns:ArrayOfProgramSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProgramSiebel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProgramSiebel" nillable="true" type="tns:ProgramSiebel" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ListarRedesSociales">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarRedesSocialesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarRedesSocialesResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ListarProgramasPromocion">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarProgramasPromocionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarProgramasPromocionResult" type="tns:ArrayOfProgramSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDNI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="users" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDNIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDNIResult" type="tns:ArrayOfADUSerInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfADUSerInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ADUSerInfo" type="tns:ADUSerInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ADUSerInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DNI" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ObtenerPyS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programa" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="edicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerPySResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerPySResult" type="tns:ArrayOfContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumno">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nroDocumento" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerAlumnoResult" type="tns:ContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarAlumnoFicha">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nroDocumento" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarAlumnoFichaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarAlumnoFichaResult" type="tns:ContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nroDocumento" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerAlumnosResult" type="tns:ArrayOfContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarCantAlumnosPorCategoria">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarCantAlumnosPorCategoriaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarCantAlumnosPorCategoriaResult" type="tns:ArrayOfTipoCategoria" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTipoCategoria">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TipoCategoria" type="tns:TipoCategoria" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TipoCategoria">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Descripcion" type="tns:TipoDescripcion" />
+          <s:element minOccurs="1" maxOccurs="1" name="Cantidad" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TipoDescripcion">
+        <s:restriction base="s:string">
+          <s:enumeration value="AInterior" />
+          <s:enumeration value="AExterior" />
+          <s:enumeration value="SActividad" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ListarInicialesEmpresa">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarInicialesEmpresaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarInicialesEmpresaResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarEmpresas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="inicial" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarEmpresasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarEmpresasResult" type="tns:ArrayOfFiltroBusqueda" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfFiltroBusqueda">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="filtroBusqueda" type="tns:filtroBusqueda" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="filtroBusqueda">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Pais" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDsiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RedSocial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Localidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DNI" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SegundoNombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Programa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Edicion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Version" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDempresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Empresa" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ListarPaises">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarPaisesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarPaisesResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarProvincias">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pais" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarProvinciasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarProvinciasResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarCiudades">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="provincia" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pais" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarCiudadesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarCiudadesResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarSectoresActividad">
+        <s:complexType />
+      </s:element>
+      <s:element name="ListarSectoresActividadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarSectoresActividadResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarEmpresasPorSectorAct">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sactividad" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarEmpresasPorSectorActResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarEmpresasPorSectorActResult" type="tns:ArrayOfFiltroBusqueda" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarAntiguos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="filtro" type="tns:filtroBusqueda" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarAntiguosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarAntiguosResult" type="tns:ArrayOfContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MetodoTest">
+        <s:complexType />
+      </s:element>
+      <s:element name="MetodoTestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MetodoTestResult" type="tns:ArrayOfContactSiebel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ListarIntegrantesSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarIntegrantes" />
+  </wsdl:message>
+  <wsdl:message name="ListarIntegrantesSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarIntegrantesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarAniosPromocionSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarAniosPromocion" />
+  </wsdl:message>
+  <wsdl:message name="ListarAniosPromocionSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarAniosPromocionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarRedesSocialesSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarRedesSociales" />
+  </wsdl:message>
+  <wsdl:message name="ListarRedesSocialesSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarRedesSocialesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarProgramasPromocionSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarProgramasPromocion" />
+  </wsdl:message>
+  <wsdl:message name="ListarProgramasPromocionSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarProgramasPromocionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDNISoapIn">
+    <wsdl:part name="parameters" element="tns:GetDNI" />
+  </wsdl:message>
+  <wsdl:message name="GetDNISoapOut">
+    <wsdl:part name="parameters" element="tns:GetDNIResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerPySSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerPyS" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerPySSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerPySResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumno" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarAlumnoFichaSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarAlumnoFicha" />
+  </wsdl:message>
+  <wsdl:message name="ListarAlumnoFichaSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarAlumnoFichaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnosSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnos" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnosSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarCantAlumnosPorCategoriaSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarCantAlumnosPorCategoria" />
+  </wsdl:message>
+  <wsdl:message name="ListarCantAlumnosPorCategoriaSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarCantAlumnosPorCategoriaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarInicialesEmpresaSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarInicialesEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="ListarInicialesEmpresaSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarInicialesEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarEmpresasSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarEmpresas" />
+  </wsdl:message>
+  <wsdl:message name="ListarEmpresasSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarEmpresasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarPaisesSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarPaises" />
+  </wsdl:message>
+  <wsdl:message name="ListarPaisesSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarPaisesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarProvinciasSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarProvincias" />
+  </wsdl:message>
+  <wsdl:message name="ListarProvinciasSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarProvinciasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarCiudadesSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarCiudades" />
+  </wsdl:message>
+  <wsdl:message name="ListarCiudadesSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarCiudadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarSectoresActividadSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarSectoresActividad" />
+  </wsdl:message>
+  <wsdl:message name="ListarSectoresActividadSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarSectoresActividadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarEmpresasPorSectorActSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarEmpresasPorSectorAct" />
+  </wsdl:message>
+  <wsdl:message name="ListarEmpresasPorSectorActSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarEmpresasPorSectorActResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarAntiguosSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarAntiguos" />
+  </wsdl:message>
+  <wsdl:message name="ListarAntiguosSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarAntiguosResponse" />
+  </wsdl:message>
+  <wsdl:message name="MetodoTestSoapIn">
+    <wsdl:part name="parameters" element="tns:MetodoTest" />
+  </wsdl:message>
+  <wsdl:message name="MetodoTestSoapOut">
+    <wsdl:part name="parameters" element="tns:MetodoTestResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IAESiebelApplicationSoap">
+    <wsdl:operation name="ListarIntegrantes">
+      <wsdl:input message="tns:ListarIntegrantesSoapIn" />
+      <wsdl:output message="tns:ListarIntegrantesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarAniosPromocion">
+      <wsdl:input message="tns:ListarAniosPromocionSoapIn" />
+      <wsdl:output message="tns:ListarAniosPromocionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarRedesSociales">
+      <wsdl:input message="tns:ListarRedesSocialesSoapIn" />
+      <wsdl:output message="tns:ListarRedesSocialesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarProgramasPromocion">
+      <wsdl:input message="tns:ListarProgramasPromocionSoapIn" />
+      <wsdl:output message="tns:ListarProgramasPromocionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDNI">
+      <wsdl:input message="tns:GetDNISoapIn" />
+      <wsdl:output message="tns:GetDNISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPyS">
+      <wsdl:input message="tns:ObtenerPySSoapIn" />
+      <wsdl:output message="tns:ObtenerPySSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumno">
+      <wsdl:input message="tns:ObtenerAlumnoSoapIn" />
+      <wsdl:output message="tns:ObtenerAlumnoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarAlumnoFicha">
+      <wsdl:input message="tns:ListarAlumnoFichaSoapIn" />
+      <wsdl:output message="tns:ListarAlumnoFichaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnos">
+      <wsdl:input message="tns:ObtenerAlumnosSoapIn" />
+      <wsdl:output message="tns:ObtenerAlumnosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarCantAlumnosPorCategoria">
+      <wsdl:input message="tns:ListarCantAlumnosPorCategoriaSoapIn" />
+      <wsdl:output message="tns:ListarCantAlumnosPorCategoriaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarInicialesEmpresa">
+      <wsdl:input message="tns:ListarInicialesEmpresaSoapIn" />
+      <wsdl:output message="tns:ListarInicialesEmpresaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresas">
+      <wsdl:input message="tns:ListarEmpresasSoapIn" />
+      <wsdl:output message="tns:ListarEmpresasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarPaises">
+      <wsdl:input message="tns:ListarPaisesSoapIn" />
+      <wsdl:output message="tns:ListarPaisesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarProvincias">
+      <wsdl:input message="tns:ListarProvinciasSoapIn" />
+      <wsdl:output message="tns:ListarProvinciasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarCiudades">
+      <wsdl:input message="tns:ListarCiudadesSoapIn" />
+      <wsdl:output message="tns:ListarCiudadesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarSectoresActividad">
+      <wsdl:input message="tns:ListarSectoresActividadSoapIn" />
+      <wsdl:output message="tns:ListarSectoresActividadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresasPorSectorAct">
+      <wsdl:input message="tns:ListarEmpresasPorSectorActSoapIn" />
+      <wsdl:output message="tns:ListarEmpresasPorSectorActSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarAntiguos">
+      <wsdl:input message="tns:ListarAntiguosSoapIn" />
+      <wsdl:output message="tns:ListarAntiguosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MetodoTest">
+      <wsdl:input message="tns:MetodoTestSoapIn" />
+      <wsdl:output message="tns:MetodoTestSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="IAESiebelApplicationSoap" type="tns:IAESiebelApplicationSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ListarIntegrantes">
+      <soap:operation soapAction="http://tempuri.org/ListarIntegrantes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAniosPromocion">
+      <soap:operation soapAction="http://tempuri.org/ListarAniosPromocion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarRedesSociales">
+      <soap:operation soapAction="http://tempuri.org/ListarRedesSociales" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProgramasPromocion">
+      <soap:operation soapAction="http://tempuri.org/ListarProgramasPromocion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDNI">
+      <soap:operation soapAction="http://tempuri.org/GetDNI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPyS">
+      <soap:operation soapAction="http://tempuri.org/ObtenerPyS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumno">
+      <soap:operation soapAction="http://tempuri.org/ObtenerAlumno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAlumnoFicha">
+      <soap:operation soapAction="http://tempuri.org/ListarAlumnoFicha" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnos">
+      <soap:operation soapAction="http://tempuri.org/ObtenerAlumnos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarCantAlumnosPorCategoria">
+      <soap:operation soapAction="http://tempuri.org/ListarCantAlumnosPorCategoria" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarInicialesEmpresa">
+      <soap:operation soapAction="http://tempuri.org/ListarInicialesEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresas">
+      <soap:operation soapAction="http://tempuri.org/ListarEmpresas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarPaises">
+      <soap:operation soapAction="http://tempuri.org/ListarPaises" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProvincias">
+      <soap:operation soapAction="http://tempuri.org/ListarProvincias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarCiudades">
+      <soap:operation soapAction="http://tempuri.org/ListarCiudades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarSectoresActividad">
+      <soap:operation soapAction="http://tempuri.org/ListarSectoresActividad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresasPorSectorAct">
+      <soap:operation soapAction="http://tempuri.org/ListarEmpresasPorSectorAct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAntiguos">
+      <soap:operation soapAction="http://tempuri.org/ListarAntiguos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MetodoTest">
+      <soap:operation soapAction="http://tempuri.org/MetodoTest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="IAESiebelApplicationSoap12" type="tns:IAESiebelApplicationSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ListarIntegrantes">
+      <soap12:operation soapAction="http://tempuri.org/ListarIntegrantes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAniosPromocion">
+      <soap12:operation soapAction="http://tempuri.org/ListarAniosPromocion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarRedesSociales">
+      <soap12:operation soapAction="http://tempuri.org/ListarRedesSociales" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProgramasPromocion">
+      <soap12:operation soapAction="http://tempuri.org/ListarProgramasPromocion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDNI">
+      <soap12:operation soapAction="http://tempuri.org/GetDNI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPyS">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerPyS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumno">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerAlumno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAlumnoFicha">
+      <soap12:operation soapAction="http://tempuri.org/ListarAlumnoFicha" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnos">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerAlumnos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarCantAlumnosPorCategoria">
+      <soap12:operation soapAction="http://tempuri.org/ListarCantAlumnosPorCategoria" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarInicialesEmpresa">
+      <soap12:operation soapAction="http://tempuri.org/ListarInicialesEmpresa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresas">
+      <soap12:operation soapAction="http://tempuri.org/ListarEmpresas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarPaises">
+      <soap12:operation soapAction="http://tempuri.org/ListarPaises" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarProvincias">
+      <soap12:operation soapAction="http://tempuri.org/ListarProvincias" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarCiudades">
+      <soap12:operation soapAction="http://tempuri.org/ListarCiudades" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarSectoresActividad">
+      <soap12:operation soapAction="http://tempuri.org/ListarSectoresActividad" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarEmpresasPorSectorAct">
+      <soap12:operation soapAction="http://tempuri.org/ListarEmpresasPorSectorAct" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarAntiguos">
+      <soap12:operation soapAction="http://tempuri.org/ListarAntiguos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MetodoTest">
+      <soap12:operation soapAction="http://tempuri.org/MetodoTest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="IAESiebelApplication">
+    <wsdl:port name="IAESiebelApplicationSoap" binding="tns:IAESiebelApplicationSoap">
+      <soap:address location="http://webservices/globalnetwork/iaesiebelapplication.asmx" />
+    </wsdl:port>
+    <wsdl:port name="IAESiebelApplicationSoap12" binding="tns:IAESiebelApplicationSoap12">
+      <soap12:address location="http://webservices/globalnetwork/iaesiebelapplication.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

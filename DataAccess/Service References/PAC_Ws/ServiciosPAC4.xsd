@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/PAC.Comunes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/PAC.Comunes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="ServiciosExternos">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SIPLAC" />
+      <xs:enumeration value="SIEBEL" />
+      <xs:enumeration value="IAEBACKEND" />
+      <xs:enumeration value="BPM" />
+      <xs:enumeration value="FORMULARIOS" />
+      <xs:enumeration value="OUTLOOK" />
+      <xs:enumeration value="RH" />
+      <xs:enumeration value="ENCUESTA" />
+      <xs:enumeration value="EXCHANGE" />
+      <xs:enumeration value="LUMINI" />
+      <xs:enumeration value="SAP" />
+      <xs:enumeration value="DYNAMICS" />
+      <xs:enumeration value="D2L" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiciosExternos" nillable="true" type="tns:ServiciosExternos" />
+  <xs:simpleType name="TipoLineaPrograma">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Master" />
+      <xs:enumeration value="Focalizado" />
+      <xs:enumeration value="Ejecutivo" />
+      <xs:enumeration value="Otros" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TipoLineaPrograma" nillable="true" type="tns:TipoLineaPrograma" />
+  <xs:simpleType name="Entidades">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AccesorioRecurso" />
+      <xs:enumeration value="Accesorios" />
+      <xs:enumeration value="Auditoria" />
+      <xs:enumeration value="Celulas" />
+      <xs:enumeration value="ConfigModificacion" />
+      <xs:enumeration value="ConfigNotificacion" />
+      <xs:enumeration value="CronogramaGeneral" />
+      <xs:enumeration value="DirectoresEjecutivos" />
+      <xs:enumeration value="Edicion" />
+      <xs:enumeration value="Edificios" />
+      <xs:enumeration value="EjecutivosAdmisiones" />
+      <xs:enumeration value="Empresas" />
+      <xs:enumeration value="EmpresasSiebel" />
+      <xs:enumeration value="EntidadDato" />
+      <xs:enumeration value="EstadosEdicion" />
+      <xs:enumeration value="EstadosWorkFlow" />
+      <xs:enumeration value="Feriado" />
+      <xs:enumeration value="Funcion" />
+      <xs:enumeration value="Horario" />
+      <xs:enumeration value="HorarioTipoHorario" />
+      <xs:enumeration value="HorariosAlmuerzo" />
+      <xs:enumeration value="ItemMenu" />
+      <xs:enumeration value="LineasDeProducto" />
+      <xs:enumeration value="Notificaciones" />
+      <xs:enumeration value="Perfiles" />
+      <xs:enumeration value="PeriodoEdicion" />
+      <xs:enumeration value="Permisos" />
+      <xs:enumeration value="Persona" />
+      <xs:enumeration value="PersonaAuditoria" />
+      <xs:enumeration value="PersonaEstados" />
+      <xs:enumeration value="PersonaTipoPersonaHistoria" />
+      <xs:enumeration value="ProductoComercial" />
+      <xs:enumeration value="Productos" />
+      <xs:enumeration value="Recurso" />
+      <xs:enumeration value="RecursoRecurso" />
+      <xs:enumeration value="RecursoTiposRecurso" />
+      <xs:enumeration value="Reserva" />
+      <xs:enumeration value="ReservaEstadosWorkFlow" />
+      <xs:enumeration value="Reservalook" />
+      <xs:enumeration value="ReservaProducto" />
+      <xs:enumeration value="ReservaDependiente" />
+      <xs:enumeration value="ReservaOutlook" />
+      <xs:enumeration value="Roles" />
+      <xs:enumeration value="RolesFuncionEntidad" />
+      <xs:enumeration value="SecretariasPrograma" />
+      <xs:enumeration value="SimuladorFiltros" />
+      <xs:enumeration value="Sistemas" />
+      <xs:enumeration value="Sponsor" />
+      <xs:enumeration value="TipoDocumento" />
+      <xs:enumeration value="TipoHorario" />
+      <xs:enumeration value="TipoPersona" />
+      <xs:enumeration value="TipoRecurso" />
+      <xs:enumeration value="TipoRecursoDependencias" />
+      <xs:enumeration value="TiposDeProducto" />
+      <xs:enumeration value="TiposParticipantes" />
+      <xs:enumeration value="TiposUbicacion" />
+      <xs:enumeration value="TopItemMenu" />
+      <xs:enumeration value="Trace" />
+      <xs:enumeration value="Versiones" />
+      <xs:enumeration value="ZonaGeografica" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Entidades" nillable="true" type="tns:Entidades" />
+</xs:schema>

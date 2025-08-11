@@ -1,0 +1,39 @@
+﻿<html>
+<head>
+<style>
+	.Titulo
+	{
+		border:solid 1px #c7cdda;
+		width:100%;
+		text-align:center;
+		font-family:Arial;
+		font-size:14px;
+	}
+	.tdTitulo
+	{
+		background-color: #dde4f1;
+		border:solid 1px #c7cdda;
+		width:150px;
+		text-align:center;
+		font-family:Arial;
+		font-size:13px;
+	}	
+	.tdContenido
+	{	
+		border:solid 1px #c7cdda;
+		width:150px;
+		text-align:center;
+		font-family:Arial;
+		font-size:11px;
+		vertical-align:Top;
+	}
+</style>
+</head>
+<body>
+<table cellpadding="0" cellspacing="0" align="center" width="70%" >
+{0}
+<tr><td class="tdTitulo">Observaciones</td><td class="tdTitulo" style="width:50px;">Estado</td><tr>
+{1}
+</table>
+</body>
+</html>

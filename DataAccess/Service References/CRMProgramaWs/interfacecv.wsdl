@@ -1,0 +1,1379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s2="http://tempuri.org/AbstractTypes" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="GetPrograma">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codPrograma" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProgramaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProgramaResult" type="tns:ArrayOfProgram" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProgram">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Program" nillable="true" type="tns:Program" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Program">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Anio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Programa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Version" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaInicio" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaFin" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Contacto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FormatoCursada" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Duracion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Costo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Moneda" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllProgramas">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllProgramasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllProgramasResult" type="tns:ArrayOfProgram" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAdmisionByAlumno">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAdmisionByAlumnoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAdmisionByAlumnoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosByProgramaEdicion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosByProgramaEdicionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnosByProgramaEdicionResult" type="tns:ArrayOfContact" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfContact">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Contact" nillable="true" type="tns:Contact" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Contact">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="idSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="segundo_nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nacionalidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ciudad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="codigopostal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="direccion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fechanacimiento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="pais" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="cargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="profesion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="universidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="direccionEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ciudadEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="provinciaEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="paisEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="codigopostalEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombreEmpresa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="cargoEmpresa" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAlumnoByID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnoByIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnoByIDResult" type="tns:Contact" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosByIDs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idContacto" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAlumnosByIDsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnosByIDsResult" type="tns:ArrayOfContact" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetParticipantesByProgramaId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetParticipantesByProgramaIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetParticipantesByProgramaIdResult" type="tns:ArrayOfParticipante" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfParticipante">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Participante" nillable="true" type="tns:Participante" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Participante">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="idSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="segundo_nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nacionalidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre_aula" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="tipo_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="numero_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="equipo" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContactsAndQrcode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContactsAndQrcodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContactsAndQrcodeResult" type="tns:ArrayOfContactoQR" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfContactoQR">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContactoQR" nillable="true" type="tns:ContactoQR" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContactoQR">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ContactID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Segundo_nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRImage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tipo_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Numero_doc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProspectosEvento">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:ObtenerProspectosDeEventoRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ObtenerProspectosDeEventoRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProductoId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProspectosEventoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProspectosEventoResult" type="tns:ObtenerProspectosDeEventoResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ObtenerProspectosDeEventoResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CodigoError" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DetalleExcepcion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MensajeError" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Estado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectosDTO" type="tns:ArrayOfProspectos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfProspectos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Prospectos" nillable="true" type="tns:Prospectos" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Prospectos">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoApellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoNombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoTipoDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoNroDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoTelefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoDireccion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoPais" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoProvincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoCiudad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoCodigoPostal" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProspectoGUID" type="s1:guid" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProspectoQR" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetParticipantesByProgramaIdD2L">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetParticipantesByProgramaIdD2LResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetParticipantesByProgramaIdD2LResult" type="tns:ArrayOfParticipanteD2L" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfParticipanteD2L">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ParticipanteD2L" nillable="true" type="tns:ParticipanteD2L" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ParticipanteD2L">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="idSiebel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="segundo_nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nacionalidad" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nombre_aula" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="activo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="tipo_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="numero_doc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="equipo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nivelDeInteres" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCantidadParticipantesByProgramaEdicionId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCantidadParticipantesByProgramaEdicionIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCantidadParticipantesByProgramaEdicionIdResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCantidadParticipantesByEventoPacID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="evento" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCantidadParticipantesByEventoPacIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCantidadParticipantesByEventoPacIDResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosByIDprograma">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idPrograma" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosByIDprogramaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnosByIDprogramaResult" type="tns:ArrayOfContact" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosD2LByProgramaEdicion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programaedicion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnosD2LByProgramaEdicionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnosD2LByProgramaEdicionResult" type="tns:ArrayOfContactD2L" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfContactD2L">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContactD2L" nillable="true" type="tns:ContactD2L" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContactD2L">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Contact">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="industriaEmpresa" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetAlumnoD2LbyId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAlumnoD2LbyIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAlumnoD2LbyIdResult" type="tns:ContactD2L" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ArrayOfProgram" nillable="true" type="tns:ArrayOfProgram" />
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="ArrayOfContact" nillable="true" type="tns:ArrayOfContact" />
+      <s:element name="Contact" nillable="true" type="tns:Contact" />
+      <s:element name="ArrayOfParticipante" nillable="true" type="tns:ArrayOfParticipante" />
+      <s:element name="ArrayOfContactoQR" nillable="true" type="tns:ArrayOfContactoQR" />
+      <s:element name="ArrayOfParticipanteD2L" nillable="true" type="tns:ArrayOfParticipanteD2L" />
+      <s:element name="int" type="s:int" />
+      <s:element name="ArrayOfContactD2L" nillable="true" type="tns:ArrayOfContactD2L" />
+      <s:element name="ContactD2L" nillable="true" type="tns:ContactD2L" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+    <s:schema targetNamespace="http://tempuri.org/AbstractTypes">
+      <s:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <s:complexType name="StringArray">
+        <s:complexContent mixed="false">
+          <s:restriction base="soapenc:Array">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="unbounded" name="String" type="s:string" />
+            </s:sequence>
+          </s:restriction>
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetProgramaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPrograma" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProgramasSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllProgramas" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProgramasSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllProgramasResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAdmisionByAlumnoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAdmisionByAlumno" />
+  </wsdl:message>
+  <wsdl:message name="GetAdmisionByAlumnoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAdmisionByAlumnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByProgramaEdicion" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByProgramaEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnoByID" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnoByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByIDs" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByIDsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetParticipantesByProgramaId" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetParticipantesByProgramaIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContactsAndQrcode" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContactsAndQrcodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProspectosEventoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProspectosEvento" />
+  </wsdl:message>
+  <wsdl:message name="GetProspectosEventoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProspectosEventoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LSoapIn">
+    <wsdl:part name="parameters" element="tns:GetParticipantesByProgramaIdD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LSoapOut">
+    <wsdl:part name="parameters" element="tns:GetParticipantesByProgramaIdD2LResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCantidadParticipantesByProgramaEdicionId" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCantidadParticipantesByProgramaEdicionIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCantidadParticipantesByEventoPacID" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCantidadParticipantesByEventoPacIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByIDprograma" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnosByIDprogramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnosD2LByProgramaEdicion" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnosD2LByProgramaEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAlumnoD2LbyId" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAlumnoD2LbyIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramaHttpGetIn">
+    <wsdl:part name="codPrograma" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramaHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProgram" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProgramasHttpGetIn" />
+  <wsdl:message name="GetAllProgramasHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProgram" />
+  </wsdl:message>
+  <wsdl:message name="GetAdmisionByAlumnoHttpGetIn" />
+  <wsdl:message name="GetAdmisionByAlumnoHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDHttpGetIn">
+    <wsdl:part name="Id" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:Contact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsHttpGetIn">
+    <wsdl:part name="idContacto" type="s2:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipante" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactoQR" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipanteD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDHttpGetIn">
+    <wsdl:part name="evento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaHttpGetIn">
+    <wsdl:part name="idPrograma" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionHttpGetIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdHttpGetIn">
+    <wsdl:part name="id" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:ContactD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramaHttpPostIn">
+    <wsdl:part name="codPrograma" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramaHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProgram" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProgramasHttpPostIn" />
+  <wsdl:message name="GetAllProgramasHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProgram" />
+  </wsdl:message>
+  <wsdl:message name="GetAdmisionByAlumnoHttpPostIn" />
+  <wsdl:message name="GetAdmisionByAlumnoHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByProgramaEdicionHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDHttpPostIn">
+    <wsdl:part name="Id" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoByIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:Contact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsHttpPostIn">
+    <wsdl:part name="idContacto" type="s2:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDsHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipante" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsAndQrcodeHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactoQR" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetParticipantesByProgramaIdD2LHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfParticipanteD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByProgramaEdicionIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDHttpPostIn">
+    <wsdl:part name="evento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCantidadParticipantesByEventoPacIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaHttpPostIn">
+    <wsdl:part name="idPrograma" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosByIDprogramaHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContact" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionHttpPostIn">
+    <wsdl:part name="programaedicion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnosD2LByProgramaEdicionHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactD2L" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdHttpPostIn">
+    <wsdl:part name="id" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAlumnoD2LbyIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:ContactD2L" />
+  </wsdl:message>
+  <wsdl:portType name="InterfaceCVSoap">
+    <wsdl:operation name="GetPrograma">
+      <wsdl:input message="tns:GetProgramaSoapIn" />
+      <wsdl:output message="tns:GetProgramaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <wsdl:input message="tns:GetAllProgramasSoapIn" />
+      <wsdl:output message="tns:GetAllProgramasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <wsdl:input message="tns:GetAdmisionByAlumnoSoapIn" />
+      <wsdl:output message="tns:GetAdmisionByAlumnoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosByProgramaEdicionSoapIn" />
+      <wsdl:output message="tns:GetAlumnosByProgramaEdicionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <wsdl:input message="tns:GetAlumnoByIDSoapIn" />
+      <wsdl:output message="tns:GetAlumnoByIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <wsdl:input message="tns:GetAlumnosByIDsSoapIn" />
+      <wsdl:output message="tns:GetAlumnosByIDsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdSoapIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <wsdl:input message="tns:GetContactsAndQrcodeSoapIn" />
+      <wsdl:output message="tns:GetContactsAndQrcodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProspectosEvento">
+      <wsdl:input message="tns:GetProspectosEventoSoapIn" />
+      <wsdl:output message="tns:GetProspectosEventoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdD2LSoapIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdD2LSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <wsdl:input message="tns:GetCantidadParticipantesByProgramaEdicionIdSoapIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByProgramaEdicionIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <wsdl:input message="tns:GetCantidadParticipantesByEventoPacIDSoapIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByEventoPacIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <wsdl:input message="tns:GetAlumnosByIDprogramaSoapIn" />
+      <wsdl:output message="tns:GetAlumnosByIDprogramaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosD2LByProgramaEdicionSoapIn" />
+      <wsdl:output message="tns:GetAlumnosD2LByProgramaEdicionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <wsdl:input message="tns:GetAlumnoD2LbyIdSoapIn" />
+      <wsdl:output message="tns:GetAlumnoD2LbyIdSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceCVHttpGet">
+    <wsdl:operation name="GetPrograma">
+      <wsdl:input message="tns:GetProgramaHttpGetIn" />
+      <wsdl:output message="tns:GetProgramaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <wsdl:input message="tns:GetAllProgramasHttpGetIn" />
+      <wsdl:output message="tns:GetAllProgramasHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <wsdl:input message="tns:GetAdmisionByAlumnoHttpGetIn" />
+      <wsdl:output message="tns:GetAdmisionByAlumnoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosByProgramaEdicionHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnosByProgramaEdicionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <wsdl:input message="tns:GetAlumnoByIDHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnoByIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <wsdl:input message="tns:GetAlumnosByIDsHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnosByIDsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdHttpGetIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <wsdl:input message="tns:GetContactsAndQrcodeHttpGetIn" />
+      <wsdl:output message="tns:GetContactsAndQrcodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdD2LHttpGetIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdD2LHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <wsdl:input message="tns:GetCantidadParticipantesByProgramaEdicionIdHttpGetIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByProgramaEdicionIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <wsdl:input message="tns:GetCantidadParticipantesByEventoPacIDHttpGetIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByEventoPacIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <wsdl:input message="tns:GetAlumnosByIDprogramaHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnosByIDprogramaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosD2LByProgramaEdicionHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnosD2LByProgramaEdicionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <wsdl:input message="tns:GetAlumnoD2LbyIdHttpGetIn" />
+      <wsdl:output message="tns:GetAlumnoD2LbyIdHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceCVHttpPost">
+    <wsdl:operation name="GetPrograma">
+      <wsdl:input message="tns:GetProgramaHttpPostIn" />
+      <wsdl:output message="tns:GetProgramaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <wsdl:input message="tns:GetAllProgramasHttpPostIn" />
+      <wsdl:output message="tns:GetAllProgramasHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <wsdl:input message="tns:GetAdmisionByAlumnoHttpPostIn" />
+      <wsdl:output message="tns:GetAdmisionByAlumnoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosByProgramaEdicionHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnosByProgramaEdicionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <wsdl:input message="tns:GetAlumnoByIDHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnoByIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <wsdl:input message="tns:GetAlumnosByIDsHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnosByIDsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdHttpPostIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <wsdl:input message="tns:GetContactsAndQrcodeHttpPostIn" />
+      <wsdl:output message="tns:GetContactsAndQrcodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <wsdl:input message="tns:GetParticipantesByProgramaIdD2LHttpPostIn" />
+      <wsdl:output message="tns:GetParticipantesByProgramaIdD2LHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <wsdl:input message="tns:GetCantidadParticipantesByProgramaEdicionIdHttpPostIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByProgramaEdicionIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <wsdl:input message="tns:GetCantidadParticipantesByEventoPacIDHttpPostIn" />
+      <wsdl:output message="tns:GetCantidadParticipantesByEventoPacIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <wsdl:input message="tns:GetAlumnosByIDprogramaHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnosByIDprogramaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <wsdl:input message="tns:GetAlumnosD2LByProgramaEdicionHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnosD2LByProgramaEdicionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <wsdl:input message="tns:GetAlumnoD2LbyIdHttpPostIn" />
+      <wsdl:output message="tns:GetAlumnoD2LbyIdHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="InterfaceCVSoap" type="tns:InterfaceCVSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetPrograma">
+      <soap:operation soapAction="http://tempuri.org/GetPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <soap:operation soapAction="http://tempuri.org/GetAllProgramas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <soap:operation soapAction="http://tempuri.org/GetAdmisionByAlumno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnosByProgramaEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnoByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnosByIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <soap:operation soapAction="http://tempuri.org/GetParticipantesByProgramaId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <soap:operation soapAction="http://tempuri.org/GetContactsAndQrcode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProspectosEvento">
+      <soap:operation soapAction="http://tempuri.org/GetProspectosEvento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <soap:operation soapAction="http://tempuri.org/GetParticipantesByProgramaIdD2L" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <soap:operation soapAction="http://tempuri.org/GetCantidadParticipantesByProgramaEdicionId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <soap:operation soapAction="http://tempuri.org/GetCantidadParticipantesByEventoPacID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnosByIDprograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnosD2LByProgramaEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <soap:operation soapAction="http://tempuri.org/GetAlumnoD2LbyId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCVSoap12" type="tns:InterfaceCVSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetPrograma">
+      <soap12:operation soapAction="http://tempuri.org/GetPrograma" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <soap12:operation soapAction="http://tempuri.org/GetAllProgramas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <soap12:operation soapAction="http://tempuri.org/GetAdmisionByAlumno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnosByProgramaEdicion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnoByID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnosByIDs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <soap12:operation soapAction="http://tempuri.org/GetParticipantesByProgramaId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <soap12:operation soapAction="http://tempuri.org/GetContactsAndQrcode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProspectosEvento">
+      <soap12:operation soapAction="http://tempuri.org/GetProspectosEvento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <soap12:operation soapAction="http://tempuri.org/GetParticipantesByProgramaIdD2L" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <soap12:operation soapAction="http://tempuri.org/GetCantidadParticipantesByProgramaEdicionId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <soap12:operation soapAction="http://tempuri.org/GetCantidadParticipantesByEventoPacID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnosByIDprograma" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnosD2LByProgramaEdicion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <soap12:operation soapAction="http://tempuri.org/GetAlumnoD2LbyId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCVHttpGet" type="tns:InterfaceCVHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetPrograma">
+      <http:operation location="/GetPrograma" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <http:operation location="/GetAllProgramas" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <http:operation location="/GetAdmisionByAlumno" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <http:operation location="/GetAlumnosByProgramaEdicion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <http:operation location="/GetAlumnoByID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <http:operation location="/GetAlumnosByIDs" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <http:operation location="/GetParticipantesByProgramaId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <http:operation location="/GetContactsAndQrcode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <http:operation location="/GetParticipantesByProgramaIdD2L" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <http:operation location="/GetCantidadParticipantesByProgramaEdicionId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <http:operation location="/GetCantidadParticipantesByEventoPacID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <http:operation location="/GetAlumnosByIDprograma" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <http:operation location="/GetAlumnosD2LByProgramaEdicion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <http:operation location="/GetAlumnoD2LbyId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCVHttpPost" type="tns:InterfaceCVHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetPrograma">
+      <http:operation location="/GetPrograma" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProgramas">
+      <http:operation location="/GetAllProgramas" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdmisionByAlumno">
+      <http:operation location="/GetAdmisionByAlumno" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByProgramaEdicion">
+      <http:operation location="/GetAlumnosByProgramaEdicion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoByID">
+      <http:operation location="/GetAlumnoByID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDs">
+      <http:operation location="/GetAlumnosByIDs" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaId">
+      <http:operation location="/GetParticipantesByProgramaId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsAndQrcode">
+      <http:operation location="/GetContactsAndQrcode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParticipantesByProgramaIdD2L">
+      <http:operation location="/GetParticipantesByProgramaIdD2L" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByProgramaEdicionId">
+      <http:operation location="/GetCantidadParticipantesByProgramaEdicionId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCantidadParticipantesByEventoPacID">
+      <http:operation location="/GetCantidadParticipantesByEventoPacID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosByIDprograma">
+      <http:operation location="/GetAlumnosByIDprograma" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnosD2LByProgramaEdicion">
+      <http:operation location="/GetAlumnosD2LByProgramaEdicion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAlumnoD2LbyId">
+      <http:operation location="/GetAlumnoD2LbyId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InterfaceCV">
+    <wsdl:port name="InterfaceCVSoap" binding="tns:InterfaceCVSoap">
+      <soap:address location="http://10.80.200.122:4545/interfacecv.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCVSoap12" binding="tns:InterfaceCVSoap12">
+      <soap12:address location="http://10.80.200.122:4545/interfacecv.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCVHttpGet" binding="tns:InterfaceCVHttpGet">
+      <http:address location="http://10.80.200.122:4545/interfacecv.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCVHttpPost" binding="tns:InterfaceCVHttpPost">
+      <http:address location="http://10.80.200.122:4545/interfacecv.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.User" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.Enrollment" />
+  <xs:complexType name="ArrayOfOrgUnitUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OrgUnitUser" nillable="true" type="tns:OrgUnitUser" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOrgUnitUser" nillable="true" type="tns:ArrayOfOrgUnitUser" />
+  <xs:complexType name="OrgUnitUser">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.Enrollment" minOccurs="0" name="Role" nillable="true" type="q1:RoleInfo" />
+      <xs:element minOccurs="0" name="User" nillable="true" type="tns:User" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OrgUnitUser" nillable="true" type="tns:OrgUnitUser" />
+  <xs:complexType name="User">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DisplayName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Identifier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MiddleName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrgDefinedId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProfileBadgeUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProfileIdentifier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="User" nillable="true" type="tns:User" />
+  <xs:complexType name="ArrayOfUserData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserData" nillable="true" type="tns:UserData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserData" nillable="true" type="tns:ArrayOfUserData" />
+  <xs:complexType name="UserData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activation" nillable="true" type="tns:UserActivationData" />
+      <xs:element minOccurs="0" name="ExternalEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MiddleName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrgDefinedId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrgId" type="xs:int" />
+      <xs:element minOccurs="0" name="UniqueIdentifier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserData" nillable="true" type="tns:UserData" />
+  <xs:complexType name="UserActivationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserActivationData" nillable="true" type="tns:UserActivationData" />
+</xs:schema>

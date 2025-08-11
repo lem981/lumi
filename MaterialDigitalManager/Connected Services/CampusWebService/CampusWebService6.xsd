@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Response" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.OrgUnits" />
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos" />
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" />
+  <xs:complexType name="ArrayOfItemDto">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ItemDto" nillable="true" type="tns:ItemDto" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfItemDto" nillable="true" type="tns:ArrayOfItemDto" />
+  <xs:complexType name="ItemDto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Disabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Selected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ItemDto" nillable="true" type="tns:ItemDto" />
+  <xs:complexType name="ProcesamientoResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IdProcesamiento" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ProcesamientoResponse" nillable="true" type="tns:ProcesamientoResponse" />
+  <xs:complexType name="Response">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exitoso" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MensajeError" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Response" nillable="true" type="tns:Response" />
+  <xs:complexType name="CrearProgramaResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IdProcesamiento" type="xs:int" />
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.D2L.OrgUnits" minOccurs="0" name="Programa" nillable="true" type="q1:OrgUnitProperties" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CrearProgramaResponse" nillable="true" type="tns:CrearProgramaResponse" />
+  <xs:complexType name="ListProgramasResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos" minOccurs="0" name="Items" nillable="true" type="q2:ArrayOfProgramaDto" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListProgramasResponse" nillable="true" type="tns:ListProgramasResponse" />
+  <xs:complexType name="ListItemResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Items" nillable="true" type="tns:ArrayOfItemDto" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListItemResponse" nillable="true" type="tns:ListItemResponse" />
+  <xs:complexType name="ListNotificacionErrorResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" minOccurs="0" name="Items" nillable="true" type="q3:ArrayOfNotificacionErrorDto" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListNotificacionErrorResponse" nillable="true" type="tns:ListNotificacionErrorResponse" />
+  <xs:complexType name="ListProcesamientoResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" minOccurs="0" name="Items" nillable="true" type="q4:ArrayOfProcesamientoDto" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListProcesamientoResponse" nillable="true" type="tns:ListProcesamientoResponse" />
+  <xs:complexType name="NotificacionEmailResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" minOccurs="0" name="Items" nillable="true" type="q5:ArrayOfNotificacionEmailDto" />
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Errores" minOccurs="0" name="Notificacion" nillable="true" type="q6:NotificacionEmailDto" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NotificacionEmailResponse" nillable="true" type="tns:NotificacionEmailResponse" />
+</xs:schema>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<mail>
+	<header>
+		<![CDATA[ <div style='font-family:verdana; font-size:10pt'>
+                        </br></br>
+						Dear particpant,</br>
+						Changes have been made to the <b>|Programa|</b> Program.
+						</br>
+						The changes summarized below have been made today. You can also consult them online by accessing to our <a href='|UrlFrontEnd|'>Virtual Campus</a>, 
+						Where they are marked with the following alert  <img src=cid:alertImage style='width: 20px; height: 20px;' />.
+						Please remember that, if changes have been made to materials, you will need to download them again in order to read them.</br>]]>
+	</header>
+  <body>
+    
+    <turnomanana> <![CDATA[MORNING SHIFT]]></turnomanana>
+    <turnotarde> <![CDATA[AFTERNOON SHIFT]]></turnotarde>
+    <turnonoche> <![CDATA[NIGHT SHIFT]]></turnonoche>
+
+    <bloquesintitulo> <![CDATA[BLOCK UNTITLED]]></bloquesintitulo>
+    
+    <grupobloques> <![CDATA[<p style='font-weight:bold;'>|GRUPOBLOQUES|</p>]]></grupobloques>
+
+    <bloqueturno> <![CDATA[<p style='text-decoration:underline'>|BLOQUESTURNO|:</p>]]></bloqueturno>
+
+    <htmlbegin><![CDATA[<ul>]]></htmlbegin>
+
+    <addmaterial>
+      <![CDATA[ <li>
+                      Material have been added on <b>|BLOQUETITULO|</b>, titled: <b>|TITULO|</b>, planned for |BLOQUEHORARIO| hs.</li>]]>
+    </addmaterial>
+
+    <removematerial>
+      <![CDATA[ <li>
+                       Material have been deleted  on <b>|BLOQUETITULO|</b>, titled: <b>|TITULO|</b>, planned for |BLOQUEHORARIO| hs.</li>]]>
+    </removematerial>
+
+    <atributo>
+      <![CDATA[ <li>
+                        The Material <b>|TITULO|</b> in <b>|BLOQUETITULO|</b> planned for |BLOQUEHORARIO| hs. will be handed out in class</li>]]>
+    </atributo>
+
+    <actividades>
+      <![CDATA[  <li>
+                          These changes have been recorded on <b>|BLOQUETITULO|</b> planned for |BLOQUEHORARIO| hs.</li>]]>
+    </actividades>
+
+    <profesores>
+      <![CDATA[ <li>
+                        |NOMBREPROFESOR| will be the proffessor in charge of <b>|BLOQUETITULO|</b> planned for |BLOQUEHORARIO| hs.</li>]]>
+    </profesores>
+
+    <htmlend><![CDATA[</ul>]]></htmlend>
+
+  </body>
+	<footer>
+		 <![CDATA[</br>For any questions on inquiries, please do not hesitate to contact the |PUESTO|</br></br>
+              Kind Regards, Program Heads</br></br>
+         </div>
+		<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana;">
+		<p style="text-decoration:underline;color:gray;font-size:9pt;">
+		Please do not reply this email, as it has been sent from an automatic email address. 
+		</p>
+		Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+		Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+		This message cannot be reproduced totally or partially without written permission from IAE. All rights reserved.<br/>
+		</div>
+		<br/>
+		<br/>
+
+]]>
+	</footer>
+	
+</mail>

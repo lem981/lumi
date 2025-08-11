@@ -1,0 +1,332 @@
+﻿@using Resources;
+<!DOCTYPE HTML >
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,maximum-scale=1.0,minimum-scale=0.7,initial-scale=0.7,user-scalable=yes">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>@Resources.TituloPagina</title>
+    <style type="text/css">
+article, aside, details, figcaption, figure, footer, header, hgroup, main, nav, section, summary { display: block; }
+audio, canvas, video { display: inline-block; }
+audio:not([controls]) { display: none; height: 0px; }
+[hidden] { display: none; }
+html { font-family: sans-serif; }
+body { margin: 0px; }
+a:focus { outline: dotted thin; }
+a:active, a:hover { outline: 0px; }
+h1 { margin: 0.67em 0px; font-size: 2em; }
+abbr[title] { border-bottom-width: 1px; border-bottom-style: dotted; }
+b, strong { font-weight: bold; }
+dfn { font-style: italic; }
+hr { height: 0px; box-sizing: content-box; }
+mark { color: rgb(0, 0, 0); background: rgb(255, 255, 0); }
+code, kbd, pre, samp { font-family: monospace, serif; font-size: 1em; }
+pre { white-space: pre-wrap; }
+q { quotes: “, ”, ‘, ’; }
+small { font-size: 80%; }
+sub, sup { position: relative; font-size: 75%; line-height: 0; vertical-align: baseline; }
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+img { border: 0px; }
+svg:not(:root) { overflow: hidden; }
+figure { margin: 0px; }
+fieldset { padding: 0.35em 0.625em 0.75em; margin: 0px 2px; border: 1px solid rgb(192, 192, 192); }
+legend { padding: 0px; border: 0px; }
+button, input, select, textarea { margin: 0px; font-family: inherit; font-size: 100%; }
+button, input { line-height: normal; }
+button, select { text-transform: none; }
+button, html input[type="button"], input[type="reset"], input[type="submit"] { cursor: pointer; -webkit-appearance: button; }
+button[disabled], html input[disabled] { cursor: default; }
+textarea { overflow: auto; vertical-align: top; }
+table { border-spacing: 0px; }
+print { }
+*, ::before, ::after { box-sizing: border-box; }
+html { font-size: 62.5%; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.428571429; color: rgb(51, 51, 51); background-color: rgb(255, 255, 255); }
+input, button, select, textarea { font-family: inherit; font-size: inherit; line-height: inherit; }
+button, input, select[multiple], textarea { background-image: none; }
+a { color: rgb(66, 139, 202); text-decoration: none; }
+img { vertical-align: middle; }
+hr { margin-top: 20px; margin-bottom: 20px; border-width: 1px 0px 0px; border-top-style: solid; border-top-color: rgb(238, 238, 238); }
+p { margin: 0px 0px 10px; }
+small { font-size: 85%; }
+cite { font-style: normal; }
+h1, h2, h3 { margin-top: 20px; margin-bottom: 10px; }
+h4, h5, h6 { margin-top: 10px; margin-bottom: 10px; }
+ul, ol { margin-top: 0px; margin-bottom: 10px; }
+ul ul, ol ul, ul ol, ol ol { margin-bottom: 0px; }
+dl { margin-bottom: 20px; }
+dt, dd { line-height: 1.428571429; }
+dt { font-weight: bold; }
+dd { margin-left: 0px; }
+abbr[title], abbr[data-original-title] { cursor: help; border-bottom-width: 1px; border-bottom-style: dotted; border-bottom-color: rgb(153, 153, 153); }
+blockquote { padding: 10px 20px; margin: 0px 0px 20px; border-left-width: 5px; border-left-style: solid; border-left-color: rgb(238, 238, 238); }
+blockquote p { font-size: 17.5px; font-weight: 300; line-height: 1.25; }
+blockquote p:last-child { margin-bottom: 0px; }
+blockquote small { display: block; line-height: 1.428571429; color: rgb(153, 153, 153); }
+blockquote small::before { content: '— '; }
+q::before, q::after, blockquote::before, blockquote::after { content: ''; }
+address { display: block; margin-bottom: 20px; font-style: normal; line-height: 1.428571429; }
+code, pre { font-family: Monaco, Menlo, Consolas, 'Courier New', monospace; }
+code { padding: 2px 4px; font-size: 90%; color: rgb(199, 37, 78); white-space: nowrap; border-radius: 4px; background-color: rgb(249, 242, 244); }
+pre { display: block; padding: 9.5px; margin: 0px 0px 10px; font-size: 13px; line-height: 1.428571429; color: rgb(51, 51, 51); word-break: break-all; word-wrap: break-word; border: 1px solid rgb(204, 204, 204); border-radius: 4px; background-color: rgb(245, 245, 245); }
+pre code { padding: 0px; font-size: inherit; color: inherit; white-space: pre-wrap; border: 0px; background-color: transparent; }
+.row { margin-right: -15px; margin-left: -15px; }
+.row::before, .row::after { display: table; content: ' '; }
+.row::after { clear: both; }
+.row::before, .row::after { display: table; content: ' '; }
+.row::after { clear: both; }
+.col-xs-1, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9, .col-xs-10, .col-xs-11, .col-xs-12, .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12, .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12, .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-10, .col-lg-11, .col-lg-12 { position: relative; min-height: 1px; padding-right: 15px; padding-left: 15px; }
+.col-xs-1, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9, .col-xs-10, .col-xs-11 { float: left; }
+.col-xs-3 { width: 25%; }
+.col-xs-5 { width: 41.6666666666667%; }
+.col-xs-8 { width: 66.6666666666667%; }
+table { max-width: 100%; background-color: transparent; }
+th { text-align: left; }
+table col[class*="col-"] { display: table-column; float: none; }
+table td[class*="col-"], table th[class*="col-"] { display: table-cell; float: none; }
+fieldset { padding: 0px; margin: 0px; border: 0px; }
+legend { display: block; width: 100%; padding: 0px; margin-bottom: 20px; font-size: 21px; line-height: inherit; color: rgb(51, 51, 51); border-width: 0px 0px 1px; border-bottom-style: solid; border-bottom-color: rgb(229, 229, 229); }
+label { display: inline-block; margin-bottom: 5px; font-weight: bold; }
+input[type="search"] { box-sizing: border-box; }
+input[type="radio"], input[type="checkbox"] { margin: 4px 0px 0px; line-height: normal; }
+input[type="file"] { display: block; }
+select[multiple], select[size] { height: auto; }
+select optgroup { font-family: inherit; font-size: inherit; font-style: inherit; }
+input[type="file"]:focus, input[type="radio"]:focus, input[type="checkbox"]:focus { outline: -webkit-focus-ring-color auto 5px; outline-offset: -2px; }
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { height: auto; }
+font-face { font-family: 'Glyphicons Halflings'; src: url(http://localhost:19500/fonts/glyphicons-halflings-regular.eot?#iefix) format(embedded-opentype), url(http://localhost:19500/fonts/glyphicons-halflings-regular.woff) format(woff), url(http://localhost:19500/fonts/glyphicons-halflings-regular.ttf) format(truetype), url(http://localhost:19500/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular) format(svg); }
+keyframes progress-bar-stripes { }
+print { }
+body { height: 100%; padding-top: 50px; padding-bottom: 100px; min-width: 1200px; }
+.listadoBloqueCell { height: 100%; padding: 20px; float: left; position: relative; right: 30%; width: 30% !important; }
+.materialesCell { height: 100%; width: 69.9%; padding: 20px; float: left; position: relative; right: 30%; }
+.mainRowListado { margin-bottom: 1px; overflow: hidden; }
+.fechaListado { font-family: Arial; font-size: 95%; color: rgb(91, 147, 110); padding-top: 5px; padding-bottom: 5px; border-bottom-width: 1px; border-bottom-style: dotted; border-bottom-color: rgba(0, 0, 0, 0.6); font-weight: bold; height: 50px; }
+.tituloListado { font-family: Arial; font-size: 120%; font-weight: bold; color: rgb(90, 90, 90); padding-top: 5px; padding-bottom: 5px; border-bottom-width: 1px; border-bottom-style: dotted; border-bottom-color: rgba(0, 0, 0, 0.6); }
+.profesoresListado { font-family: Arial; font-size: 80%; padding-top: 5px; padding-bottom: 5px; color: rgb(90, 90, 90); border-bottom-width: 1px; border-bottom-style: dotted; border-bottom-color: rgba(0, 0, 0, 0.6); font-weight: normal !important; }
+.profesoresListado label { font-weight: normal !important; }
+.aulaListado { font-family: Arial; font-size: 95%; padding-top: 5px; padding-bottom: 5px; color: rgb(91, 147, 110); font-weight: bold !important; }
+.actividadRow { height: 35px; border-top-width: 5px; border-top-style: solid; }
+.actividadRow td { color: rgb(0, 0, 0); font-size: 85%; }
+.materialRow { height: 35px; }
+.materialRow td { font-family: Arial; font-size: 100%;}
+.materialExistente td { color: rgb(90, 90, 90); }
+.container1 { float: left; left: 100%; width: 100%; padding-bottom: 5px; position: relative; }
+.container2 { float: left; width: 100%; position: relative; right: 70%; }
+.row { margin-right: -15px; margin-left: -15px; }
+.col-xs-3 { width: 25%; }
+.col-xs-5 { width: 41.6666666666667%; }
+.col-xs-8 { width: 66.6666666666667%; }
+.bloqueCentral
+{
+  padding-top:20px;
+  display: table;
+  width: 70%;
+  text-align: center;
+}
+.spanPrograma {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+    </style>
+</head>
+<body>
+@model FrontEnd.Models.HomeViewModel
+@using FrontEnd.Entities;
+@{
+    System.Globalization.CultureInfo culture = System.Threading.Thread.CurrentThread.CurrentUICulture;
+    var ClientIp = Request.ServerVariables["REMOTE_ADDR"].ToString();
+    var groupbyFecha = Model.BloquesListado.OrderBy(b => b.Fecha).ThenBy(b => b.Turno).GroupBy(bl => bl.Fecha);
+    
+}
+<div style="">
+    <div style="float: left; margin-bottom:40px; width:30%;"><img src="@Server.MapPath("~/Images/logoIAEblancoPDF.jpg")" style="width: 150px;height:160px; "/></div>
+    <div class="bloqueCentral" style="width: 70%;">
+        <span class="spanPrograma" style="font-size:2em;">@Session["NombrePrograma"] </span><br /><br />
+    </div>
+    <div class="bloqueCentral">
+    @{  
+        var nombreModulo = string.Empty;
+        try
+        {
+            nombreModulo = Session["NombreMateria"].ToString().Trim(); 
+            if (culture.Name.Contains("es"))
+            { 
+                if (string.IsNullOrEmpty(nombreModulo))
+                {
+                    nombreModulo = Session["NombreModulo"].ToString().Trim(); 
+                } else {
+                    nombreModulo = "Materia Electiva: " + nombreModulo;
+                }
+            }
+            else
+            { 
+                if (string.IsNullOrEmpty(nombreModulo))
+                {
+                    nombreModulo = Session["NombreModulo"].ToString().Trim();
+                    nombreModulo = (nombreModulo.Contains("Modulo")) ? nombreModulo.Replace("Modulo", "Module ").Trim() : nombreModulo;
+                } else {
+                    nombreModulo = "Subject: " + nombreModulo;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        var firstBloque = true;
+    }
+        <span class="spanPrograma" style="font-size:x-large">@nombreModulo</span>
+    </div>
+</div>
+@foreach (var bf in groupbyFecha)
+{ var fechaDelBloque = string.Empty;
+var sizeOfLine = string.Empty;
+    <div class="row" style="margin-bottom: 4px; margin-left: 0px; margin-right: 0px; clear:left;">
+        @foreach (var bloque in bf)
+        {
+            if (fechaDelBloque != bloque.Fecha.ToString())
+            {
+                fechaDelBloque = bloque.Fecha.ToString();
+                if (firstBloque == false)
+                { sizeOfLine = "3px"; }
+                else
+                { 
+                    sizeOfLine = "1px";
+                    firstBloque = false;
+                }
+            }
+            else
+            {
+                sizeOfLine = "1px";
+            }
+            <div class="row mainRowListado">
+                <div class="container2">
+                    <div class="container1">
+                    <div style="height:@sizeOfLine; background: #D8D8D8;"></div>
+                        <div class="col-xs-3 listadoBloqueCell" >
+                            <div class="tituloListado">
+                                <label>@bloque.Materia</label><br />
+                                <label style="font-weight: normal !important">@bloque.Titulo</label><br />
+                            </div>
+                            <div class="fechaListado">
+                                @{
+
+            var fecha = String.Empty;
+            if (culture.Name.Contains("es"))
+            {
+                fecha = culture.TextInfo.ToTitleCase(bloque.Fecha.ToString("dddd d/MM"));
+
+            }
+            else
+            {
+                fecha = culture.TextInfo.ToTitleCase(bloque.Fecha.ToString("dddd MM/d"));
+            }
+                                }
+                                @if (bloque.ModificacionesBloque.Any(m => m.TipoCambio.Equals(ModificacionBloqueFrontEnd.TipoCambioEnum.Horario)))
+                                {
+                                    <div class="col-xs-5" style="padding-left: 0px; padding-right: 0px;">
+                                        @fecha
+                                        <br />
+                                        @bloque.Horario
+                                    </div>
+                                }
+                                else
+                                {
+                                    @fecha
+                                    <br />
+                                    @bloque.Horario
+                                }
+                            </div>
+                            @if (bloque.Profesores.Count > 0)
+                            {
+                                <div class="profesoresListado">
+                                    @{
+                                var profesores = bloque.Profesores.OrderBy(prof => prof.Apellido).ThenBy(prof => prof.FechaAlta).GroupBy(pr => new { pr.Nombre, pr.Apellido, pr.Titulo }).Select(g => g.First());
+                                foreach (var p in profesores.Take(3))
+                                { 
+                                       
+                                        <label>@p.Titulo @p.Nombre @p.Apellido
+                                        </label>
+                                }
+                                    }
+                                    @if (profesores.Count() > 3)
+                                    { 
+                                        <label>
+                                            ...</label>
+                                    }
+                                </div>
+                            }
+                            <div class="aulaListado">
+                                @{
+                            var aula = String.Empty;
+                            if (culture.Name.Contains("es"))
+                            {
+                                aula = bloque.Aula.Replace("EDIFICIO", "EDIF.").Trim();
+                            }
+                            else
+                            {
+                                aula = bloque.Aula.Replace("EDIFICIO", "Building: ").Replace("AULA", "Room");
+                            }
+                                }
+                                @aula
+                            </div>
+                        </div>
+                        <div class="col-xs-8 materialesCell" >
+                            <table style="width: 100%">
+                                @foreach (var a in bloque.Actividades)
+                                {
+                                    string padding = (a.Materiales.Count == 0) ? "5px;" : "0px;";
+                                    <tr class="actividadRow">
+                                        <td style="width: 25%;" colspan="2">@a.Horario
+                                        </td>
+                                        <td colspan="4">@a.Titulo&nbsp&nbsp
+                                        </td>
+                                    </tr>
+                                    foreach (var m in a.Materiales)
+                                    {
+                                    <tr class="materialRow materialExistente">
+                                        <td style="width: 25%; padding-left: 5px;" colspan="2">
+                                            @m.Tipo:
+                                        </td>
+                                        <td style="font-style: italic; width: 20%;">
+                                            @m.Codigo
+                                        </td>
+                                        <td style="font-weight: bold; width: 55%;">
+                                            @{
+                                        var comentario = string.IsNullOrEmpty(m.Comentario) ? string.Empty : " (" + m.Comentario + ")";
+                                        var tituloMaterial = m.EnCarpeta ? m.Titulo : m.Titulo + " " + @Resources.ComentarioEnCarpeta;
+
+                                        tituloMaterial = tituloMaterial + comentario;
+                                            }
+
+                                            @if (!m.EnCarpeta)
+                                            {
+                                                <label>@tituloMaterial</label>
+                                            }
+                                            else
+                                            {
+                                                <a href="" target="_blank">@tituloMaterial</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                        
+                                    }
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        }
+    </div>  
+
+}
+</body>
+</html>

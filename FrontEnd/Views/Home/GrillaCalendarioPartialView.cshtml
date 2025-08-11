@@ -1,0 +1,542 @@
+﻿@model FrontEnd.Models.HomeViewModel
+@using Resources;
+@if (Model.Bloques.Count > 0)
+{
+    var ClientIp = Request.ServerVariables["REMOTE_ADDR"].ToString();
+    var culture = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var spanishCulture = "es";
+
+    var bloques = Model.Bloques;
+
+    var tieneElectivas = false;
+    // Electivas: Recorro los bloques y guardo una lista [1 fecha => n horario(s) de las materias]. 
+    // Si esa lista tiene horarios repetidos hay electivas.
+    try
+    {
+        foreach (var bloque in bloques)
+        {
+            var items = new List<KeyValuePair<string, string>>();
+            for (int i = 0; i < bloque.Bloques.Count; i++)
+            {
+                items.Add(new KeyValuePair<string, string>(bloque.Bloques[i].Fecha.ToString(), bloque.Bloques[i].Horario));
+            }
+            if (items.Count > 0)
+            {
+                var lookup = items.ToLookup(kvp => kvp.Key, kvp => kvp.Value);
+                foreach (var item in lookup)
+                {
+                    var cantHorariosDelDia = lookup[item.Key].ToArray().Count();
+                    var cantHorariosDistintosDelDia = lookup[item.Key].Distinct().ToArray().Count();
+                    tieneElectivas = (cantHorariosDelDia == cantHorariosDistintosDelDia) ? false : true;
+                    if (tieneElectivas == true) { goto finComprobacion; }
+                }
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        throw ex;
+    }
+finComprobacion:
+    var tituloParaDescargar = (tieneElectivas == true) ? Resources.DescargarTitulo : Resources.DescargarTituloSinMateria;
+    <div class="row rowGridTop darkOpacity">
+        <div class="col-xs-3 linkDescargaTop " style="width: 40%;">
+
+        @{
+           string linkEnvio = string.Empty;
+           if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"])
+           {
+               linkEnvio = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"] + Url.Action("Envio", "Descarga", new { linkParams = Model.LinkEnvio, idModulo = System.Convert.ToInt32(Model.ModuloId) });
+           }
+           else
+           {
+               linkEnvio = Url.Action("Envio", "Descarga", new { linkParams = Model.LinkEnvio, idModulo = System.Convert.ToInt32(Model.ModuloId) });
+           }
+            }    
+            
+        @{ var tienePeso = false;
+           foreach (var bloquesdeGRilla in Model.Bloques)
+           {
+               foreach (var bloqueNombre in bloquesdeGRilla.Bloques)
+               {
+                   if (bloqueNombre.CantidadMateriales > 0 && tienePeso == false)
+                   {
+                       var pesoBloqueString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(bloqueNombre.PesoTotal) / 1024) / 1024) * 100)) / 100);
+                       if (bloqueNombre.PesoTotal > 0)
+                       {
+                           if (pesoBloqueString == "0,00")
+                           {
+                               pesoBloqueString = "0,01";
+                               tienePeso = true;
+                           }
+                       }
+                   }
+               }
+           }
+           if ((Model.PesoEnvio == "0,00" || Model.PesoEnvio == "0.00") && tienePeso == true)
+           { 
+               @tituloParaDescargar<label style="margin-left: 15px; font-size: 85%;">0,01 MB</label>
+               <a class="descargaTopBtn" title="@Resources.TooltipDescarga" href="@linkEnvio" style="margin-left:5px;"><img src="/Images/descargas-2.png" alt="" /></a>
+           }
+           else if (Model.PesoEnvio != "0,00" && Model.PesoEnvio != "0.00")
+           {
+                @tituloParaDescargar<label style="margin-left: 15px; font-size: 85%;">@Model.PesoEnvio MB</label>
+                <a class="descargaTopBtn" title="@Resources.TooltipDescarga" href="@linkEnvio"><img src="/Images/descargas-2.png" alt="" style="margin-left:5px;"/></a>
+           } 
+            
+}
+ 
+            @{ var linkDescargaPDF = Url.Action("GenerarPDF", "Home");       
+        }
+            <a class="linkCaso" title="@Resources.TooltipPDF" target="_blank" href="@linkDescargaPDF";>
+                <img alt="" src="/Images/icoGenerarPDF.png" style="margin-left: 10px; margin-right: 10px; margin-bottom: 5px;" />
+            </a>
+
+        </div>
+        @if (!string.IsNullOrEmpty(Model.LinkOneDrive))
+        {
+            <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px;
+                width: 13%">
+                <img alt="" src="/Images/img_cloud.png" class="imgFooter" /><a class="linkCaso" target="_blank" href="@Model.LinkOneDrive">@Resources.LinkOneDrive</a>
+            </div>
+            <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px; width: 23%">
+                |<img alt="" src="/Images/info-general.png" class="imgFooter" style="margin-left: 10px; margin-right: 10px;" /><a class="linkCaso" target="_blank" href="@Url.Action("MaterialExtracurricular", "Descarga", new { linkParams = Model.LinkMaterialExtracurricular })">@Resources.PresentacionPrograma</a>
+            </div>            
+        }
+        else
+        { 
+            <div class="col-xs-3" style="text-align: right; padding-right: 0px; padding-top: 10px; width: 37%">
+                |<img alt="" src="/Images/info-general.png" class="imgFooter" style="margin-left: 10px; margin-right: 10px;" /><a class="linkCaso" target="_blank" href="@Url.Action("MaterialExtracurricular", "Descarga", new { linkParams = Model.LinkMaterialExtracurricular })">@Resources.PresentacionPrograma</a>
+            </div>     
+        }
+        <div class="col-xs-3" style="padding-top: 10px; width: 22%; padding-left: 0px; text-align: right;
+            float: right;">
+            |<img src="/Images/icoEstudiarCaso.png" style="margin-left: 10px; margin-right: 10px;
+                    margin-bottom: 5px;" /><a class="linkCaso" target="_blank" href="@Resources.LinkEnlaceCaso">@Resources.LinkCaso
+                    </a>
+        </div>
+    </div>
+    <div class="row headerRow">
+        <div class="col-xs-1 paginationCell paginationBack">
+            <a class="linkPagination" onclick="updateHeaderBack('@ViewBag.FechaInicial','@ViewBag.FechaPrograma','Home/PageBack');"  >
+                <img src="/Images/flecha_izq.png" alt="" style="padding-top: 5px;" />
+            </a>
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Lunes @Model.Fechas.Lunes.ToString("d/MM")</h4>
+            }
+            else
+            {
+                <h4>
+                    Monday @Model.Fechas.Lunes.ToString("MM/d")</h4> 
+            }
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Martes @Model.Fechas.Martes.ToString("d/MM")</h4>
+            }
+            else
+            { 
+                <h4>
+                    Tuesday @Model.Fechas.Martes.ToString("MM/d")</h4>
+            }
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Miércoles @Model.Fechas.Miercoles.ToString("d/MM")</h4>
+            }
+            else
+            { 
+                <h4>
+                    Wednesday @Model.Fechas.Miercoles.ToString("MM/d")</h4>
+            }
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Jueves @Model.Fechas.Jueves.ToString("d/MM")</h4>
+            }
+            else
+            { 
+                <h4>
+                    Thursday @Model.Fechas.Jueves.ToString("MM/d")</h4>
+            }
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Viernes @Model.Fechas.Viernes.ToString("d/MM")</h4>
+            }
+            else
+            { 
+                <h4>
+                    Friday @Model.Fechas.Viernes.ToString("MM/d")</h4>
+            }
+        </div>
+        <div class="col-xs-2 headerCell">
+            @if (culture.StartsWith(spanishCulture))
+            {
+                <h4>
+                    Sábado @Model.Fechas.Sabado.ToString("d/MM")</h4>
+            }
+            else
+            { 
+                <h4>
+                    Saturday @Model.Fechas.Sabado.ToString("MM/d")</h4>
+            }
+        </div>
+        <div class="col-xs-1 paginationCellRight paginationBack">
+            <a class="linkPagination" onclick="updateHeaderBack('@ViewBag.FechaInicial','@ViewBag.FechaPrograma','Home/PageNext');"  >
+                <img src="/Images/flecha_der.png" alt="" style="padding-top: 5px;" />
+            </a>
+        </div>
+    </div>
+    <div class="row mainRowListado" style="width: 102.6%;">
+        <div class="container1Grilla">
+            <div class="container2Grilla">
+                <div class="container3Grilla">
+                    <div class="containerPrincipalGrilla">
+                        @foreach (var bloquePorTurno in Model.Bloques)
+                        {
+                            
+                            
+                            <div class="row" style="margin-left: 0px; margin-right: 0px; border-bottom: 1px solid rgb(58,78,115)">
+                                @{
+                            var classOfCell = String.Empty;
+                            if (!culture.StartsWith(spanishCulture))
+                            {
+                                classOfCell = "turnoIngles";
+                            }
+                                }
+                                <div class="col-xs-1 paginationCell turnoCell @classOfCell">
+                                    @bloquePorTurno.Horario
+                                </div>
+                                @for (int i = 0; i < 6; i++)
+                                {
+                                    DayOfWeek diaDeSemana = DayOfWeek.Sunday;
+                                    switch (i)
+                                    {
+                                        case 0:
+                                            diaDeSemana = DayOfWeek.Monday;
+                                            break;
+                                        case 1:
+                                            diaDeSemana = DayOfWeek.Tuesday;
+                                            break;
+                                        case 2:
+                                            diaDeSemana = DayOfWeek.Wednesday;
+                                            break;
+                                        case 3:
+                                            diaDeSemana = DayOfWeek.Thursday;
+                                            break;
+                                        case 4:
+                                            diaDeSemana = DayOfWeek.Friday;
+                                            break;
+                                        case 5:
+                                            diaDeSemana = DayOfWeek.Saturday;
+                                            break;
+                                    }
+                                    if (bloquePorTurno.Bloques.Any(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)))
+                                    {
+                                        var bloquesPorDia = bloquePorTurno.Bloques.Where(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)).ToList();
+
+                                        var maximo = bloquePorTurno.Bloques.GroupBy(b => b.Fecha).Max(bl => bl.Count());
+                                        int count = 0;
+                                        
+                                    <div class="col-xs-2 contentCell cellWithContent">
+                                        @foreach (var bloque in bloquesPorDia)
+                                        {
+                                            count++;
+                                            var peso = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(bloque.PesoTotal) / 1024) / 1024) * 100)) / 100);
+                                            <div class="row" style="margin-left: 0px !important; margin-right: 0px !important;">
+                                                <div class="cellWithContentInternal">
+                                                    <div class="blockContent">
+                                                        <div class="topContent">
+                                                            @if (bloque.GestionDeCambioPendiente || bloque.GestionDeCambioBloquePendiente)
+                                                            {
+                                                                <div id="gdc" style="text-align: center;">
+                                                                    <img id="gdcImage" src="/Images/gdcCalendario.PNG" style="width: 100%; height: 100%;" alt="@Resources.TooltipGDC"/>
+                                                                </div>
+                                                            }
+                                                            <div id="tituloBloque" class="tituloBloque">
+                                                                @{
+                                                            string textTitulo = string.Empty;
+                                                            string tooltip = string.Empty;
+                                                            string tooltipMateria = string.Empty;
+                                                            string textMateria = string.Empty;
+
+                                                            tooltip = bloque.Titulo;
+                                                            if (bloque.Titulo.Length > 15)
+                                                            {
+                                                                textTitulo = bloque.Titulo.Substring(0, 15) + "...";
+                                                            }
+                                                            else
+                                                            {
+                                                                textTitulo = bloque.Titulo;
+                                                            }
+
+
+                                                            tooltipMateria = bloque.Materia;
+                                                            if (bloque.Materia.Length > 15)
+                                                            {
+                                                                textMateria = bloque.Materia.Substring(0, 15) + "...";
+                                                            }
+                                                            else
+                                                            {
+                                                                textMateria = bloque.Materia;
+                                                            }
+                                                            
+                                
+                            
+                                                                }
+                                                                <label title='@tooltipMateria'>@textMateria</label><br />
+                                                                <label title='@tooltip'>@textTitulo</label><br />
+                                                            </div>
+                                                        </div>
+                                                        <div class="fullContent">
+                                                            <div id="profesoresBloque" class="profesoresBloque">
+                                                                @bloque.Horario
+                                                            </div>
+                                                            <div id="ubicacion" class="ubicacion">
+                                                                @{
+                                                            var bloqueTooltip = String.Empty;
+                                                            string textAula = String.Empty;
+
+                                                            if (culture.StartsWith(spanishCulture))
+                                                            {
+                                                                bloqueTooltip = bloque.Aula;
+                                                                textAula = bloque.Aula.Replace("EDIFICIO", "EDIF.").Trim();
+                                                            }
+                                                            else
+                                                            {
+                                                                bloqueTooltip = bloque.Aula.Replace("EDIFICIO", "").Replace("AULA", "Room");
+                                                                textAula = bloque.Aula.Trim().Replace("EDIFICIO", "").Replace("AULA", "Room");
+                                                            }
+
+                                                            var lengthAula = textAula.Length;
+                                                            if (lengthAula > 25)
+                                                            {
+                                                                textAula = textAula.Substring(0, 25) + "...";
+                                                            }
+                                                                }
+                                                                <label title="@bloqueTooltip">@textAula</label>
+                                                            </div>
+                                                            <div id="equipos" class="equipos">
+                                                                @{
+                                                                    var EquipoTooltip = String.Empty;
+                                                                    string textEquipo = String.Empty;
+                                                                    if (!String.IsNullOrEmpty(bloque.Equipo) && bloque.Equipo != "[]")
+                                                                    {
+                                                                        if (culture.StartsWith(spanishCulture))
+                                                                        {
+                                                                            EquipoTooltip = String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                                                            textEquipo = "Equipos: " + String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            EquipoTooltip = String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                                                            textEquipo = "Teams: " + String.Join("-", new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<List<string>>(bloque.Equipo));
+                                                                        }
+
+                                                                        var lengthEquipo = textEquipo.Length;
+                                                                        if (lengthEquipo > 25)
+                                                                        {
+                                                                            textEquipo = textEquipo.Substring(0, 25) + "...";
+                                                                        }
+                                                                    }
+                                                                }
+                                                                <label title="@EquipoTooltip">@textEquipo</label>
+                                                            </div>
+
+                                                            @if (bloque.CantidadMateriales > 0)
+                                                            {
+                                                                if (peso == "0,00") { peso = "0,01"; }
+                                                                if (bloque.CantidadMateriales == 1)
+                                                                {
+                                                                <div id="infoMateriales" class="infoMateriales">
+                                                                    @bloque.CantidadMateriales @Resources.LabelDocumento @peso MB
+                                                                </div>
+                                                                }
+                                                                else
+                                                                {
+                                                                <div id="infoMateriales" class="infoMateriales">
+                                                                    @bloque.CantidadMateriales @Resources.LabelDocumentos @peso MB
+                                                                </div>
+                                                                }
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div class="actionDownBar">
+                                                        @if (bloque.CantidadMateriales > 0)
+                                                        {
+
+                                                            string linkBloque = string.Empty;
+
+                                                            if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+                                                            {
+                                                                linkBloque = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("Bloque", "Descarga", new { linkParams = bloque.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, idBloque = bloque.IdBloque, materia = bloque.Materia, horario = bloque.Horario });
+                                                            }
+                                                            else
+                                                            {
+                                                                linkBloque = Url.Action("Bloque", "Descarga", new { linkParams = bloque.Link, idModulo = Model.ModuloId, fechaBloque = bloque.Fecha, idBloque = bloque.IdBloque, materia = bloque.Materia, horario = bloque.Horario });
+                                                            }
+
+                                                            if (bloque.PesoTotal > 0)
+                                                            {
+                                                                
+                                                                <a class="linkDescarga" href="@linkBloque" title="@Resources.TooltipDescarga" style="margin-right: 10px;">
+                                                                    <img src="/Images/descargas-2.png" alt="" />
+                                                                </a>
+                                                            }
+
+                                                        }
+                                                        <a class="linkDescarga" href="#" onclick="mostrarListadoBloque('/Home/BindListadoBloque',@bloque.IdBloque)" title="@Resources.TooltipListado">
+                                                            <img src="/Images/horarios-2.png" alt="" />
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                           
+                                        }
+                                        @for (int j = 0; j <= maximo - count - 1; j++)
+                                        {
+                                            <div class="row" style="margin-left: 0px !important; margin-right: 0px !important;">
+                                                <div class="cellWithContentInternal" style="background: none !important">
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>     
+            
+                                    }
+                                    else
+                                    {
+                                        var bxfecha = bloquePorTurno.Bloques.GroupBy(b => b.Fecha);
+                                        int maxBloques = 0;
+                                        foreach (var b in bxfecha)
+                                        {
+                                            if (b.Count() > maxBloques)
+                                            {
+                                                maxBloques = b.Count();
+                                            }
+
+                                        }
+                                        string heightAttr = maxBloques * 209 + "px";
+                                    <div class="col-xs-2 contentCell" style="border-left:0px;height:@heightAttr">
+                                        &nbsp;
+                                    </div>
+                                    }
+
+                                }
+                                <div class="col-xs-1 contentCellRight darkOpacity">
+                                </div>
+                            </div>
+                        }
+                        <div class="row footerRow">
+                            <div class="col-xs-1 paginationCell darkOpacity">
+                                &nbsp;
+                            </div>
+                            @for (int i = 0; i < 6; i++)
+                            {
+                                bool hayBloque = false;
+                                DateTime fecha = DateTime.Now;
+                                string LinkFecha = string.Empty;
+                                DayOfWeek diaDeSemana = DayOfWeek.Sunday;
+                                int PesoTotalFecha = 0;
+                                switch (i)
+                                {
+                                    case 0:
+                                        diaDeSemana = DayOfWeek.Monday;
+                                        break;
+                                    case 1:
+                                        diaDeSemana = DayOfWeek.Tuesday;
+                                        break;
+                                    case 2:
+                                        diaDeSemana = DayOfWeek.Wednesday;
+                                        break;
+                                    case 3:
+                                        diaDeSemana = DayOfWeek.Thursday;
+                                        break;
+                                    case 4:
+                                        diaDeSemana = DayOfWeek.Friday;
+                                        break;
+                                    case 5:
+                                        diaDeSemana = DayOfWeek.Saturday;
+                                        break;
+                                }
+
+                                foreach (var bloquePorTurno in Model.Bloques)
+                                {
+
+                                    if (bloquePorTurno.Bloques.Any(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)))
+                                    {
+                                        fecha = bloquePorTurno.Bloques.Where(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)).Select(bl => bl.Fecha).First();
+                                        LinkFecha = bloquePorTurno.Bloques.Where(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)).Select(bl => bl.LinkFecha).First();
+                                        hayBloque = true;
+                                        PesoTotalFecha += bloquePorTurno.Bloques.Where(b => b.Fecha.DayOfWeek.Equals(diaDeSemana)).Sum(bl => bl.PesoTotal);
+
+                                    }
+                                }
+
+                                if (hayBloque)
+                                { 
+                                <div class="col-xs-2 contentCell footerCell darkerOpacity">
+                                    <div class="linksFooter">
+                                        @{ 
+                                    string linkBloquePorFecha = string.Empty;
+
+                                    if (ClientIp == System.Configuration.ConfigurationManager.AppSettings["IP_AKAMAY"].ToString())
+                                    {
+                                        linkBloquePorFecha = System.Configuration.ConfigurationManager.AppSettings["PREFIJO_AKAMAY"].ToString() + Url.Action("BloqueFecha", "Descarga", new { linkParams = LinkFecha, idModulo = Model.ModuloId, fechaGrilla = fecha });
+                                    }
+                                    else
+                                    {
+                                        linkBloquePorFecha = Url.Action("BloqueFecha", "Descarga", new { linkParams = LinkFecha, idModulo = Model.ModuloId, fechaGrilla = fecha });
+                                    }
+
+                                    var pesoFormato = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(PesoTotalFecha) / 1024) / 1024) * 100)) / 100);    
+                                        }
+                                        @if (PesoTotalFecha > 0)
+                                        {
+                                            <a class="linkDescarga" href="@linkBloquePorFecha" title="@Resources.TooltipDescarga" style="margin-right: 10px;">
+                                                <img src="/Images/descargas-2.png" alt="" />
+                                            </a>                                            
+                                        }
+                                        <a class="linkDescarga" href="#" onclick="mostrarListadoFecha('/Home/BindListadoFecha','@fecha')" title="@Resources.TooltipListado">
+                                            <img src="/Images/horarios-2.png" alt="" />
+                                        </a>
+                                        @if (PesoTotalFecha > 0)
+                                        {
+                                            if (pesoFormato == "0,00") { pesoFormato = "0,01"; }
+                                            <label class="labelTamañoFecha" style="color: #fff; margin-left: 10px; font-size: 90%;">@pesoFormato
+                                                MB</label>                                                
+                                        }
+                                    </div>
+                                </div>
+                                }
+                                else
+                                { 
+                                <div class="col-xs-2 contentCell footerCell darkOpacity">
+                                    &nbsp;
+                                </div>
+                                }
+
+                            }
+                            <div class="col-xs-1 paginationCellRight darkOpacity">
+                                &nbsp;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

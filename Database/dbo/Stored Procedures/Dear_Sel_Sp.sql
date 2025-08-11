@@ -1,0 +1,4 @@
+﻿
+CREATE PROCEDURE dbo.Dear_Sel_Sp
+AS
+SELECT * FROM Dear

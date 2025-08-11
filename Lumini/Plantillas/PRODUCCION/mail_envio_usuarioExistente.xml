@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<mail>
+	<head>IAE – |Programa| – El Material Académico se encuentra disponible</head>
+  <body>
+  <![CDATA[ 
+
+
+<br/>
+<br/>
+
+
+<div style="font-style:Italic;font-family:Verdana;font-size:10pt;">
+|Nombre|,<br /><br />
+Te enviamos el acceso al Portal donde encontrarás todo el material académico correspondiente al <b>|Modulo|</b> de tu programa, que comienza el <b>|Fecha|</b> a las <b>|Hora| hs</b>. Por favor verifica si el mismo contiene información importante que debas preparar antes de asistir a clases. <br /><br/>
+Para acceder ingresa con tu usuario:
+<br /><br />
+<ul>
+<li><b>Nombre de Usuario =</b> |Usuario|</li>
+</ul>
+<br/>
+Si necesitás resetear tu contraseña hace clic <a href='https://recovery.iae.edu.ar'>acá</a>, por cualquier otra consulta ingresá al <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+Para ingresar al portal realiza un clic en el siguiente link: <a href="http://materialacademico.iae.edu.ar">http://materialacademico.iae.edu.ar</a><br /><br />
+<br/>
+Atentamente,
+<br/>
+<br/>
+La Dirección del Programa.
+<br/>
+<br/>
+</div>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+No responda a este mensaje ya que el remitente es una casilla automática.	
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+Prohibida la reproducción total o parcial sin previa autorización expresa de la institución. Todos los derechos reservados<br/>
+</div>
+<br/>
+<br/>
+
+
+<div style="font-style:Italic;font-family:Verdana;font-size:10pt;">
+Hello, |Nombre|!<br /><br />
+We have sent you the instructions to access our Portal, where you will find all academic materials for your program’s <b>module number |ModuloIngles|</b>, which starts on <b>|Fecha|</b> at <b>|Hora| hs</b>. Please check if it contains important information that you should review before attending your classes. <br /><br/>
+To log in, please enter the credentials you have received earlier. 
+<br /><br />
+<ul>
+<li><b>User Name =</b> |Usuario|</li>
+</ul>
+<br/>
+<br/>
+If you need to reset your password, click <a href='https://recovery.iae.edu.ar'>here</a>.
+<br/>
+<br/>
+If you have any queries you can contact our Help Desk at <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+Kind regards, 
+<br/>
+<br/>
+Program Heads  
+<br/>
+<br/>
+</div>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+Please do not reply this email, as it has been sent from an automatic email address. 
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+This message cannot be reproduced totally or partially without written permission from IAE. All rights reserved.<br/>
+</div>
+<br/>
+<br/>
+
+
+
+]]></body>
+</mail>

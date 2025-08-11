@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<mail>
+	<head>Inconcistencias de usuarios en Mat. Dig. - |Programa|-|Modulo||Materia|-|IdEnvio|</head>
+	<body><![CDATA[ 
+
+<img src=cid:myImageID />
+
+
+<div style='font-family:verdana; font-size:10pt'>
+                        <br /></br />
+						Estimados, <br/><br/>
+						Se detectaron inconvenientes con los usuarios del Programa <b>|Programa| - |Modulo|</b>.
+						<br/>
+						A continuación podrán visualizar un resumen de los errores presentes en el envío. También
+						podrán consultarlos de manera online accediendo al portal de <a href='|UrlEnvioLumini|'>Lumini</a>
+						dónde estarán marcados con una cruz roja indicando que tienen un conflicto por resolver.
+						Les recordamos que, una vez solucionados los problemas indicados, <b>el sistema procesará automáticamente</b> los cambios en el envío correspondiente. </br>
+]]></body>
+<bodyDestinatariosInvalidos><![CDATA[
+<img src=cid:myImageID />
+<div style='font-family:verdana; font-size:10pt'><br /><br/>Estimados,<br/><br/>No hay destinatarios agregados el envío y se ha cumplido la fecha FEM del Programa <b>|Programa| - |Modulo|</b>.
+]]></bodyDestinatariosInvalidos>
+<bodyFaltanDatosCRM><![CDATA[ 
+
+<img src=cid:myImageID />
+
+
+<div style='font-family:verdana; font-size:10pt'>
+                        <br /></br />
+						Estimados, <br/><br/>
+						Se detectaron inconvenientes en <b>DYNAMICS</b> con los usuarios del Programa <b>|Programa| - |Modulo|</b>.
+						<br/>
+						A continuación podrán visualizar un resumen de los errores presentes en el envío. Les pedimos que por favor carguen los datos que faltan en el CRM
+						y les recordamos que, una vez solucionados los problemas indicados, <b>el sistema procesará automáticamente</b> los cambios en el envío correspondiente. </br>
+]]></bodyFaltanDatosCRM>
+<headerDestinatariosInvalidos>FEM vencida y no hay destinatarios en el envío - |Programa|-|Modulo|-|Materia|</headerDestinatariosInvalidos>
+<footer><![CDATA[ 
+</div>
+<br/>
+<br/>
+<br/>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana;">
+<p style="text-decoration:underline;color:gray;font-size:9pt;">
+No responda a este mensaje ya que el remitente es una casilla automática.	
+</p>
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+Prohibida la reproducción total o parcial sin previa autorización expresa de la institución. Todos los derechos reservados<br/>
+</div>
+<br/>
+<br/>
+]]></footer>
+</mail>

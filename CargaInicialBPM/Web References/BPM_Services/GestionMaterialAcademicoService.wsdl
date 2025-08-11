@@ -1,0 +1,3681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://metastorm.com/serialization/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://metastorm.com/serialization/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://metastorm.com/serialization/">
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="SessionIdSoapHeader" type="tns:SessionIdSoapHeader" />
+      <s:complexType name="SessionIdSoapHeader">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SessionID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceName" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="Logout">
+        <s:complexType />
+      </s:element>
+      <s:element name="LogoutResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="LoggedIn">
+        <s:complexType />
+      </s:element>
+      <s:element name="LoggedInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LoggedInResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServiceNames">
+        <s:complexType />
+      </s:element>
+      <s:element name="ServiceNamesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServiceNamesResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetServiceName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetServiceNameResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="BlankFormsau_CrearMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BlankFormsau_CrearMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BlankFormsau_CrearMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBlankFormsau_CrearMaterial">
+        <s:complexType />
+      </s:element>
+      <s:element name="StartBlankFormsau_CrearMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartBlankFormsau_CrearMaterialResult" type="tns:BlankFormsau_CrearMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BlankFormsau_CrearMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:BlankFormsau_CrearMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ActionData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FolderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActionName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FormName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServerData" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="BlankFormsau_CrearMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ActionFieldList" />
+      <s:complexType name="ActionField">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="OptionList" type="tns:ArrayOfAnyType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" />
+          <s:element minOccurs="1" maxOccurs="1" name="Required" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FieldType" type="tns:FormFieldType" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAnyType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="FormFieldType">
+        <s:restriction base="s:string">
+          <s:enumeration value="BUTTON" />
+          <s:enumeration value="CHECK" />
+          <s:enumeration value="CLIP" />
+          <s:enumeration value="CURRENCY" />
+          <s:enumeration value="DATETIME" />
+          <s:enumeration value="DROPDOWN" />
+          <s:enumeration value="GRID" />
+          <s:enumeration value="IMAGE" />
+          <s:enumeration value="LABEL" />
+          <s:enumeration value="LIST" />
+          <s:enumeration value="MEMO" />
+          <s:enumeration value="NUMBER" />
+          <s:enumeration value="RADIOGROUP" />
+          <s:enumeration value="RULE" />
+          <s:enumeration value="SIGNATURE" />
+          <s:enumeration value="STATUS" />
+          <s:enumeration value="TEXT" />
+          <s:enumeration value="UNASSIGNED" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SubmitBlankFormsau_CrearMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:BlankFormsau_CrearMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitBlankFormsau_CrearMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="BlankFormsCargaInicial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BlankFormsCargaInicialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BlankFormsCargaInicialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBlankFormsCargaInicial">
+        <s:complexType />
+      </s:element>
+      <s:element name="StartBlankFormsCargaInicialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartBlankFormsCargaInicialResult" type="tns:BlankFormsCargaInicialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BlankFormsCargaInicialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:BlankFormsCargaInicialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="BlankFormsCargaInicialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitBlankFormsCargaInicial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:BlankFormsCargaInicialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitBlankFormsCargaInicialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Borrador">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BorradorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Borrador2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Borrador2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Borrador2Result" type="tns:BorradorDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BorradorDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="Borradorau_aVerificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ConvenioComercializacion" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Borradorau_aVerificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Borradorau_aVerificarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBorradorau_aVerificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBorradorau_aVerificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartBorradorau_aVerificarResult" type="tns:Borradorau_aVerificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Borradorau_aVerificarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:Borradorau_aVerificarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Borradorau_aVerificarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ConvenioComercializacion" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitBorradorau_aVerificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:Borradorau_aVerificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitBorradorau_aVerificarResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Borradorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Borradorau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Borradorau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBorradorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartBorradorau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartBorradorau_BajaMaterialResult" type="tns:Borradorau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Borradorau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:Borradorau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Borradorau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitBorradorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:Borradorau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitBorradorau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoRegistracion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracion2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracion2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRegistracion2Result" type="tns:EsperandoRegistracionDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRegistracionDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="EsperandoRegistracionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRegistracionau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoRegistracionau_BajaMaterialResult" type="tns:EsperandoRegistracionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRegistracionau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoRegistracionau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoRegistracionau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoRegistracionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoRegistracionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoRegistracionau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoRegistracionau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracionau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRegistracionau_ModificarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoRegistracionau_ModificarResult" type="tns:EsperandoRegistracionau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRegistracionau_ModificarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoRegistracionau_ModificarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoRegistracionau_ModificarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoRegistracionau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoRegistracionau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoRegistracionau_ModificarResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoRegistracionau_Registrar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRegistracionau_RegistrarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRegistracionau_RegistrarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_Registrar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRegistracionau_RegistrarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoRegistracionau_RegistrarResult" type="tns:EsperandoRegistracionau_RegistrarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRegistracionau_RegistrarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoRegistracionau_RegistrarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoRegistracionau_RegistrarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoRegistracionau_Registrar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoRegistracionau_RegistrarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoRegistracionau_RegistrarResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoRevision">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRevisionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRevision2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRevision2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRevision2Result" type="tns:EsperandoRevisionDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRevisionDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="EsperandoRevisionau_aVerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRevisionau_aVerificarMaterialCorregidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRevisionau_aVerificarMaterialCorregidoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRevisionau_aVerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRevisionau_aVerificarMaterialCorregidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoRevisionau_aVerificarMaterialCorregidoResult" type="tns:EsperandoRevisionau_aVerificarMaterialCorregidoAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRevisionau_aVerificarMaterialCorregidoAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoRevisionau_aVerificarMaterialCorregidoFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoRevisionau_aVerificarMaterialCorregidoFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoRevisionau_aVerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoRevisionau_aVerificarMaterialCorregidoAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoRevisionau_aVerificarMaterialCorregidoResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoRevisionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoRevisionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoRevisionau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRevisionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoRevisionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoRevisionau_BajaMaterialResult" type="tns:EsperandoRevisionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoRevisionau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoRevisionau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoRevisionau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoRevisionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoRevisionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoRevisionau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoVerificacion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacion2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacion2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoVerificacion2Result" type="tns:EsperandoVerificacionDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoVerificacionDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="EsperandoVerificacionau_AprobarMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MaterialProvisorio" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RequiereRegistracion" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="AmbitoPublicacion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacionau_AprobarMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoVerificacionau_AprobarMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_AprobarMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_AprobarMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoVerificacionau_AprobarMaterialResult" type="tns:EsperandoVerificacionau_AprobarMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoVerificacionau_AprobarMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoVerificacionau_AprobarMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoVerificacionau_AprobarMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialProvisorio" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="RequiereRegistracion" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="AmbitoPublicacion" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoVerificacionau_AprobarMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoVerificacionau_AprobarMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoVerificacionau_AprobarMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoVerificacionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoVerificacionau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoVerificacionau_BajaMaterialResult" type="tns:EsperandoVerificacionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoVerificacionau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoVerificacionau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoVerificacionau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoVerificacionau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoVerificacionau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoVerificacionau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EsperandoVerificacionau_VerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EsperandoVerificacionau_VerificarMaterialCorregidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EsperandoVerificacionau_VerificarMaterialCorregidoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_VerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartEsperandoVerificacionau_VerificarMaterialCorregidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartEsperandoVerificacionau_VerificarMaterialCorregidoResult" type="tns:EsperandoVerificacionau_VerificarMaterialCorregidoAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EsperandoVerificacionau_VerificarMaterialCorregidoAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:EsperandoVerificacionau_VerificarMaterialCorregidoFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="EsperandoVerificacionau_VerificarMaterialCorregidoFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitEsperandoVerificacionau_VerificarMaterialCorregido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:EsperandoVerificacionau_VerificarMaterialCorregidoAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitEsperandoVerificacionau_VerificarMaterialCorregidoResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Publicado">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Publicado2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Publicado2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Publicado2Result" type="tns:PublicadoDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PublicadoDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="Publicadoau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Publicadoau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Publicadoau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartPublicadoau_BajaMaterialResult" type="tns:Publicadoau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Publicadoau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:Publicadoau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Publicadoau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitPublicadoau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:Publicadoau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPublicadoau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Publicadoau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Publicadoau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Publicadoau_ModificarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartPublicadoau_ModificarResult" type="tns:Publicadoau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Publicadoau_ModificarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:Publicadoau_ModificarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Publicadoau_ModificarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitPublicadoau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:Publicadoau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPublicadoau_ModificarResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublicadoInterior">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInteriorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdMaterial" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreMaterial" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrigenIAE" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdTipoMaterial" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInterior2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInterior2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PublicadoInterior2Result" type="tns:PublicadoInteriorDatosCargaMaterialFields" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PublicadoInteriorDatosCargaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="NombreMaterial" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrigenIAE" type="tns:ActionField" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdTipoMaterial" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="PublicadoInteriorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInteriorau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PublicadoInteriorau_BajaMaterialResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_BajaMaterialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartPublicadoInteriorau_BajaMaterialResult" type="tns:PublicadoInteriorau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PublicadoInteriorau_BajaMaterialAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:PublicadoInteriorau_BajaMaterialFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="PublicadoInteriorau_BajaMaterialFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitPublicadoInteriorau_BajaMaterial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:PublicadoInteriorau_BajaMaterialAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPublicadoInteriorau_BajaMaterialResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublicadoInteriorau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInteriorau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PublicadoInteriorau_ModificarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_ModificarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartPublicadoInteriorau_ModificarResult" type="tns:PublicadoInteriorau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PublicadoInteriorau_ModificarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:PublicadoInteriorau_ModificarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="PublicadoInteriorau_ModificarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitPublicadoInteriorau_Modificar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:PublicadoInteriorau_ModificarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPublicadoInteriorau_ModificarResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublicadoInteriorau_Publicar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RequiereRegistracion" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublicadoInteriorau_PublicarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PublicadoInteriorau_PublicarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_Publicar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartPublicadoInteriorau_PublicarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartPublicadoInteriorau_PublicarResult" type="tns:PublicadoInteriorau_PublicarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PublicadoInteriorau_PublicarAction">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionData">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Fields" type="tns:PublicadoInteriorau_PublicarFields" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="PublicadoInteriorau_PublicarFields">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ActionFieldList">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="RequiereRegistracion" type="tns:ActionField" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SubmitPublicadoInteriorau_Publicar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="tns:PublicadoInteriorau_PublicarAction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPublicadoInteriorau_PublicarResponse">
+        <s:complexType />
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="LogoutSoapIn">
+    <wsdl:part name="parameters" element="tns:Logout" />
+  </wsdl:message>
+  <wsdl:message name="LogoutSoapOut">
+    <wsdl:part name="parameters" element="tns:LogoutResponse" />
+  </wsdl:message>
+  <wsdl:message name="LogoutSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="LoggedInSoapIn">
+    <wsdl:part name="parameters" element="tns:LoggedIn" />
+  </wsdl:message>
+  <wsdl:message name="LoggedInSoapOut">
+    <wsdl:part name="parameters" element="tns:LoggedInResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoggedInSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="ServiceNamesSoapIn">
+    <wsdl:part name="parameters" element="tns:ServiceNames" />
+  </wsdl:message>
+  <wsdl:message name="ServiceNamesSoapOut">
+    <wsdl:part name="parameters" element="tns:ServiceNamesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServiceNamesSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceNameSoapIn">
+    <wsdl:part name="parameters" element="tns:SetServiceName" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceNameSoapOut">
+    <wsdl:part name="parameters" element="tns:SetServiceNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceNameSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsau_CrearMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:BlankFormsau_CrearMaterial" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsau_CrearMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:BlankFormsau_CrearMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsau_CrearMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsau_CrearMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartBlankFormsau_CrearMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsau_CrearMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartBlankFormsau_CrearMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsau_CrearMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsau_CrearMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitBlankFormsau_CrearMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsau_CrearMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitBlankFormsau_CrearMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsau_CrearMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsCargaInicialSoapIn">
+    <wsdl:part name="parameters" element="tns:BlankFormsCargaInicial" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsCargaInicialSoapOut">
+    <wsdl:part name="parameters" element="tns:BlankFormsCargaInicialResponse" />
+  </wsdl:message>
+  <wsdl:message name="BlankFormsCargaInicialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsCargaInicialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartBlankFormsCargaInicial" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsCargaInicialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartBlankFormsCargaInicialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartBlankFormsCargaInicialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsCargaInicialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitBlankFormsCargaInicial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsCargaInicialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitBlankFormsCargaInicialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBlankFormsCargaInicialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="BorradorSoapIn">
+    <wsdl:part name="parameters" element="tns:Borrador" />
+  </wsdl:message>
+  <wsdl:message name="BorradorSoapOut">
+    <wsdl:part name="parameters" element="tns:BorradorResponse" />
+  </wsdl:message>
+  <wsdl:message name="BorradorSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Borrador2SoapIn">
+    <wsdl:part name="parameters" element="tns:Borrador2" />
+  </wsdl:message>
+  <wsdl:message name="Borrador2SoapOut">
+    <wsdl:part name="parameters" element="tns:Borrador2Response" />
+  </wsdl:message>
+  <wsdl:message name="Borrador2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_aVerificarSoapIn">
+    <wsdl:part name="parameters" element="tns:Borradorau_aVerificar" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_aVerificarSoapOut">
+    <wsdl:part name="parameters" element="tns:Borradorau_aVerificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_aVerificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_aVerificarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartBorradorau_aVerificar" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_aVerificarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartBorradorau_aVerificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_aVerificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_aVerificarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitBorradorau_aVerificar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_aVerificarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitBorradorau_aVerificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_aVerificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:Borradorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:Borradorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="Borradorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartBorradorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartBorradorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartBorradorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitBorradorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitBorradorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitBorradorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracion" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracion2SoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracion2" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracion2SoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracion2Response" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracion2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_RegistrarSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_Registrar" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_RegistrarSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRegistracionau_RegistrarResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRegistracionau_RegistrarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_RegistrarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_Registrar" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_RegistrarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRegistracionau_RegistrarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRegistracionau_RegistrarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_RegistrarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_Registrar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_RegistrarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRegistracionau_RegistrarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRegistracionau_RegistrarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRevision" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRevisionResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevision2SoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRevision2" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevision2SoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRevision2Response" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevision2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_aVerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRevisionau_aVerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_aVerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRevisionau_aVerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_aVerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRevisionau_aVerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_aVerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoRevisionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoRevisionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoRevisionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRevisionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoRevisionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoRevisionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRevisionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoRevisionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoRevisionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacion" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacion2SoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacion2" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacion2SoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacion2Response" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacion2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_AprobarMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_AprobarMaterial" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_AprobarMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_AprobarMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_AprobarMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_AprobarMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_AprobarMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_AprobarMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_AprobarMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_AprobarMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_AprobarMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_AprobarMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_VerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_VerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_VerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:EsperandoVerificacionau_VerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="EsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_VerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_VerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_VerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregido" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoSoapIn">
+    <wsdl:part name="parameters" element="tns:Publicado" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoSoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Publicado2SoapIn">
+    <wsdl:part name="parameters" element="tns:Publicado2" />
+  </wsdl:message>
+  <wsdl:message name="Publicado2SoapOut">
+    <wsdl:part name="parameters" element="tns:Publicado2Response" />
+  </wsdl:message>
+  <wsdl:message name="Publicado2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:Publicadoau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:Publicadoau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartPublicadoau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartPublicadoau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:Publicadoau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:Publicadoau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="Publicadoau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartPublicadoau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartPublicadoau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorSoapIn">
+    <wsdl:part name="parameters" element="tns:PublicadoInterior" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorSoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInterior2SoapIn">
+    <wsdl:part name="parameters" element="tns:PublicadoInterior2" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInterior2SoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoInterior2Response" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInterior2SessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_BajaMaterialSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_BajaMaterial" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_BajaMaterialSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_BajaMaterialResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_BajaMaterialSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_ModificarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_Modificar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_ModificarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_ModificarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_ModificarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_PublicarSoapIn">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_Publicar" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_PublicarSoapOut">
+    <wsdl:part name="parameters" element="tns:PublicadoInteriorau_PublicarResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublicadoInteriorau_PublicarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_PublicarSoapIn">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_Publicar" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_PublicarSoapOut">
+    <wsdl:part name="parameters" element="tns:StartPublicadoInteriorau_PublicarResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartPublicadoInteriorau_PublicarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_PublicarSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_Publicar" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_PublicarSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPublicadoInteriorau_PublicarResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPublicadoInteriorau_PublicarSessionIdSoapHeader">
+    <wsdl:part name="SessionIdSoapHeader" element="tns:SessionIdSoapHeader" />
+  </wsdl:message>
+  <wsdl:portType name="GestionMaterialAcademicoServiceSoap">
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Logout">
+      <wsdl:input message="tns:LogoutSoapIn" />
+      <wsdl:output message="tns:LogoutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LoggedIn">
+      <wsdl:input message="tns:LoggedInSoapIn" />
+      <wsdl:output message="tns:LoggedInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServiceNames">
+      <wsdl:input message="tns:ServiceNamesSoapIn" />
+      <wsdl:output message="tns:ServiceNamesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceName">
+      <wsdl:input message="tns:SetServiceNameSoapIn" />
+      <wsdl:output message="tns:SetServiceNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsau_CrearMaterial">
+      <wsdl:input message="tns:BlankFormsau_CrearMaterialSoapIn" />
+      <wsdl:output message="tns:BlankFormsau_CrearMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsau_CrearMaterial">
+      <wsdl:input message="tns:StartBlankFormsau_CrearMaterialSoapIn" />
+      <wsdl:output message="tns:StartBlankFormsau_CrearMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsau_CrearMaterial">
+      <wsdl:input message="tns:SubmitBlankFormsau_CrearMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitBlankFormsau_CrearMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsCargaInicial">
+      <wsdl:input message="tns:BlankFormsCargaInicialSoapIn" />
+      <wsdl:output message="tns:BlankFormsCargaInicialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsCargaInicial">
+      <wsdl:input message="tns:StartBlankFormsCargaInicialSoapIn" />
+      <wsdl:output message="tns:StartBlankFormsCargaInicialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsCargaInicial">
+      <wsdl:input message="tns:SubmitBlankFormsCargaInicialSoapIn" />
+      <wsdl:output message="tns:SubmitBlankFormsCargaInicialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Borrador">
+      <wsdl:input message="tns:BorradorSoapIn" />
+      <wsdl:output message="tns:BorradorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Borrador2">
+      <wsdl:input message="tns:Borrador2SoapIn" />
+      <wsdl:output message="tns:Borrador2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_aVerificar">
+      <wsdl:input message="tns:Borradorau_aVerificarSoapIn" />
+      <wsdl:output message="tns:Borradorau_aVerificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_aVerificar">
+      <wsdl:input message="tns:StartBorradorau_aVerificarSoapIn" />
+      <wsdl:output message="tns:StartBorradorau_aVerificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_aVerificar">
+      <wsdl:input message="tns:SubmitBorradorau_aVerificarSoapIn" />
+      <wsdl:output message="tns:SubmitBorradorau_aVerificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_BajaMaterial">
+      <wsdl:input message="tns:Borradorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:Borradorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_BajaMaterial">
+      <wsdl:input message="tns:StartBorradorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartBorradorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_BajaMaterial">
+      <wsdl:input message="tns:SubmitBorradorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitBorradorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion">
+      <wsdl:input message="tns:EsperandoRegistracionSoapIn" />
+      <wsdl:output message="tns:EsperandoRegistracionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion2">
+      <wsdl:input message="tns:EsperandoRegistracion2SoapIn" />
+      <wsdl:output message="tns:EsperandoRegistracion2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_BajaMaterial">
+      <wsdl:input message="tns:EsperandoRegistracionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:EsperandoRegistracionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_BajaMaterial">
+      <wsdl:input message="tns:StartEsperandoRegistracionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartEsperandoRegistracionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_BajaMaterial">
+      <wsdl:input message="tns:SubmitEsperandoRegistracionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoRegistracionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Modificar">
+      <wsdl:input message="tns:EsperandoRegistracionau_ModificarSoapIn" />
+      <wsdl:output message="tns:EsperandoRegistracionau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Modificar">
+      <wsdl:input message="tns:StartEsperandoRegistracionau_ModificarSoapIn" />
+      <wsdl:output message="tns:StartEsperandoRegistracionau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Modificar">
+      <wsdl:input message="tns:SubmitEsperandoRegistracionau_ModificarSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoRegistracionau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Registrar">
+      <wsdl:input message="tns:EsperandoRegistracionau_RegistrarSoapIn" />
+      <wsdl:output message="tns:EsperandoRegistracionau_RegistrarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Registrar">
+      <wsdl:input message="tns:StartEsperandoRegistracionau_RegistrarSoapIn" />
+      <wsdl:output message="tns:StartEsperandoRegistracionau_RegistrarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Registrar">
+      <wsdl:input message="tns:SubmitEsperandoRegistracionau_RegistrarSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoRegistracionau_RegistrarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision">
+      <wsdl:input message="tns:EsperandoRevisionSoapIn" />
+      <wsdl:output message="tns:EsperandoRevisionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision2">
+      <wsdl:input message="tns:EsperandoRevision2SoapIn" />
+      <wsdl:output message="tns:EsperandoRevision2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_aVerificarMaterialCorregido">
+      <wsdl:input message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_aVerificarMaterialCorregido">
+      <wsdl:input message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_aVerificarMaterialCorregido">
+      <wsdl:input message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_BajaMaterial">
+      <wsdl:input message="tns:EsperandoRevisionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:EsperandoRevisionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_BajaMaterial">
+      <wsdl:input message="tns:StartEsperandoRevisionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartEsperandoRevisionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_BajaMaterial">
+      <wsdl:input message="tns:SubmitEsperandoRevisionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoRevisionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion">
+      <wsdl:input message="tns:EsperandoVerificacionSoapIn" />
+      <wsdl:output message="tns:EsperandoVerificacionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion2">
+      <wsdl:input message="tns:EsperandoVerificacion2SoapIn" />
+      <wsdl:output message="tns:EsperandoVerificacion2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_AprobarMaterial">
+      <wsdl:input message="tns:EsperandoVerificacionau_AprobarMaterialSoapIn" />
+      <wsdl:output message="tns:EsperandoVerificacionau_AprobarMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_AprobarMaterial">
+      <wsdl:input message="tns:StartEsperandoVerificacionau_AprobarMaterialSoapIn" />
+      <wsdl:output message="tns:StartEsperandoVerificacionau_AprobarMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_AprobarMaterial">
+      <wsdl:input message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_BajaMaterial">
+      <wsdl:input message="tns:EsperandoVerificacionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:EsperandoVerificacionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_BajaMaterial">
+      <wsdl:input message="tns:StartEsperandoVerificacionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartEsperandoVerificacionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_BajaMaterial">
+      <wsdl:input message="tns:SubmitEsperandoVerificacionau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoVerificacionau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_VerificarMaterialCorregido">
+      <wsdl:input message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_VerificarMaterialCorregido">
+      <wsdl:input message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_VerificarMaterialCorregido">
+      <wsdl:input message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSoapIn" />
+      <wsdl:output message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Publicado">
+      <wsdl:input message="tns:PublicadoSoapIn" />
+      <wsdl:output message="tns:PublicadoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Publicado2">
+      <wsdl:input message="tns:Publicado2SoapIn" />
+      <wsdl:output message="tns:Publicado2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_BajaMaterial">
+      <wsdl:input message="tns:Publicadoau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:Publicadoau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_BajaMaterial">
+      <wsdl:input message="tns:StartPublicadoau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartPublicadoau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_BajaMaterial">
+      <wsdl:input message="tns:SubmitPublicadoau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitPublicadoau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_Modificar">
+      <wsdl:input message="tns:Publicadoau_ModificarSoapIn" />
+      <wsdl:output message="tns:Publicadoau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_Modificar">
+      <wsdl:input message="tns:StartPublicadoau_ModificarSoapIn" />
+      <wsdl:output message="tns:StartPublicadoau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_Modificar">
+      <wsdl:input message="tns:SubmitPublicadoau_ModificarSoapIn" />
+      <wsdl:output message="tns:SubmitPublicadoau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior">
+      <wsdl:input message="tns:PublicadoInteriorSoapIn" />
+      <wsdl:output message="tns:PublicadoInteriorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior2">
+      <wsdl:input message="tns:PublicadoInterior2SoapIn" />
+      <wsdl:output message="tns:PublicadoInterior2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_BajaMaterial">
+      <wsdl:input message="tns:PublicadoInteriorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:PublicadoInteriorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_BajaMaterial">
+      <wsdl:input message="tns:StartPublicadoInteriorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:StartPublicadoInteriorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_BajaMaterial">
+      <wsdl:input message="tns:SubmitPublicadoInteriorau_BajaMaterialSoapIn" />
+      <wsdl:output message="tns:SubmitPublicadoInteriorau_BajaMaterialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Modificar">
+      <wsdl:input message="tns:PublicadoInteriorau_ModificarSoapIn" />
+      <wsdl:output message="tns:PublicadoInteriorau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Modificar">
+      <wsdl:input message="tns:StartPublicadoInteriorau_ModificarSoapIn" />
+      <wsdl:output message="tns:StartPublicadoInteriorau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Modificar">
+      <wsdl:input message="tns:SubmitPublicadoInteriorau_ModificarSoapIn" />
+      <wsdl:output message="tns:SubmitPublicadoInteriorau_ModificarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Publicar">
+      <wsdl:input message="tns:PublicadoInteriorau_PublicarSoapIn" />
+      <wsdl:output message="tns:PublicadoInteriorau_PublicarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Publicar">
+      <wsdl:input message="tns:StartPublicadoInteriorau_PublicarSoapIn" />
+      <wsdl:output message="tns:StartPublicadoInteriorau_PublicarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Publicar">
+      <wsdl:input message="tns:SubmitPublicadoInteriorau_PublicarSoapIn" />
+      <wsdl:output message="tns:SubmitPublicadoInteriorau_PublicarSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GestionMaterialAcademicoServiceSoap" type="tns:GestionMaterialAcademicoServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://metastorm.com/serialization/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:LoginSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:LoginSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Logout">
+      <soap:operation soapAction="http://metastorm.com/serialization/Logout" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:LogoutSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:LogoutSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoggedIn">
+      <soap:operation soapAction="http://metastorm.com/serialization/LoggedIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:LoggedInSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:LoggedInSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServiceNames">
+      <soap:operation soapAction="http://metastorm.com/serialization/ServiceNames" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ServiceNamesSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:ServiceNamesSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceName">
+      <soap:operation soapAction="http://metastorm.com/serialization/SetServiceName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetServiceNameSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetServiceNameSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsau_CrearMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/BlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:BlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:BlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsau_CrearMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartBlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsau_CrearMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitBlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsCargaInicial">
+      <soap:operation soapAction="http://metastorm.com/serialization/BlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:BlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:BlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsCargaInicial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartBlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsCargaInicial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitBlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borrador">
+      <soap:operation soapAction="http://metastorm.com/serialization/Borrador" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:BorradorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:BorradorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borrador2">
+      <soap:operation soapAction="http://metastorm.com/serialization/Borrador2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borrador2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borrador2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_aVerificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/Borradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_aVerificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartBorradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_aVerificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitBorradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/Borradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Borradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartBorradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitBorradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion2">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracion2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Registrar">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Registrar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Registrar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRevision" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision2">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRevision2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevision2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevision2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion2">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacion2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_AprobarMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_AprobarMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_AprobarMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicado">
+      <soap:operation soapAction="http://metastorm.com/serialization/Publicado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicado2">
+      <soap:operation soapAction="http://metastorm.com/serialization/Publicado2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicado2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicado2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/Publicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartPublicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/Publicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:Publicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartPublicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior">
+      <soap:operation soapAction="http://metastorm.com/serialization/PublicadoInterior" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior2">
+      <soap:operation soapAction="http://metastorm.com/serialization/PublicadoInterior2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInterior2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInterior2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_BajaMaterial">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Modificar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Publicar">
+      <soap:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:PublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Publicar">
+      <soap:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Publicar">
+      <soap:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:SubmitPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GestionMaterialAcademicoServiceSoap12" type="tns:GestionMaterialAcademicoServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LoginSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LoginSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Logout">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Logout" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LogoutSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LogoutSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoggedIn">
+      <soap12:operation soapAction="http://metastorm.com/serialization/LoggedIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LoggedInSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LoggedInSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServiceNames">
+      <soap12:operation soapAction="http://metastorm.com/serialization/ServiceNames" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ServiceNamesSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ServiceNamesSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceName">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SetServiceName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetServiceNameSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetServiceNameSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsau_CrearMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/BlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsau_CrearMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartBlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsau_CrearMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitBlankFormsau_CrearMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBlankFormsau_CrearMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlankFormsCargaInicial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/BlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBlankFormsCargaInicial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartBlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBlankFormsCargaInicial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitBlankFormsCargaInicial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBlankFormsCargaInicialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borrador">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Borrador" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BorradorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:BorradorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borrador2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Borrador2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borrador2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borrador2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_aVerificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Borradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_aVerificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartBorradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_aVerificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitBorradorau_aVerificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBorradorau_aVerificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Borradorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Borradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Borradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartBorradorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartBorradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitBorradorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitBorradorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitBorradorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracion2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracion2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRegistracionau_Registrar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRegistracionau_Registrar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRegistracionau_Registrar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRegistracionau_Registrar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRegistracionau_RegistrarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRevision" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevision2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRevision2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevision2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevision2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_aVerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRevisionau_aVerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRevisionau_aVerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoRevisionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoRevisionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoRevisionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoRevisionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoRevisionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacion2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacion2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacion2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_AprobarMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_AprobarMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_AprobarMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_AprobarMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_AprobarMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/EsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:EsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartEsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartEsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitEsperandoVerificacionau_VerificarMaterialCorregido">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitEsperandoVerificacionau_VerificarMaterialCorregido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitEsperandoVerificacionau_VerificarMaterialCorregidoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicado">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Publicado" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicado2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Publicado2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicado2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicado2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Publicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartPublicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Publicadoau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/Publicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Publicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartPublicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior">
+      <soap12:operation soapAction="http://metastorm.com/serialization/PublicadoInterior" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInterior2">
+      <soap12:operation soapAction="http://metastorm.com/serialization/PublicadoInterior2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInterior2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInterior2SessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_BajaMaterial">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_BajaMaterial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_BajaMaterialSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Modificar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_Modificar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_ModificarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublicadoInteriorau_Publicar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/PublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartPublicadoInteriorau_Publicar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/StartPublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPublicadoInteriorau_Publicar">
+      <soap12:operation soapAction="http://metastorm.com/serialization/SubmitPublicadoInteriorau_Publicar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SubmitPublicadoInteriorau_PublicarSessionIdSoapHeader" part="SessionIdSoapHeader" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GestionMaterialAcademicoService">
+    <wsdl:port name="GestionMaterialAcademicoServiceSoap" binding="tns:GestionMaterialAcademicoServiceSoap">
+      <soap:address location="http://10.80.200.110/GestionMaterialAcademico/GestionMaterialAcademicoService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GestionMaterialAcademicoServiceSoap12" binding="tns:GestionMaterialAcademicoServiceSoap12">
+      <soap12:address location="http://10.80.200.110/GestionMaterialAcademico/GestionMaterialAcademicoService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

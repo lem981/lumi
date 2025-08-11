@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetProgramas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="adNickName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProgramasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProgramasResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModulos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="adNickName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModulosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModulosResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaterias">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="adNickName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idModulo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMateriasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMateriasResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCronograma">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idModulo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idMateria" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="fechaIni" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="avanzar" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCronogramaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCronogramaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListByFecha">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idModulo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idMateria" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="fecha" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListByFechaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListByFechaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListByIdBloque">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idModulo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idMateria" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idBloque" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListByIdBloqueResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListByIdBloqueResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPrograma" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idModulo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idMateria" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetProgramasSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProgramas" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramasSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProgramasResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModulosSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModulos" />
+  </wsdl:message>
+  <wsdl:message name="GetModulosSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModulosResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriasSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMaterias" />
+  </wsdl:message>
+  <wsdl:message name="GetMateriasSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMateriasResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCronogramaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCronograma" />
+  </wsdl:message>
+  <wsdl:message name="GetCronogramaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCronogramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListByFechaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListByFecha" />
+  </wsdl:message>
+  <wsdl:message name="GetListByFechaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListByFechaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListByIdBloqueSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListByIdBloque" />
+  </wsdl:message>
+  <wsdl:message name="GetListByIdBloqueSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListByIdBloqueResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetList" />
+  </wsdl:message>
+  <wsdl:message name="GetListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListResponse" />
+  </wsdl:message>
+  <wsdl:portType name="MaterialDigitalSoap">
+    <wsdl:operation name="GetProgramas">
+      <wsdl:input message="tns:GetProgramasSoapIn" />
+      <wsdl:output message="tns:GetProgramasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModulos">
+      <wsdl:input message="tns:GetModulosSoapIn" />
+      <wsdl:output message="tns:GetModulosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaterias">
+      <wsdl:input message="tns:GetMateriasSoapIn" />
+      <wsdl:output message="tns:GetMateriasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCronograma">
+      <wsdl:input message="tns:GetCronogramaSoapIn" />
+      <wsdl:output message="tns:GetCronogramaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListByFecha">
+      <wsdl:input message="tns:GetListByFechaSoapIn" />
+      <wsdl:output message="tns:GetListByFechaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListByIdBloque">
+      <wsdl:input message="tns:GetListByIdBloqueSoapIn" />
+      <wsdl:output message="tns:GetListByIdBloqueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetList">
+      <wsdl:input message="tns:GetListSoapIn" />
+      <wsdl:output message="tns:GetListSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MaterialDigitalSoap" type="tns:MaterialDigitalSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetProgramas">
+      <soap:operation soapAction="http://tempuri.org/GetProgramas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModulos">
+      <soap:operation soapAction="http://tempuri.org/GetModulos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaterias">
+      <soap:operation soapAction="http://tempuri.org/GetMaterias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCronograma">
+      <soap:operation soapAction="http://tempuri.org/GetCronograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListByFecha">
+      <soap:operation soapAction="http://tempuri.org/GetListByFecha" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListByIdBloque">
+      <soap:operation soapAction="http://tempuri.org/GetListByIdBloque" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetList">
+      <soap:operation soapAction="http://tempuri.org/GetList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MaterialDigitalSoap12" type="tns:MaterialDigitalSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetProgramas">
+      <soap12:operation soapAction="http://tempuri.org/GetProgramas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModulos">
+      <soap12:operation soapAction="http://tempuri.org/GetModulos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaterias">
+      <soap12:operation soapAction="http://tempuri.org/GetMaterias" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCronograma">
+      <soap12:operation soapAction="http://tempuri.org/GetCronograma" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListByFecha">
+      <soap12:operation soapAction="http://tempuri.org/GetListByFecha" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListByIdBloque">
+      <soap12:operation soapAction="http://tempuri.org/GetListByIdBloque" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetList">
+      <soap12:operation soapAction="http://tempuri.org/GetList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MaterialDigital">
+    <wsdl:port name="MaterialDigitalSoap" binding="tns:MaterialDigitalSoap">
+      <soap:address location="http://localhost:1426/MaterialDigital.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MaterialDigitalSoap12" binding="tns:MaterialDigitalSoap12">
+      <soap12:address location="http://localhost:1426/MaterialDigital.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos.Request" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.80.200.25:1650/CampusWebService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos" />
+  <xs:complexType name="ProcesamientoRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Aplicacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdMateria" type="xs:int" />
+      <xs:element minOccurs="0" name="IdModulo" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProcesamiento" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Materia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Modulo" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CampusCreator.CrossCutting.Dtos" minOccurs="0" name="Programa" nillable="true" type="q1:ProgramaDto" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProcesamientoRequest" nillable="true" type="tns:ProcesamientoRequest" />
+  <xs:complexType name="CrearProgramaRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Aplicacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoPrograma" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GeneraMaterias" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdLinea" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPeriodoEdicion" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoDeProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="NombrePrograma" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreTipoProducto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearProgramaRequest" nillable="true" type="tns:CrearProgramaRequest" />
+  <xs:complexType name="NotificacionErrorRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdProcesamiento" type="xs:int" />
+      <xs:element minOccurs="0" name="Procesado" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TipoError" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificacionErrorRequest" nillable="true" type="tns:NotificacionErrorRequest" />
+  <xs:complexType name="NotificacionErrorPorModuloRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:NotificacionErrorRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IdModulo" type="xs:int" />
+          <xs:element minOccurs="0" name="IdPrograma" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NotificacionErrorPorModuloRequest" nillable="true" type="tns:NotificacionErrorPorModuloRequest" />
+  <xs:complexType name="ListarProcesamientosRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Aplicacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fecha" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IdMateria" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdModulo" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPrograma" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarProcesamientosRequest" nillable="true" type="tns:ListarProcesamientosRequest" />
+  <xs:complexType name="NotificacionRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdProcesamiento" type="xs:int" />
+      <xs:element minOccurs="0" name="Procesado" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Tipo" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificacionRequest" nillable="true" type="tns:NotificacionRequest" />
+</xs:schema>

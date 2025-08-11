@@ -1,0 +1,412 @@
+﻿.view-switcher
+{
+    padding: 0.5em;
+    font-weight: normal;
+}
+
+/* styles for validation helpers */
+.field-validation-error
+{
+    color: #e80c4d;
+    font-weight: bold;
+}
+
+.field-validation-valid
+{
+    display: none;
+}
+
+input[type="text"].input-validation-error, input[type="password"].input-validation-error
+{
+    border: solid 1px #e80c4d;
+}
+
+.validation-summary-errors
+{
+    color: #e80c4d;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.validation-summary-valid
+{
+    display: none;
+}
+
+/*Mobile*/
+.mainContent
+{
+    padding: 0px;
+    border: none;
+}
+.topHeader
+{
+    background-color: #fff;
+    background-image: none;
+    text-shadow: none;
+    border: none;
+}
+.rowWithoutMargin
+{
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.iconoNavegacion
+{
+    font-size: 75%;
+    font-family: Arial;
+    color: #5B936E;
+    white-space: normal;
+    width: 19.5%;
+    text-align: center;
+}
+
+.iconoNavegacion a
+{
+    font-family: Arial;
+    color: #5B936E !important;
+}
+.iconoNavegacion label
+{
+    font-weight: normal !important;
+}
+
+.volverBtn
+{
+    padding: 10px;
+}
+
+.volverBtn a
+{
+    font-size: 100%;
+    font-weight: bold;
+    color: #5B936E !important;
+    text-shadow: none;
+}
+
+.topTitle
+{
+    font-size: 100%;
+    color: #21356C;
+    font-family: Arial;
+    font-weight: bold;
+    border-bottom: 1px dotted #5B936E;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.topText
+{
+    color: #72A5E8;
+    font-size: 100%;
+    font-family: Arial;
+    font-weight: normal !important;
+}
+.topText label
+{
+    font-weight: normal !important;
+}
+.pageContainer
+{
+    box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    -moz-box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    -webkit-box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    background-color: #F1F2EC;
+    padding-top: 15px;
+}
+
+.filterHeader
+{
+    color: 3B3B3B;
+    border-bottom: 1px solid #8AD2A4;
+    font-size: 110%;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.filterHeader label
+{
+    font-weight: normal !important;
+}
+
+.filterPanel
+{
+    text-align: center;
+    padding-top: 10px;
+}
+
+
+.dropdownBackground select
+{
+    background: transparent;
+    width: 100%;
+    padding: 5px;
+    font-size: 110%;
+    border: 1px;
+    height: 30px;
+    -webkit-appearance: none;
+    float: left;
+    font-family: Arial;
+    font-weight: bold;
+}
+.dropdownBackground select:focus
+{
+    outline-color: transparent;
+}
+
+.dropdownBackground
+{
+    display: inline-block;
+    width: 90%;
+    overflow: hidden;
+    color: #5A5A5A;
+    border: none;
+}
+
+.btnMostrar
+{
+    background-color: #8AD2A4;
+    display: inline-block;
+    color: #484848 !important;
+    font-family: Arial;
+    font-size: 115%;
+    font-weight: bold;
+    font-style: normal;
+    height: 35px;
+    line-height: 37px;
+    width: 35%;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    text-shadow: none;
+}
+.btnMostrar:hover
+{
+    color: #484848;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.footerPanel
+{
+    padding-top: 15px;
+    box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    -moz-box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    -webkit-box-shadow: inset 0px 5px 10px 0px rgba(0,0,0,0.4);
+    background-color: #D6D6D6;
+    background-image: none;
+    text-shadow: none;
+    border: none;
+}
+
+.footerCell label
+{
+    color: #21356C;
+    font-family: Arial;
+    font-size: 90%;
+    font-weight: normal;
+}
+
+.ui-btn-corner-all
+{
+    -moz-border-radius: 0px !important /*{global-radii-buttons}*/;
+    -webkit-border-radius: 0px !important /*{global-radii-buttons}*/;
+    border-radius: 0px !important /*{global-radii-buttons}*/;
+}
+
+.ui-btn-up-b
+{
+    background: #fff;
+    color: #5A5A5A;
+    text-shadow: none;
+    height: 40px;
+}
+
+.ui-btn
+{
+    text-align: left;
+}
+
+.ui-icon
+{
+    background: url('/Images/Mobile/flecha_azul_abajo.png') no-repeat;
+}
+
+.ui-btn-icon-right > .ui-btn-inner > .ui-icon
+{
+    margin-top: -5px;
+}
+
+.ui-btn-down-b
+{
+    border: none /*{b-bdown-border}*/;
+    background: #fff /*{b-bdown-background-color}*/;
+    font-weight: bold;
+    color: #5A5A5A /*{b-bdown-color}*/;
+    text-shadow: none;
+    background-image: none;
+}
+.ui-btn-down-b:visited, .ui-btn-down-b:hover, .ui-btn-down-b a.ui-link-inherit
+{
+    color: #5A5A5A /*{b-bdown-color}*/;
+}
+
+.listview
+{
+    font-weight: normal;
+}
+.listItem
+{
+    background-color: #54739F;
+    border-bottom: #3A4E71;
+    height: 45px;
+}
+
+.ui-content .ui-listview, .ui-panel-inner > .ui-listview
+{
+    margin: 0px;
+    overflow: hidden;
+}
+
+.ui-icon-shadow
+{
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+.ui-li .ui-icon
+{
+    background-image: url('/Images/Mobile/flecha_blanca_derecha.png');
+}
+
+
+.listadoBloqueCell
+{
+    height: 100%;
+    background-color: rgb(255,255,255);
+    padding: 5px;
+    padding-top: 10px;
+    width: 100%;
+}
+
+
+.fechaListado
+{
+    font-family: Arial;
+    font-size: 95%;
+    color: #5b936e;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+.tituloListado
+{
+    font-family: Arial;
+    font-size: 120%;
+    font-weight: bold;
+    color: #5a5a5a;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px dotted #5b936e;
+}
+
+.profesoresListado
+{
+    font-family: Arial;
+    font-size: 80%;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: #5a5a5a;
+    font-weight: normal !important;
+}
+.profesoresListado label
+{
+    font-weight: normal !important;
+}
+.aulaListado
+{
+    font-family: Arial;
+    font-size: 95%;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: #5b936e;
+    font-weight: bold !important;
+}
+
+.materialesEliminados
+{
+    font-family: Arial;
+    font-size: 95%;
+    font-style: italic;
+    color: #CC0000;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.materialesCell
+{
+    background-color: rgb(242,241,236);
+    height: 100%;
+    width: 69.9%;
+    padding: 20px;
+    position: relative;
+    right: 30%;
+}
+
+.actividadRow
+{
+    border-bottom: 1px dotted rgba(0,0,0,0.6);
+    background-color: rgb(227,227,219);
+}
+
+
+.materialRow
+{
+    font-family: Arial;
+    font-size: 100%;
+    border-bottom: 1px solid #5b936e;
+}
+.materialExistente
+{
+    color: #5a5a5a;
+}
+.materialAgregado
+{
+    color: #009900;
+}
+
+.horarioActividad
+{
+    padding: 10px;
+    color: #5b936e;
+    text-shadow: none;
+}
+
+.tituloActividad
+{
+    padding-left: 0px;
+    padding-top: 10px;
+    padding-bottom: 5px;
+    font-size: 90%;
+    text-shadow: none;
+}
+
+.headerRowListado
+{
+    display: inline-block;
+    width: 100%;
+    background-color: rgb(227,227,219);
+    margin-top: 5px;
+    margin-bottom: 5px;
+    height: 50px;
+}
+
+.descargaLink
+{
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    line-height: 4;
+}

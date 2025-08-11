@@ -1,0 +1,19 @@
+﻿@model FrontEnd.Models.HomeViewModel
+<div class="topNavigationPanel">
+    @Html.Partial("NavegacionTopPartialView")
+</div>
+<div class="row rowWithoutMargin volverBtn">
+    <a href="#" onclick="volverHome()">< Volver</a>
+</div>
+<div class="row rowWithoutMargin" style="text-align:center;">
+    @Html.Partial("FiltrosMobileFechaPartialView")
+</div>
+<ul id="fechasList" class="listview" data-role="listview">
+    @{var bxFecha = Model.BloquesListado.GroupBy(b => b.Fecha).ToList();
+    }
+    @foreach (var bl in bxFecha)
+    {
+        var fecha = bl.Select(b => b.Fecha).First();
+        <li class="listItem"><a href="#" onclick="mostrarListadoFecha('/Home/BindListadoFechaMobile','@fecha')">@System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.ToTitleCase(fecha.ToString("dddd d \\de MMMM"))</a></li>
+    }
+</ul>

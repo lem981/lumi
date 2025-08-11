@@ -1,0 +1,1753 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ServiciosWeb" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/PAC.Comunes" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/PAC.IAEBackend.EntidadesExternas" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/PAC.Dominio" />
+      <xsd:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/PAC.Encuesta" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IServiciosWeb_GetEdicionesActivas_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionesActivas" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionesActivas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionesActivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionById" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionPacByIdPac_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionPacByIdPac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionPacByIdPac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionPacByIdPacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarPrecios_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPrecios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarPrecios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPreciosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_obtenerPersonaPAC_InputMessage">
+    <wsdl:part name="parameters" element="tns:obtenerPersonaPAC" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_obtenerPersonaPAC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:obtenerPersonaPACResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPeriodoEdicionD2L_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPeriodoEdicionD2L" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPeriodoEdicionD2L_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPeriodoEdicionD2LResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerPeriodoEdicionByID_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPeriodoEdicionByID" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerPeriodoEdicionByID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPeriodoEdicionByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerIdPAC_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIdPAC" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerIdPAC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIdPACResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerIdExternoByIdInterno_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIdExternoByIdInterno" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerIdExternoByIdInterno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIdExternoByIdInternoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_TracearProductoConReservas_InputMessage">
+    <wsdl:part name="parameters" element="tns:TracearProductoConReservas" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_TracearProductoConReservas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TracearProductoConReservasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioFormularios_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioFormularios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioFormularios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioFormulariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioSiebel_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioSiebel" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioSiebel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioSiebelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioDynamics_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioDynamics" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizaPrecioDynamics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizaPrecioDynamicsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaClienteDynamics_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaClienteDynamics" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaClienteDynamics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaClienteDynamicsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GuardarNuevoTrace_InputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarNuevoTrace" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GuardarNuevoTrace_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarNuevoTraceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetIdExterno_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdExterno" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetIdExterno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdExternoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPersonas_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPersonas" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPersonas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPersonasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersona" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GuardarDatosReservaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarDatosReservaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GuardarDatosReservaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarDatosReservaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BorrarTraceIAEBackendPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:BorrarTraceIAEBackendPersona" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BorrarTraceIAEBackendPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BorrarTraceIAEBackendPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarAlumnosReal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarAlumnosReal" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarAlumnosReal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarAlumnosRealResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarAlumnosFinal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarAlumnosFinal" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarAlumnosFinal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarAlumnosFinalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPrecioByPACId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrecioByPACId" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPrecioByPACId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrecioByPACIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPrecioByIAEBackendId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrecioByIAEBackendId" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetPrecioByIAEBackendId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrecioByIAEBackendIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_SetAsociacionEdicion_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAsociacionEdicion" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_SetAsociacionEdicion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAsociacionEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaMaterialAcademicoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaMaterialAcademicoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaMaterialAcademicoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaMaterialAcademicoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarMaterialAcademicoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarMaterialAcademicoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarMaterialAcademicoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarMaterialAcademicoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaMaterialAcademicoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaMaterialAcademicoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaMaterialAcademicoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaMaterialAcademicoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NotificacionErrorSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotificacionErrorSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NotificacionErrorSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotificacionErrorSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPedidoSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPedidoSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPedidoSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPedidoSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaPedidoSap_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaPedidoSap" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaPedidoSap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaPedidoSapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoFormularios_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoFormularios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoFormularios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoFormulariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoFormularios_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoFormularios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoFormularios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoFormulariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoFormularios_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoFormularios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoFormularios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoFormulariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSiebel_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSiebel" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSiebel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSiebelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoDynamics_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoDynamics" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoDynamics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoDynamicsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoDynamics_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoDynamics" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoDynamics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoDynamicsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoDynamics_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoDynamics" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoDynamics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoDynamicsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSiebel_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSiebel" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSiebel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSiebelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSiebel_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSiebel" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSiebel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSiebelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionProductoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionProductoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaProductoSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaProductoSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ServicioDummy_InputMessage">
+    <wsdl:part name="parameters" element="tns:ServicioDummy" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ServicioDummy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ServicioDummyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_UpdatePeriodo_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePeriodo" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_UpdatePeriodo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePeriodoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarEstados_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEstados" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ActualizarEstados_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEstadosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EnviarNotificacion_InputMessage">
+    <wsdl:part name="parameters" element="tns:EnviarNotificacion" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EnviarNotificacion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EnviarNotificacionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerEstadoCicloVidaEdicion_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEstadoCicloVidaEdicion" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerEstadoCicloVidaEdicion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEstadoCicloVidaEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerEstadoCicloVidaReserva_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEstadoCicloVidaReserva" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerEstadoCicloVidaReserva_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEstadoCicloVidaReservaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaProgramaPorTurno_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaProgramaPorTurno" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaProgramaPorTurno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaProgramaPorTurnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaProgramaPorDia_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaProgramaPorDia" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaProgramaPorDia_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaProgramaPorDiaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaPrograma_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaPrograma" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CambiarAulaPrograma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarAulaProgramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaReservaOutlook_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaReservaOutlook" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaReservaOutlook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaReservaOutlookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionPersonaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionPersonaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionPersonaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionPersonaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaLumini_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaLumini" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaLumini_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaLuminiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarPersonaLumini_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPersonaLumini" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarPersonaLumini_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPersonaLuminiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaReservaOutlook_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaReservaOutlook" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaReservaOutlook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaReservaOutlookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionReservaOutlook_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionReservaOutlook" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionReservaOutlook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionReservaOutlookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ReservasSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReservasSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ReservasSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReservasSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaReservaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaReservaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaReservaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaReservaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EliminarReservaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarReservaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EliminarReservaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarReservaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarReservaSiplac_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarReservaSiplac" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarReservaSiplac_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarReservaSiplacResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CancelarReservaToProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelarReservaToProducto" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_CancelarReservaToProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelarReservaToProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaIaeBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaIaeBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaIaeBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaIaeBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaPersonaIaeBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaPersonaIaeBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaPersonaIaeBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaPersonaIaeBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionPersonaIaeBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionPersonaIaeBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificacionPersonaIaeBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificacionPersonaIaeBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaEncuesta_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaEncuesta" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaPersonaEncuesta_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaPersonaEncuestaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarPersonaEncuesta_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPersonaEncuesta" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarPersonaEncuesta_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPersonaEncuestaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaParsonaEncuesta_InputMessage">
+    <wsdl:part name="parameters" element="tns:BajaParsonaEncuesta" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_BajaParsonaEncuesta_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BajaParsonaEncuestaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NotificarProductosSinCalendario_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotificarProductosSinCalendario" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NotificarProductosSinCalendario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotificarProductosSinCalendarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetReservasByEdicion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReservasByEdicion" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetReservasByEdicion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReservasByEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaClienteSiebel_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaClienteSiebel" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaClienteSiebel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaClienteSiebelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NuevaReservaExchange_InputMessage">
+    <wsdl:part name="parameters" element="tns:NuevaReservaExchange" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_NuevaReservaExchange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NuevaReservaExchangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarReservaExchange_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarReservaExchange" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ModificarReservaExchange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarReservaExchangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EliminarReservaExchange_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarReservaExchange" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_EliminarReservaExchange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarReservaExchangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetIdByServicios_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdByServicios" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetIdByServicios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdByServiciosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_SincronizarTrazaBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:SincronizarTrazaBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_SincronizarTrazaBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SincronizarTrazaBackendResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllLineaProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLineaProducto" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllLineaProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLineaProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllTipoProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllTipoProducto" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllTipoProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllTipoProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllAniosEdicion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllAniosEdicion" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetAllAniosEdicion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllAniosEdicionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionesPorFiltro_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionesPorFiltro" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetEdicionesPorFiltro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEdicionesPorFiltroResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetUserNameByTipoYNroDocumento_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserNameByTipoYNroDocumento" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_GetUserNameByTipoYNroDocumento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserNameByTipoYNroDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerMailPorTipoyNroDocumento_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMailPorTipoyNroDocumento" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_ObtenerMailPorTipoyNroDocumento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMailPorTipoyNroDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoBackend_InputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoBackend" />
+  </wsdl:message>
+  <wsdl:message name="IServiciosWeb_AltaProductoBackend_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AltaProductoBackendResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IServiciosWeb">
+    <wsdl:operation name="GetEdicionesActivas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionesActivas" message="tns:IServiciosWeb_GetEdicionesActivas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionesActivasResponse" message="tns:IServiciosWeb_GetEdicionesActivas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionById">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionById" message="tns:IServiciosWeb_GetEdicionById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionByIdResponse" message="tns:IServiciosWeb_GetEdicionById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionPacByIdPac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionPacByIdPac" message="tns:IServiciosWeb_GetEdicionPacByIdPac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionPacByIdPacResponse" message="tns:IServiciosWeb_GetEdicionPacByIdPac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPrecios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarPrecios" message="tns:IServiciosWeb_ActualizarPrecios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarPreciosResponse" message="tns:IServiciosWeb_ActualizarPrecios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="obtenerPersonaPAC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/obtenerPersonaPAC" message="tns:IServiciosWeb_obtenerPersonaPAC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/obtenerPersonaPACResponse" message="tns:IServiciosWeb_obtenerPersonaPAC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPeriodoEdicionD2L">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPeriodoEdicionD2L" message="tns:IServiciosWeb_AltaPeriodoEdicionD2L_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPeriodoEdicionD2LResponse" message="tns:IServiciosWeb_AltaPeriodoEdicionD2L_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPeriodoEdicionByID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerPeriodoEdicionByID" message="tns:IServiciosWeb_ObtenerPeriodoEdicionByID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerPeriodoEdicionByIDResponse" message="tns:IServiciosWeb_ObtenerPeriodoEdicionByID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIdPAC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerIdPAC" message="tns:IServiciosWeb_ObtenerIdPAC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerIdPACResponse" message="tns:IServiciosWeb_ObtenerIdPAC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIdExternoByIdInterno">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerIdExternoByIdInterno" message="tns:IServiciosWeb_ObtenerIdExternoByIdInterno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerIdExternoByIdInternoResponse" message="tns:IServiciosWeb_ObtenerIdExternoByIdInterno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TracearProductoConReservas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/TracearProductoConReservas" message="tns:IServiciosWeb_TracearProductoConReservas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/TracearProductoConReservasResponse" message="tns:IServiciosWeb_TracearProductoConReservas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioFormularios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioFormularios" message="tns:IServiciosWeb_ActualizaPrecioFormularios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioFormulariosResponse" message="tns:IServiciosWeb_ActualizaPrecioFormularios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioBackend" message="tns:IServiciosWeb_ActualizaPrecioBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioBackendResponse" message="tns:IServiciosWeb_ActualizaPrecioBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioSiebel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioSiebel" message="tns:IServiciosWeb_ActualizaPrecioSiebel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioSiebelResponse" message="tns:IServiciosWeb_ActualizaPrecioSiebel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioDynamics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioDynamics" message="tns:IServiciosWeb_ActualizaPrecioDynamics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizaPrecioDynamicsResponse" message="tns:IServiciosWeb_ActualizaPrecioDynamics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaClienteDynamics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaClienteDynamics" message="tns:IServiciosWeb_AltaClienteDynamics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaClienteDynamicsResponse" message="tns:IServiciosWeb_AltaClienteDynamics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GuardarNuevoTrace">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GuardarNuevoTrace" message="tns:IServiciosWeb_GuardarNuevoTrace_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GuardarNuevoTraceResponse" message="tns:IServiciosWeb_GuardarNuevoTrace_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIdExterno">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetIdExterno" message="tns:IServiciosWeb_GetIdExterno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetIdExternoResponse" message="tns:IServiciosWeb_GetIdExterno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPersonas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetPersonas" message="tns:IServiciosWeb_GetPersonas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetPersonasResponse" message="tns:IServiciosWeb_GetPersonas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersona" message="tns:IServiciosWeb_AltaPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaResponse" message="tns:IServiciosWeb_AltaPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GuardarDatosReservaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GuardarDatosReservaSiplac" message="tns:IServiciosWeb_GuardarDatosReservaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GuardarDatosReservaSiplacResponse" message="tns:IServiciosWeb_GuardarDatosReservaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BorrarTraceIAEBackendPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BorrarTraceIAEBackendPersona" message="tns:IServiciosWeb_BorrarTraceIAEBackendPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BorrarTraceIAEBackendPersonaResponse" message="tns:IServiciosWeb_BorrarTraceIAEBackendPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarAlumnosReal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarAlumnosReal" message="tns:IServiciosWeb_ActualizarAlumnosReal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarAlumnosRealResponse" message="tns:IServiciosWeb_ActualizarAlumnosReal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarAlumnosFinal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarAlumnosFinal" message="tns:IServiciosWeb_ActualizarAlumnosFinal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarAlumnosFinalResponse" message="tns:IServiciosWeb_ActualizarAlumnosFinal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrecioByPACId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetPrecioByPACId" message="tns:IServiciosWeb_GetPrecioByPACId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetPrecioByPACIdResponse" message="tns:IServiciosWeb_GetPrecioByPACId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrecioByIAEBackendId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetPrecioByIAEBackendId" message="tns:IServiciosWeb_GetPrecioByIAEBackendId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetPrecioByIAEBackendIdResponse" message="tns:IServiciosWeb_GetPrecioByIAEBackendId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAsociacionEdicion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/SetAsociacionEdicion" message="tns:IServiciosWeb_SetAsociacionEdicion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/SetAsociacionEdicionResponse" message="tns:IServiciosWeb_SetAsociacionEdicion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaMaterialAcademicoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaMaterialAcademicoSiplac" message="tns:IServiciosWeb_AltaMaterialAcademicoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaMaterialAcademicoSiplacResponse" message="tns:IServiciosWeb_AltaMaterialAcademicoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarMaterialAcademicoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarMaterialAcademicoSiplac" message="tns:IServiciosWeb_ModificarMaterialAcademicoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarMaterialAcademicoSiplacResponse" message="tns:IServiciosWeb_ModificarMaterialAcademicoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaMaterialAcademicoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaMaterialAcademicoSiplac" message="tns:IServiciosWeb_BajaMaterialAcademicoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaMaterialAcademicoSiplacResponse" message="tns:IServiciosWeb_BajaMaterialAcademicoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoBackend" message="tns:IServiciosWeb_ModificacionProductoBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoBackendResponse" message="tns:IServiciosWeb_ModificacionProductoBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoBackend" message="tns:IServiciosWeb_BajaProductoBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoBackendResponse" message="tns:IServiciosWeb_BajaProductoBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSap" message="tns:IServiciosWeb_AltaProductoSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSapResponse" message="tns:IServiciosWeb_AltaProductoSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSap" message="tns:IServiciosWeb_ModificacionProductoSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSapResponse" message="tns:IServiciosWeb_ModificacionProductoSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotificacionErrorSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/NotificacionErrorSap" message="tns:IServiciosWeb_NotificacionErrorSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/NotificacionErrorSapResponse" message="tns:IServiciosWeb_NotificacionErrorSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSap" message="tns:IServiciosWeb_BajaProductoSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSapResponse" message="tns:IServiciosWeb_BajaProductoSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPedidoSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPedidoSap" message="tns:IServiciosWeb_AltaPedidoSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPedidoSapResponse" message="tns:IServiciosWeb_AltaPedidoSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaPedidoSap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaPedidoSap" message="tns:IServiciosWeb_BajaPedidoSap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaPedidoSapResponse" message="tns:IServiciosWeb_BajaPedidoSap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoFormularios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoFormularios" message="tns:IServiciosWeb_AltaProductoFormularios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoFormulariosResponse" message="tns:IServiciosWeb_AltaProductoFormularios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoFormularios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoFormularios" message="tns:IServiciosWeb_BajaProductoFormularios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoFormulariosResponse" message="tns:IServiciosWeb_BajaProductoFormularios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoFormularios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoFormularios" message="tns:IServiciosWeb_ModificacionProductoFormularios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoFormulariosResponse" message="tns:IServiciosWeb_ModificacionProductoFormularios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSiebel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSiebel" message="tns:IServiciosWeb_AltaProductoSiebel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSiebelResponse" message="tns:IServiciosWeb_AltaProductoSiebel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoDynamics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoDynamics" message="tns:IServiciosWeb_AltaProductoDynamics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoDynamicsResponse" message="tns:IServiciosWeb_AltaProductoDynamics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoDynamics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoDynamics" message="tns:IServiciosWeb_ModificacionProductoDynamics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoDynamicsResponse" message="tns:IServiciosWeb_ModificacionProductoDynamics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoDynamics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoDynamics" message="tns:IServiciosWeb_BajaProductoDynamics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoDynamicsResponse" message="tns:IServiciosWeb_BajaProductoDynamics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSiebel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSiebel" message="tns:IServiciosWeb_ModificacionProductoSiebel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSiebelResponse" message="tns:IServiciosWeb_ModificacionProductoSiebel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSiebel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSiebel" message="tns:IServiciosWeb_BajaProductoSiebel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSiebelResponse" message="tns:IServiciosWeb_BajaProductoSiebel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSiplac" message="tns:IServiciosWeb_AltaProductoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoSiplacResponse" message="tns:IServiciosWeb_AltaProductoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSiplac" message="tns:IServiciosWeb_ModificacionProductoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionProductoSiplacResponse" message="tns:IServiciosWeb_ModificacionProductoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSiplac" message="tns:IServiciosWeb_BajaProductoSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaProductoSiplacResponse" message="tns:IServiciosWeb_BajaProductoSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ServicioDummy">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ServicioDummy" message="tns:IServiciosWeb_ServicioDummy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ServicioDummyResponse" message="tns:IServiciosWeb_ServicioDummy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePeriodo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/UpdatePeriodo" message="tns:IServiciosWeb_UpdatePeriodo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/UpdatePeriodoResponse" message="tns:IServiciosWeb_UpdatePeriodo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEstados">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarEstados" message="tns:IServiciosWeb_ActualizarEstados_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ActualizarEstadosResponse" message="tns:IServiciosWeb_ActualizarEstados_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarNotificacion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/EnviarNotificacion" message="tns:IServiciosWeb_EnviarNotificacion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/EnviarNotificacionResponse" message="tns:IServiciosWeb_EnviarNotificacion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEstadoCicloVidaEdicion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaEdicion" message="tns:IServiciosWeb_ObtenerEstadoCicloVidaEdicion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaEdicionResponse" message="tns:IServiciosWeb_ObtenerEstadoCicloVidaEdicion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEstadoCicloVidaReserva">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaReserva" message="tns:IServiciosWeb_ObtenerEstadoCicloVidaReserva_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaReservaResponse" message="tns:IServiciosWeb_ObtenerEstadoCicloVidaReserva_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaProgramaPorTurno">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorTurno" message="tns:IServiciosWeb_CambiarAulaProgramaPorTurno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorTurnoResponse" message="tns:IServiciosWeb_CambiarAulaProgramaPorTurno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaProgramaPorDia">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorDia" message="tns:IServiciosWeb_CambiarAulaProgramaPorDia_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorDiaResponse" message="tns:IServiciosWeb_CambiarAulaProgramaPorDia_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaPrograma">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaPrograma" message="tns:IServiciosWeb_CambiarAulaPrograma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaResponse" message="tns:IServiciosWeb_CambiarAulaPrograma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaReservaOutlook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaReservaOutlook" message="tns:IServiciosWeb_AltaReservaOutlook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaReservaOutlookResponse" message="tns:IServiciosWeb_AltaReservaOutlook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaSiplac" message="tns:IServiciosWeb_AltaPersonaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaSiplacResponse" message="tns:IServiciosWeb_AltaPersonaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionPersonaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionPersonaSiplac" message="tns:IServiciosWeb_ModificacionPersonaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionPersonaSiplacResponse" message="tns:IServiciosWeb_ModificacionPersonaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaLumini">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaLumini" message="tns:IServiciosWeb_AltaPersonaLumini_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaLuminiResponse" message="tns:IServiciosWeb_AltaPersonaLumini_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPersonaLumini">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarPersonaLumini" message="tns:IServiciosWeb_ModificarPersonaLumini_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarPersonaLuminiResponse" message="tns:IServiciosWeb_ModificarPersonaLumini_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaReservaOutlook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaReservaOutlook" message="tns:IServiciosWeb_BajaReservaOutlook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaReservaOutlookResponse" message="tns:IServiciosWeb_BajaReservaOutlook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionReservaOutlook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionReservaOutlook" message="tns:IServiciosWeb_ModificacionReservaOutlook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionReservaOutlookResponse" message="tns:IServiciosWeb_ModificacionReservaOutlook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReservasSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ReservasSiplac" message="tns:IServiciosWeb_ReservasSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ReservasSiplacResponse" message="tns:IServiciosWeb_ReservasSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaReservaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaReservaSiplac" message="tns:IServiciosWeb_AltaReservaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaReservaSiplacResponse" message="tns:IServiciosWeb_AltaReservaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminarReservaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/EliminarReservaSiplac" message="tns:IServiciosWeb_EliminarReservaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/EliminarReservaSiplacResponse" message="tns:IServiciosWeb_EliminarReservaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarReservaSiplac">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarReservaSiplac" message="tns:IServiciosWeb_ModificarReservaSiplac_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarReservaSiplacResponse" message="tns:IServiciosWeb_ModificarReservaSiplac_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelarReservaToProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/CancelarReservaToProducto" message="tns:IServiciosWeb_CancelarReservaToProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/CancelarReservaToProductoResponse" message="tns:IServiciosWeb_CancelarReservaToProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaIaeBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaIaeBackend" message="tns:IServiciosWeb_AltaPersonaIaeBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaIaeBackendResponse" message="tns:IServiciosWeb_AltaPersonaIaeBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaPersonaIaeBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaPersonaIaeBackend" message="tns:IServiciosWeb_BajaPersonaIaeBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaPersonaIaeBackendResponse" message="tns:IServiciosWeb_BajaPersonaIaeBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionPersonaIaeBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionPersonaIaeBackend" message="tns:IServiciosWeb_ModificacionPersonaIaeBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificacionPersonaIaeBackendResponse" message="tns:IServiciosWeb_ModificacionPersonaIaeBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaEncuesta">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaEncuesta" message="tns:IServiciosWeb_AltaPersonaEncuesta_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaPersonaEncuestaResponse" message="tns:IServiciosWeb_AltaPersonaEncuesta_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPersonaEncuesta">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarPersonaEncuesta" message="tns:IServiciosWeb_ModificarPersonaEncuesta_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarPersonaEncuestaResponse" message="tns:IServiciosWeb_ModificarPersonaEncuesta_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaParsonaEncuesta">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/BajaParsonaEncuesta" message="tns:IServiciosWeb_BajaParsonaEncuesta_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/BajaParsonaEncuestaResponse" message="tns:IServiciosWeb_BajaParsonaEncuesta_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotificarProductosSinCalendario">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/NotificarProductosSinCalendario" message="tns:IServiciosWeb_NotificarProductosSinCalendario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/NotificarProductosSinCalendarioResponse" message="tns:IServiciosWeb_NotificarProductosSinCalendario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReservasByEdicion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetReservasByEdicion" message="tns:IServiciosWeb_GetReservasByEdicion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetReservasByEdicionResponse" message="tns:IServiciosWeb_GetReservasByEdicion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaClienteSiebel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaClienteSiebel" message="tns:IServiciosWeb_AltaClienteSiebel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaClienteSiebelResponse" message="tns:IServiciosWeb_AltaClienteSiebel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NuevaReservaExchange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/NuevaReservaExchange" message="tns:IServiciosWeb_NuevaReservaExchange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/NuevaReservaExchangeResponse" message="tns:IServiciosWeb_NuevaReservaExchange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarReservaExchange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarReservaExchange" message="tns:IServiciosWeb_ModificarReservaExchange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ModificarReservaExchangeResponse" message="tns:IServiciosWeb_ModificarReservaExchange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminarReservaExchange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/EliminarReservaExchange" message="tns:IServiciosWeb_EliminarReservaExchange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/EliminarReservaExchangeResponse" message="tns:IServiciosWeb_EliminarReservaExchange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIdByServicios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetIdByServicios" message="tns:IServiciosWeb_GetIdByServicios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetIdByServiciosResponse" message="tns:IServiciosWeb_GetIdByServicios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SincronizarTrazaBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/SincronizarTrazaBackend" message="tns:IServiciosWeb_SincronizarTrazaBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/SincronizarTrazaBackendResponse" message="tns:IServiciosWeb_SincronizarTrazaBackend_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLineaProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllLineaProducto" message="tns:IServiciosWeb_GetAllLineaProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllLineaProductoResponse" message="tns:IServiciosWeb_GetAllLineaProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllTipoProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllTipoProducto" message="tns:IServiciosWeb_GetAllTipoProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllTipoProductoResponse" message="tns:IServiciosWeb_GetAllTipoProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAniosEdicion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllAniosEdicion" message="tns:IServiciosWeb_GetAllAniosEdicion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetAllAniosEdicionResponse" message="tns:IServiciosWeb_GetAllAniosEdicion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionesPorFiltro">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionesPorFiltro" message="tns:IServiciosWeb_GetEdicionesPorFiltro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetEdicionesPorFiltroResponse" message="tns:IServiciosWeb_GetEdicionesPorFiltro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserNameByTipoYNroDocumento">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/GetUserNameByTipoYNroDocumento" message="tns:IServiciosWeb_GetUserNameByTipoYNroDocumento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/GetUserNameByTipoYNroDocumentoResponse" message="tns:IServiciosWeb_GetUserNameByTipoYNroDocumento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMailPorTipoyNroDocumento">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerMailPorTipoyNroDocumento" message="tns:IServiciosWeb_ObtenerMailPorTipoyNroDocumento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/ObtenerMailPorTipoyNroDocumentoResponse" message="tns:IServiciosWeb_ObtenerMailPorTipoyNroDocumento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoBackend">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoBackend" message="tns:IServiciosWeb_AltaProductoBackend_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiciosWeb/AltaProductoBackendResponse" message="tns:IServiciosWeb_AltaProductoBackend_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IServiciosWeb" type="tns:IServiciosWeb">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetEdicionesActivas">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetEdicionesActivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionById">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetEdicionById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionPacByIdPac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetEdicionPacByIdPac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPrecios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizarPrecios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="obtenerPersonaPAC">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/obtenerPersonaPAC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPeriodoEdicionD2L">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPeriodoEdicionD2L" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPeriodoEdicionByID">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerPeriodoEdicionByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIdPAC">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerIdPAC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIdExternoByIdInterno">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerIdExternoByIdInterno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TracearProductoConReservas">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/TracearProductoConReservas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioFormularios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizaPrecioFormularios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizaPrecioBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioSiebel">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizaPrecioSiebel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaPrecioDynamics">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizaPrecioDynamics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaClienteDynamics">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaClienteDynamics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GuardarNuevoTrace">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GuardarNuevoTrace" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdExterno">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetIdExterno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPersonas">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetPersonas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersona">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GuardarDatosReservaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GuardarDatosReservaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BorrarTraceIAEBackendPersona">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BorrarTraceIAEBackendPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarAlumnosReal">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizarAlumnosReal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarAlumnosFinal">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizarAlumnosFinal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrecioByPACId">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetPrecioByPACId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrecioByIAEBackendId">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetPrecioByIAEBackendId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAsociacionEdicion">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/SetAsociacionEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaMaterialAcademicoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaMaterialAcademicoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarMaterialAcademicoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificarMaterialAcademicoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaMaterialAcademicoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaMaterialAcademicoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotificacionErrorSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/NotificacionErrorSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPedidoSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPedidoSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaPedidoSap">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaPedidoSap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoFormularios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoFormularios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoFormularios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoFormularios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoFormularios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoFormularios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSiebel">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoSiebel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoDynamics">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoDynamics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoDynamics">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoDynamics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoDynamics">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoDynamics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSiebel">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoSiebel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSiebel">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoSiebel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionProductoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionProductoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaProductoSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaProductoSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServicioDummy">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ServicioDummy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePeriodo">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/UpdatePeriodo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEstados">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ActualizarEstados" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnviarNotificacion">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/EnviarNotificacion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEstadoCicloVidaEdicion">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEstadoCicloVidaReserva">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerEstadoCicloVidaReserva" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaProgramaPorTurno">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorTurno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaProgramaPorDia">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/CambiarAulaProgramaPorDia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarAulaPrograma">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/CambiarAulaPrograma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaReservaOutlook">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaReservaOutlook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPersonaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionPersonaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionPersonaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaLumini">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPersonaLumini" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPersonaLumini">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificarPersonaLumini" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaReservaOutlook">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaReservaOutlook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionReservaOutlook">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionReservaOutlook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReservasSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ReservasSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaReservaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaReservaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarReservaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/EliminarReservaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarReservaSiplac">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificarReservaSiplac" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelarReservaToProducto">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/CancelarReservaToProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaIaeBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPersonaIaeBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaPersonaIaeBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaPersonaIaeBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificacionPersonaIaeBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificacionPersonaIaeBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaPersonaEncuesta">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaPersonaEncuesta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPersonaEncuesta">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificarPersonaEncuesta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaParsonaEncuesta">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/BajaParsonaEncuesta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotificarProductosSinCalendario">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/NotificarProductosSinCalendario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReservasByEdicion">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetReservasByEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaClienteSiebel">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaClienteSiebel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NuevaReservaExchange">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/NuevaReservaExchange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarReservaExchange">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ModificarReservaExchange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarReservaExchange">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/EliminarReservaExchange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdByServicios">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetIdByServicios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SincronizarTrazaBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/SincronizarTrazaBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLineaProducto">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetAllLineaProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllTipoProducto">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetAllTipoProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAniosEdicion">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetAllAniosEdicion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEdicionesPorFiltro">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetEdicionesPorFiltro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserNameByTipoYNroDocumento">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/GetUserNameByTipoYNroDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMailPorTipoyNroDocumento">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/ObtenerMailPorTipoyNroDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaProductoBackend">
+      <soap:operation soapAction="http://tempuri.org/IServiciosWeb/AltaProductoBackend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServiciosWeb">
+    <wsdl:port name="BasicHttpBinding_IServiciosWeb" binding="tns:BasicHttpBinding_IServiciosWeb">
+      <soap:address location="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="ar.com.iae.siplac.ws/v1" name="SiplacWebService" targetNamespace="ar.com.iae.siplac.ws/v1" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="http://10.80.200.25:8888/WebServicesPlanning/wservice/SiplacWebService?xsd=1" namespace="ar.com.iae.siplac.ws/v1" />
+    </xsd:schema>
+  </types>
+  <message name="entornoVirtualfindBloquesByModuloAndMateriaAndFecha">
+    <part name="parameters" element="tns:entornoVirtualfindBloquesByModuloAndMateriaAndFecha" />
+  </message>
+  <message name="entornoVirtualfindBloquesByModuloAndMateriaAndFechaResponse">
+    <part name="parameters" element="tns:entornoVirtualfindBloquesByModuloAndMateriaAndFechaResponse" />
+  </message>
+  <message name="Exception">
+    <part name="fault" element="tns:Exception" />
+  </message>
+  <message name="entornoVirtualFindProfesoresByProgramaAndMateria">
+    <part name="parameters" element="tns:entornoVirtualFindProfesoresByProgramaAndMateria" />
+  </message>
+  <message name="entornoVirtualFindProfesoresByProgramaAndMateriaResponse">
+    <part name="parameters" element="tns:entornoVirtualFindProfesoresByProgramaAndMateriaResponse" />
+  </message>
+  <message name="ConnectionException">
+    <part name="fault" element="tns:ConnectionException" />
+  </message>
+  <message name="DataSourceException">
+    <part name="fault" element="tns:DataSourceException" />
+  </message>
+  <message name="findEdicionByLineaAndTipoPrograma">
+    <part name="parameters" element="tns:findEdicionByLineaAndTipoPrograma" />
+  </message>
+  <message name="findEdicionByLineaAndTipoProgramaResponse">
+    <part name="parameters" element="tns:findEdicionByLineaAndTipoProgramaResponse" />
+  </message>
+  <message name="findBloquesByModuloAndMateria">
+    <part name="parameters" element="tns:findBloquesByModuloAndMateria" />
+  </message>
+  <message name="findBloquesByModuloAndMateriaResponse">
+    <part name="parameters" element="tns:findBloquesByModuloAndMateriaResponse" />
+  </message>
+  <message name="findBloquesByModuloAndMateriaAndFecha">
+    <part name="parameters" element="tns:findBloquesByModuloAndMateriaAndFecha" />
+  </message>
+  <message name="findBloquesByModuloAndMateriaAndFechaResponse">
+    <part name="parameters" element="tns:findBloquesByModuloAndMateriaAndFechaResponse" />
+  </message>
+  <message name="findGestionesDeCambioDeMaterial">
+    <part name="parameters" element="tns:findGestionesDeCambioDeMaterial" />
+  </message>
+  <message name="findGestionesDeCambioDeMaterialResponse">
+    <part name="parameters" element="tns:findGestionesDeCambioDeMaterialResponse" />
+  </message>
+  <message name="findGestionesDeCambioDeBloque">
+    <part name="parameters" element="tns:findGestionesDeCambioDeBloque" />
+  </message>
+  <message name="findGestionesDeCambioDeBloqueResponse">
+    <part name="parameters" element="tns:findGestionesDeCambioDeBloqueResponse" />
+  </message>
+  <message name="findGestionesDeCambioDeProfesor">
+    <part name="parameters" element="tns:findGestionesDeCambioDeProfesor" />
+  </message>
+  <message name="findGestionesDeCambioDeProfesorResponse">
+    <part name="parameters" element="tns:findGestionesDeCambioDeProfesorResponse" />
+  </message>
+  <message name="entornoVirtualIsAllBloquesTerminadosByModulo">
+    <part name="parameters" element="tns:entornoVirtualIsAllBloquesTerminadosByModulo" />
+  </message>
+  <message name="entornoVirtualIsAllBloquesTerminadosByModuloResponse">
+    <part name="parameters" element="tns:entornoVirtualIsAllBloquesTerminadosByModuloResponse" />
+  </message>
+  <message name="entornoVirtualFindMateriaDePrograma">
+    <part name="parameters" element="tns:entornoVirtualFindMateriaDePrograma" />
+  </message>
+  <message name="entornoVirtualFindMateriaDeProgramaResponse">
+    <part name="parameters" element="tns:entornoVirtualFindMateriaDeProgramaResponse" />
+  </message>
+  <message name="entornoVirtualFindProfesoresDePrograma">
+    <part name="parameters" element="tns:entornoVirtualFindProfesoresDePrograma" />
+  </message>
+  <message name="entornoVirtualFindProfesoresDeProgramaResponse">
+    <part name="parameters" element="tns:entornoVirtualFindProfesoresDeProgramaResponse" />
+  </message>
+  <message name="entornoVirtualfindBloquesByModuloAndMateria">
+    <part name="parameters" element="tns:entornoVirtualfindBloquesByModuloAndMateria" />
+  </message>
+  <message name="entornoVirtualfindBloquesByModuloAndMateriaResponse">
+    <part name="parameters" element="tns:entornoVirtualfindBloquesByModuloAndMateriaResponse" />
+  </message>
+  <message name="findAllAreas">
+    <part name="parameters" element="tns:findAllAreas" />
+  </message>
+  <message name="findAllAreasResponse">
+    <part name="parameters" element="tns:findAllAreasResponse" />
+  </message>
+  <message name="findLineasActivas">
+    <part name="parameters" element="tns:findLineasActivas" />
+  </message>
+  <message name="findLineasActivasResponse">
+    <part name="parameters" element="tns:findLineasActivasResponse" />
+  </message>
+  <message name="findTipoDeProgramaByLinea">
+    <part name="parameters" element="tns:findTipoDeProgramaByLinea" />
+  </message>
+  <message name="findTipoDeProgramaByLineaResponse">
+    <part name="parameters" element="tns:findTipoDeProgramaByLineaResponse" />
+  </message>
+  <message name="findProgramaBy">
+    <part name="parameters" element="tns:findProgramaBy" />
+  </message>
+  <message name="findProgramaByResponse">
+    <part name="parameters" element="tns:findProgramaByResponse" />
+  </message>
+  <message name="findModulosByPrograma">
+    <part name="parameters" element="tns:findModulosByPrograma" />
+  </message>
+  <message name="findModulosByProgramaResponse">
+    <part name="parameters" element="tns:findModulosByProgramaResponse" />
+  </message>
+  <message name="findMateriaByModulo">
+    <part name="parameters" element="tns:findMateriaByModulo" />
+  </message>
+  <message name="findMateriaByModuloResponse">
+    <part name="parameters" element="tns:findMateriaByModuloResponse" />
+  </message>
+  <message name="findAllBloques">
+    <part name="parameters" element="tns:findAllBloques" />
+  </message>
+  <message name="findAllBloquesResponse">
+    <part name="parameters" element="tns:findAllBloquesResponse" />
+  </message>
+  <message name="entornoVirtualFindMaterias">
+    <part name="parameters" element="tns:entornoVirtualFindMaterias" />
+  </message>
+  <message name="entornoVirtualFindMateriasResponse">
+    <part name="parameters" element="tns:entornoVirtualFindMateriasResponse" />
+  </message>
+  <message name="entornoVirtualFindProfesores">
+    <part name="parameters" element="tns:entornoVirtualFindProfesores" />
+  </message>
+  <message name="entornoVirtualFindProfesoresResponse">
+    <part name="parameters" element="tns:entornoVirtualFindProfesoresResponse" />
+  </message>
+  <message name="getAllProfesores">
+    <part name="parameters" element="tns:getAllProfesores" />
+  </message>
+  <message name="getAllProfesoresResponse">
+    <part name="parameters" element="tns:getAllProfesoresResponse" />
+  </message>
+  <message name="getAllBloqueosByProfesor">
+    <part name="parameters" element="tns:getAllBloqueosByProfesor" />
+  </message>
+  <message name="getAllBloqueosByProfesorResponse">
+    <part name="parameters" element="tns:getAllBloqueosByProfesorResponse" />
+  </message>
+  <message name="addIdProgramaSincroPrograma">
+    <part name="parameters" element="tns:addIdProgramaSincroPrograma" />
+  </message>
+  <message name="addIdProgramaSincroProgramaResponse">
+    <part name="parameters" element="tns:addIdProgramaSincroProgramaResponse" />
+  </message>
+  <portType name="SiplacWebService">
+    <operation name="entornoVirtualfindBloquesByModuloAndMateriaAndFecha">
+      <input message="tns:entornoVirtualfindBloquesByModuloAndMateriaAndFecha" />
+      <output message="tns:entornoVirtualfindBloquesByModuloAndMateriaAndFechaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="entornoVirtualFindProfesoresByProgramaAndMateria">
+      <input message="tns:entornoVirtualFindProfesoresByProgramaAndMateria" />
+      <output message="tns:entornoVirtualFindProfesoresByProgramaAndMateriaResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="findEdicionByLineaAndTipoPrograma">
+      <input message="tns:findEdicionByLineaAndTipoPrograma" />
+      <output message="tns:findEdicionByLineaAndTipoProgramaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findBloquesByModuloAndMateria">
+      <input message="tns:findBloquesByModuloAndMateria" />
+      <output message="tns:findBloquesByModuloAndMateriaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findBloquesByModuloAndMateriaAndFecha">
+      <input message="tns:findBloquesByModuloAndMateriaAndFecha" />
+      <output message="tns:findBloquesByModuloAndMateriaAndFechaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findGestionesDeCambioDeMaterial">
+      <input message="tns:findGestionesDeCambioDeMaterial" />
+      <output message="tns:findGestionesDeCambioDeMaterialResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findGestionesDeCambioDeBloque">
+      <input message="tns:findGestionesDeCambioDeBloque" />
+      <output message="tns:findGestionesDeCambioDeBloqueResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findGestionesDeCambioDeProfesor">
+      <input message="tns:findGestionesDeCambioDeProfesor" />
+      <output message="tns:findGestionesDeCambioDeProfesorResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="entornoVirtualIsAllBloquesTerminadosByModulo">
+      <input message="tns:entornoVirtualIsAllBloquesTerminadosByModulo" />
+      <output message="tns:entornoVirtualIsAllBloquesTerminadosByModuloResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="entornoVirtualFindMateriaDePrograma">
+      <input message="tns:entornoVirtualFindMateriaDePrograma" />
+      <output message="tns:entornoVirtualFindMateriaDeProgramaResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="entornoVirtualFindProfesoresDePrograma">
+      <input message="tns:entornoVirtualFindProfesoresDePrograma" />
+      <output message="tns:entornoVirtualFindProfesoresDeProgramaResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="entornoVirtualfindBloquesByModuloAndMateria">
+      <input message="tns:entornoVirtualfindBloquesByModuloAndMateria" />
+      <output message="tns:entornoVirtualfindBloquesByModuloAndMateriaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findAllAreas">
+      <input message="tns:findAllAreas" />
+      <output message="tns:findAllAreasResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findLineasActivas">
+      <input message="tns:findLineasActivas" />
+      <output message="tns:findLineasActivasResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findTipoDeProgramaByLinea">
+      <input message="tns:findTipoDeProgramaByLinea" />
+      <output message="tns:findTipoDeProgramaByLineaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findProgramaBy">
+      <input message="tns:findProgramaBy" />
+      <output message="tns:findProgramaByResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findModulosByPrograma">
+      <input message="tns:findModulosByPrograma" />
+      <output message="tns:findModulosByProgramaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findMateriaByModulo">
+      <input message="tns:findMateriaByModulo" />
+      <output message="tns:findMateriaByModuloResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="findAllBloques">
+      <input message="tns:findAllBloques" />
+      <output message="tns:findAllBloquesResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+    <operation name="entornoVirtualFindMaterias">
+      <input message="tns:entornoVirtualFindMaterias" />
+      <output message="tns:entornoVirtualFindMateriasResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="entornoVirtualFindProfesores">
+      <input message="tns:entornoVirtualFindProfesores" />
+      <output message="tns:entornoVirtualFindProfesoresResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="getAllProfesores">
+      <input message="tns:getAllProfesores" />
+      <output message="tns:getAllProfesoresResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="getAllBloqueosByProfesor">
+      <input message="tns:getAllBloqueosByProfesor" />
+      <output message="tns:getAllBloqueosByProfesorResponse" />
+      <fault name="ConnectionException" message="tns:ConnectionException" />
+      <fault name="DataSourceException" message="tns:DataSourceException" />
+    </operation>
+    <operation name="addIdProgramaSincroPrograma">
+      <input message="tns:addIdProgramaSincroPrograma" />
+      <output message="tns:addIdProgramaSincroProgramaResponse" />
+      <fault name="Exception" message="tns:Exception" />
+    </operation>
+  </portType>
+  <binding name="SiplacWebServicePortBinding" type="tns:SiplacWebService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="entornoVirtualfindBloquesByModuloAndMateriaAndFecha">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualFindProfesoresByProgramaAndMateria">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findEdicionByLineaAndTipoPrograma">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findBloquesByModuloAndMateria">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findBloquesByModuloAndMateriaAndFecha">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findGestionesDeCambioDeMaterial">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findGestionesDeCambioDeBloque">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findGestionesDeCambioDeProfesor">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualIsAllBloquesTerminadosByModulo">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualFindMateriaDePrograma">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualFindProfesoresDePrograma">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualfindBloquesByModuloAndMateria">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findAllAreas">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findLineasActivas">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findTipoDeProgramaByLinea">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findProgramaBy">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findModulosByPrograma">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findMateriaByModulo">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="findAllBloques">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualFindMaterias">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="entornoVirtualFindProfesores">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="getAllProfesores">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="getAllBloqueosByProfesor">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="ConnectionException">
+        <soap:fault use="literal" name="ConnectionException" namespace="" />
+      </fault>
+      <fault name="DataSourceException">
+        <soap:fault use="literal" name="DataSourceException" namespace="" />
+      </fault>
+    </operation>
+    <operation name="addIdProgramaSincroPrograma">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+      <fault name="Exception">
+        <soap:fault use="literal" name="Exception" namespace="" />
+      </fault>
+    </operation>
+  </binding>
+  <service name="SiplacWebService">
+    <port name="SiplacWebServicePort" binding="tns:SiplacWebServicePortBinding">
+      <soap:address location="http://10.80.200.25:8888/WebServicesPlanning/wservice/SiplacWebService" />
+    </port>
+  </service>
+</definitions>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<mail>
+	<header>
+		<![CDATA[<img src=cid:myImageID />
+                        <div style='font-family:verdana; font-size:10pt'>
+                        </br></br>
+						Estimada/o </br>
+						Se realizaron cambios en el Programa <b>|Programa| - |Modulo|</b>.
+						</br>
+						A continuación podrá visualizar un resumen de los mismos que surgieron en el día de hoy. También
+						podrá consultarlos de manera online accediendo al portal de <a href='|UrlFrontEnd|'>Material Académico</a>
+						dónde estarán marcados con la siguiente alerta <img src=cid:alertImage style='width: 20px; height: 20px;' />.
+						Le recordamos que, en caso de existir cambios en el material, <b>deberá descargarlo nuevamente</b> para su 
+						posterior lectura.</br>]]>
+	</header>
+  <body>
+
+        <turnomanana> <![CDATA[TURNO MAÑANA]]></turnomanana>
+        <turnotarde> <![CDATA[TURNO TARDE]]></turnotarde>
+        <turnonoche> <![CDATA[TURNO NOCHE]]></turnonoche>
+
+        <bloquesintitulo> <![CDATA[BLOQUE SIN TÍTULO]]></bloquesintitulo>
+    
+        <grupobloques> <![CDATA[<p style='font-weight:bold;'>|GRUPOBLOQUES|</p>]]></grupobloques>
+
+        <bloqueturno> <![CDATA[<p style='text-decoration:underline'>|BLOQUESTURNO|:</p>]]></bloqueturno>
+
+        <htmlbegin><![CDATA[<ul>]]></htmlbegin>
+
+        <addmaterial>
+            <![CDATA[ <li>
+                      Se agregó el material <b>|TITULO|</b> en el bloque <b>|BLOQUETITULO|</b> con horario de |BLOQUEHORARIO| hs.</li>]]>
+        </addmaterial>
+
+        <removematerial>
+              <![CDATA[ <li>
+                        Se eliminó el material <b>|TITULO|</b> en el bloque <b>|BLOQUETITULO|</b> con horario de |BLOQUEHORARIO| hs.</li>]]> 
+        </removematerial>
+    
+        <atributo>
+              <![CDATA[ <li>
+                        El material <b>|TITULO|</b>  en el bloque <b>|BLOQUETITULO|</b> con horario de |BLOQUEHORARIO| hs. se entregará en clase.</li>]]> 
+        </atributo>
+    
+        <actividades>
+              <![CDATA[  <li>
+                          Se registraron cambios en las actividades del bloque <b>|BLOQUETITULO|</b> con horario de |BLOQUEHORARIO| hs.</li>]]> 
+        </actividades>
+    
+        <profesores>
+              <![CDATA[ <li>
+                        |NOMBREPROFESOR| será profesor/a del bloque <b>|BLOQUETITULO|</b> con horario de |BLOQUEHORARIO| hs.</li>]]> 
+        </profesores>
+
+        <htmlend><![CDATA[</ul>]]></htmlend>
+
+  </body>
+	<footer>
+		 <![CDATA[</br>Cualquier duda o consulta no deje de comunicarse con la |PUESTO|. </br></br>
+              Cordialmente, La Dirección del Programa </br></br>
+         </div>
+         <div style='text-align:center;'>
+         <p style='font-family:verdana;font-size:8pt;text-decoration:underline;color:gray;'> No responda a este mensaje ya que el remitente es una casilla automática.</p>
+         <p style='font-family:verdana;font-size:7pt;color:gray;'>Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina. 
+          Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050 </br> Prohibida la reproducción total o 
+          parcial sin previa autorización expresa de la institución. Todos los derechos reservados</p>
+         </div>]]>
+	</footer>
+	
+</mail>

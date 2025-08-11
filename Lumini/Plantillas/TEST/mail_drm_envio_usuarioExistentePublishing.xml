@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mail>
+	<head>IAE Business School - Envio de Material Académico: |Descripcion| PUBLISHING</head>
+	<body><![CDATA[ 
+
+<img src=cid:myImageID>
+
+
+<br/>
+<br/>
+
+
+<div style="font-style:normal;  font-family: -webkit-body;  font-variant: normal;  font-weight: normal;font-size:10pt;">
+Estimado/a |UsuarioNombre| |UsuarioApellido|,<br/>
+<br/>
+
+Te enviamos el acceso al Portal donde encontrarás todo el material que adquiriste:  <a href="#">link</a> 
+<br/>
+<br/>
+Para acceder ingresa los datos de usuario y contraseña que te proporcionamos a continuación:
+<br/>
+<br/>
+<b>Usuario: |Usuario|</b><br/>
+<b>Password: |Password|</b>
+<br/>
+<br/>
+Los navegadores que soportan esta funcionalidad son IE, Firefox, Chrome y Safari.
+<br/>
+<br/>
+Si necesitás resetear tu contraseña hace clic <a href='https://recovery.iae.edu.ar'>acá</a>, por cualquier otra consulta ingresá al <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+Atentamente,
+<br/>
+<br/>
+<div><strong>Dirección de Publishing</strong>  - IAE Business School</div>
+<div style="text-align:left;font-size:8pt;color:gray;font-family:Verdana">
+
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+Prohibida la reproducción total o parcial sin previa autorización expresa de la institución. Todos los derechos reservados<br/>
+</div>
+<br/>
+<br/>
+
+
+
+<div style="font-style:Italic;font-family:Verdana;font-size:10pt;">
+Dear |UsuarioNombre| |UsuarioApellido|,<br/>
+<br/>
+The link below will help you access our Portal, where you will find all the materials you have acquired: <a href="#">link</a>.
+<br/>
+<br/>
+To log on, please enter the user name and password below:
+<br/>
+<br/>
+<b>User: |Usuario|</b><br/>
+<b>Password: |Password|</b>
+<br/>
+<br/>
+The browsers that support this functionality include IE, Firefox, Chrome, and Safari.
+<br/>
+<br/>
+If you need to reset your password, click <a href='https://recovery.iae.edu.ar'>here</a>.
+<br/>
+<br/>
+If you have any queries you can contact our Help Desk at <a href='https://portal.austral.edu.ar'>Portal de Autogestion de la Universidad Austral</a>.
+<br/>
+<br/>
+<div><strong>Publishing Area,</strong> IAE Business School</div>
+<div style="text-align:center;font-size:8pt;color:gray;font-family:Verdana">
+
+Campus: Mariano Acosta s/n y Ruta Nacional 8 (B1629WWA) Pilar. Buenos Aires. Argentina.<br/>
+Tel. +54 (230) 448.1000 - Fax +54 (230) 448.1050<br/>
+This document cannot be reproduced partially or fully without prior written consent by this institution. All rights reserved.<br/>
+</div>
+</div>
+
+]]></body>
+</mail>

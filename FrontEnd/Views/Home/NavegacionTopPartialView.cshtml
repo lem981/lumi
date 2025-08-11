@@ -1,0 +1,36 @@
+﻿@model FrontEnd.Models.HomeViewModel
+<div class="ui-grid-e" style="display: inline-block; width: 100%; border-bottom: 1px solid #8AD2A4;">
+    <div class="ui-block-a iconoNavegacion">
+        <a href="http://www.youtube.com/watch?v=MLlCa-HsT54&feature=youtu.be">
+            <img src="/Images/Mobile/icono_ayuda.png" style="width: 75%; height: 50%;" alt="" /><br />
+            <label>
+                Ayuda</label>
+        </a>
+    </div>
+    <div class="ui-block-b iconoNavegacion">
+        <a href="http://plugin.fileopen.com/">
+            <img src="/Images/Mobile/icono_descarga.png" style="width: 75%; height: 50%;" alt="" /><br />
+            <label>
+                Descargar complemento File Open</label>
+        </a>
+    </div>
+    <div class="ui-block-c iconoNavegacion">
+        <a href="https://portal.austral.edu.ar" target="_blank" data-ajax="false">
+        <img src="/Images/Mobile/icono_helpdesk.png" style="width: 75%; height: 50%;" alt="" /><br />
+        <label>
+            Portal de Autogestion de la Universidad Austral</label>
+        </a>
+    </div>
+    <div class="ui-block-d iconoNavegacion">
+        <a href="@Url.Action("MaterialExtracurricular", "Descarga", new { linkParams = Model.LinkMaterialExtracurricular })" data-ajax="false"><img src="/Images/Mobile/icono_infogral.png" style="width: 75%; height: 50%;" alt="" /><br />
+        <label>
+            Info general</label>
+        </a>
+    </div>
+    <div class="ui-block-e iconoNavegacion">
+        <a href="/Descarga/Caso" data-ajax="false" target="_blank"><img src="/Images/Mobile/icono_caso.png" style="width: 75%; height: 50%;" alt="" /><br />
+        <label>
+            Cómo estudiar un caso</label>
+        </a>
+    </div>
+</div>

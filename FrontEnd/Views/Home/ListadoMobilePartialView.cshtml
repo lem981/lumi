@@ -1,0 +1,163 @@
+﻿@model FrontEnd.Models.HomeViewModel
+@using FrontEnd.Entities;
+@{
+    var groupbyFecha = Model.BloquesListado.OrderBy(b => b.Turno).GroupBy(bl => bl.Fecha);
+}
+<div class="row rowWithoutMargin volverBtn">
+    <a href="#" onclick="volverFechas()">< Volver</a>
+</div>
+@foreach (var bf in groupbyFecha)
+{
+    var fecha = bf.Select(b => b.Fecha).First();
+    <div class="row" style="margin-bottom: 4px; margin-left: 0px; margin-right: 0px;
+        padding: 10px">
+        <label>@fecha.ToString("dddd d \\de MMMM")</label>
+        @foreach (var bloque in bf)
+        {
+            <div class="row rowWithoutMargin" style="border-bottom:3px solid #5b936e;margin-top:5px;">
+            
+            <div class="row rowWithoutMargin listadoBloqueCell">
+                @if (bloque.GestionDeCambioPendiente||bloque.GestionDeCambioBloquePendiente)
+                {
+                    <div class="gdcListado">
+                        <img alt="" id="gdcImage" src="/Images/gdcListado.PNG" style="width: 100%; height: 100%;" />
+                    </div>
+                }
+                <div class="tituloListado">
+                    @{
+                string textTitulo = string.Empty;
+                if (String.IsNullOrEmpty(bloque.Materia))
+                {
+                    textTitulo = bloque.Titulo;
+                }
+                else
+                {
+                    textTitulo = bloque.Materia;
+                }
+                        
+                    }
+                    <label>@textTitulo</label><br />
+                </div>
+                <div class="fechaListado">
+                    @System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.ToTitleCase(bloque.Fecha.ToString("dddd d/MM"))
+                    <br />
+                    @bloque.Horario
+                </div>
+                @if (bloque.Profesores.Count > 0)
+                {
+                    <div class="profesoresListado">
+                        @foreach (var p in bloque.Profesores.Select(pr => new { pr.Nombre, pr.Apellido, pr.Titulo }).Distinct().Take(3))
+                        { 
+                            <label>@p.Titulo @p.Nombre @p.Apellido</label><br />
+                        }
+                        @if (bloque.Profesores.Count > 3)
+                        { 
+                            <label>
+                                ...</label>
+                        }
+                    </div>
+                }
+                <div class="aulaListado">
+                    @bloque.Aula
+                </div>
+                @if (!String.IsNullOrEmpty(bloque.MaterialesEliminados))
+                {
+                    <div class="materialesEliminados">
+                        Materiales Eliminados:<br />
+                        @bloque.MaterialesEliminados
+                    </div>
+                }
+            </div>
+            
+            <div class="row rowWithoutMargin" style="margin-top: 5px; margin-bottom: 5px;">
+                @if (bloque.CantidadMateriales > 0)
+                {
+                    <div class="headerRowListado">
+                        <div class="col-xs-10" style="padding-bottom: 5px; padding-top: 5px;">
+                            <div class="row rowWithoutMargin" style="font-weight: bold; font-family: Arial; text-shadow: none;">
+                                Descargar todos los materiales
+                            </div>
+                            <div class="row rowWithoutMargin" style="font-style: italic; font-size: 85%; font-family: Arial;
+                                color: #5b936e; text-shadow: none;">
+                                @{var pesoBloqueString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(bloque.PesoTotal) / 1024) / 1024) * 100)) / 100);
+                                }
+                                @pesoBloqueString MB
+                            </div>
+                        </div>
+                        <div class="col-xs-2" style="padding-left: 0px; padding-right: 0px; padding-top: 10px;
+                            height: 100%;">
+                            <a class="" href="@Url.Action("Bloque", "Descarga", new { id = bloque.Link })" data-ajax="false">
+                                <img src="/Images/descargas-2.png" alt="" />
+                            </a>
+                        </div>
+                    </div>
+                }
+                @foreach (var a in bloque.Actividades)
+                {
+                                    
+                    <div class="row rowWithoutMargin actividadRow">
+                        <div class="col-xs-5 horarioActividad">
+                            @a.Horario
+                        </div>
+                        <div class="col-xs-7 tituloActividad">@System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.ToTitleCase(a.Titulo.ToLower())
+                        </div>
+                    </div>
+                    foreach (var m in a.Materiales)
+                    {
+                        if (m.EnCarpeta)
+                        {
+                            string claseMaterial = String.Empty;
+                            if (m.Agregado)
+                            {
+                                claseMaterial = "materialAgregado";
+                            }
+                            else
+                            {
+                                claseMaterial = "materialExistente";
+                            }
+                    <div class="row rowWithoutMargin materialRow @claseMaterial"  >
+                        <div class="col-xs-9" style="padding-left:0px;padding-right:0px;">
+                            <div class="row rowWithoutMargin" style="padding-top:5px;padding-bottom:5px;">@m.Tipo: @m.Codigo @m.Titulo
+                            </div>
+                            <div class="row rowWithoutMargin" style="padding-bottom:5px;font-size:85%;color: #5b936e;font-style:italic;text-shadow:none;">
+                                @{var pesoMaterialString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(m.Peso) / 1024) / 1024) * 100)) / 100);
+                                }
+                                @pesoMaterialString MB
+                            </div>
+                        </div>
+                        @*<div style="font-weight: bold;">
+                                            
+                                                <a href="@Url.Action("Material", "Descarga", new { id = m.Link })" target="_blank" data-ajax="false">@m.Titulo</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@m.LinkSingleClick" target="_blank">@m.Titulo</a>
+                                            }
+                                        </div>*@ @* <div style="font-weight: bold; width: 50%;">
+                                            @{var pesoMaterialString = string.Format("{0:0.00}", Math.Truncate((((Convert.ToDouble(m.Peso) / 1024) / 1024) * 100)) / 100);
+                                            }
+                                            @pesoMaterialString MB
+                                        </div>*@
+                        <div class="col-xs-3" style="padding-left:0px;padding-right:0px;text-align:center;height:50px;">
+                            @if (String.IsNullOrEmpty(m.LinkSingleClick))
+                            {
+                                <a class="descargaLink" href="@Url.Action("MaterialZip", "Descarga", new { id = m.Link })"  data-ajax="false">
+                                    <img src="/Images/descargas-2.png" alt="" />
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="descargaLink" href="@m.LinkSingleClick" target="_blank" data-ajax="false">
+                                    <img src="/Images/descargas-2.png" alt="" />
+                                </a>
+                            }
+                        </div>
+                    </div>
+                        }
+                    }
+                }
+            </div>
+            </div>
+        }
+    </div>
+}

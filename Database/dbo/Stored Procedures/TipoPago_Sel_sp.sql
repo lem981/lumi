@@ -1,0 +1,3 @@
+﻿CREATE PROCEDURE dbo.TipoPago_Sel_sp
+AS
+SELECT * FROM TipoPago

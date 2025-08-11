@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Lumini.BusinessEntities.MaterialAcademico" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="2.25" />
+    <Members>
+      <Field Name="_abstract" Hidden="true" />
+      <Field Name="_activo" Hidden="true" />
+      <Field Name="_alfabetizacion" Hidden="true" />
+      <Field Name="_autorizacionEmpresaPI" Hidden="true" />
+      <Field Name="_autorizacionEmpresaProfesor" Hidden="true" />
+      <Field Name="_autorizacionUsoPI" Hidden="true" />
+      <Field Name="_autorizacionUsoProf" Hidden="true" />
+      <Field Name="_catalogacion" Hidden="true" />
+      <Field Name="_codigo" Hidden="true" />
+      <Field Name="_documento" Hidden="true" />
+      <Field Name="_documentoPDF" Hidden="true" />
+      <Field Name="_empresaProtagonista" Hidden="true" />
+      <Field Name="_fechaCambioEstado" Hidden="true" />
+      <Field Name="_fechaCatalogacionCopyright" Hidden="true" />
+      <Field Name="_fechaCreacion" Hidden="true" />
+      <Field Name="_fechaEscritura" Hidden="true" />
+      <Field Name="_fechaImpresionACES" Hidden="true" />
+      <Field Name="_fechaOcurrencia" Hidden="true" />
+      <Field Name="_fechaRevisionActualizacion" Hidden="true" />
+      <Field Name="_fechaUltimaModificacion" Hidden="true" />
+      <Field Name="_fechaVto" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_idCantidadEmpleados" Hidden="true" />
+      <Field Name="_idCiudad" Hidden="true" />
+      <Field Name="_idEstado" Hidden="true" />
+      <Field Name="_idFacturacionAnual" Hidden="true" />
+      <Field Name="_idFuenteContexto" Hidden="true" />
+      <Field Name="_idIdioma" Hidden="true" />
+      <Field Name="_idIndustria" Hidden="true" />
+      <Field Name="_idOrigen" Hidden="true" />
+      <Field Name="_idPais" Hidden="true" />
+      <Field Name="_idPersonaCreacion" Hidden="true" />
+      <Field Name="_idPersonaUltimaModificacion" Hidden="true" />
+      <Field Name="_idRegion" Hidden="true" />
+      <Field Name="_idTipoMaterial" Hidden="true" />
+      <Field Name="_idTipoTituloAplicacion" Hidden="true" />
+      <Field Name="_iSBN" Hidden="true" />
+      <Field Name="_lAreaAcademica" Hidden="true" />
+      <Field Name="_lautoria" Hidden="true" />
+      <Field Name="_lgrupoAcademico" Hidden="true" />
+      <Field Name="_linkRelacionado" Hidden="true" />
+      <Field Name="_lpalabraCalve" Hidden="true" />
+      <Field Name="_lpersonasDelegado" Hidden="true" />
+      <Field Name="_materialProvisorio" Hidden="true" />
+      <Field Name="_nroPaginas" Hidden="true" />
+      <Field Name="_numeroMaterial" Hidden="true" />
+      <Field Name="_observaciones" Hidden="true" />
+      <Field Name="_paginaDesde" Hidden="true" />
+      <Field Name="_paginaHasta" Hidden="true" />
+      <Field Name="_resguardoObra" Hidden="true" />
+      <Field Name="_resguardoTitulo" Hidden="true" />
+      <Field Name="_sincronismoOk" Hidden="true" />
+      <Field Name="_tiempoProcesoPublicacion" Hidden="true" />
+      <Field Name="_tieneConvenio" Hidden="true" />
+      <Field Name="_titulo" Hidden="true" />
+      <Field Name="_ts" Hidden="true" />
+      <Field Name="_version" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>8p0jA4GdMZ4wbnY6uABhg2IFCjcziELyqckCQCwZbvM=</HashCode>
+      <FileName>MaterialAcademico.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.AreaAcademica" Collapsed="true">
+    <Position X="4.25" Y="3.25" Width="1.5" />
+    <Members>
+      <Field Name="_descripcionCorta" Hidden="true" />
+      <Field Name="_descripcionExterna" Hidden="true" />
+      <Field Name="_descripcionInterna" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_ts" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AAACAEAgAgAgEAEgAABAAAAAAgACAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>AreaAcademica.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.GrupoAcademico" Collapsed="true">
+    <Position X="3" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAABAAAABAgACAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>GrupoAcademico.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.PalabraClave" Collapsed="true">
+    <Position X="3" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAABAAAABAgACAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>PalabraClave.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.Persona" Collapsed="true">
+    <Position X="9.5" Y="0.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>EAECASAAACAACAQEgABAAAIAA6QCAEADAAgIgEAIkIE=</HashCode>
+      <FileName>Persona.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.Autoria" Collapsed="true">
+    <Position X="4.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAECAEAAAAAACAQMABBAgAAAEgAABAACAEAAAQIIEAA=</HashCode>
+      <FileName>Autoria.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.MaterialAcademicoMencion" Collapsed="true">
+    <Position X="7.25" Y="0.5" Width="2" />
+    <Members>
+      <Field Name="_contratoFirmadoCheckPI" Hidden="true" />
+      <Field Name="_contratoFirmadoCheckProf" Hidden="true" />
+      <Field Name="_fecha" Hidden="true" />
+      <Field Name="_idMaterialAcademico" Hidden="true" />
+      <Field Name="_idMencion" Hidden="true" />
+      <Field Name="_idPersona" Hidden="true" />
+      <Field Name="_observaciones" Hidden="true" />
+      <Field Name="_orden" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AQABAAACAABAAAEAAAAABAAEQAAAAAAiAQIAAACQDAA=</HashCode>
+      <FileName>MaterialAcademicoMencion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.TipoMaterial" Collapsed="true">
+    <Position X="9.5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QgAjAAAhAQAgEEQsACBAkAABAgQCAABBEAAAQEAAAAA=</HashCode>
+      <FileName>TipoMaterial.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

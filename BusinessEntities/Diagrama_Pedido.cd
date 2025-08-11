@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Lumini.BusinessEntities.EstadoPedido" Collapsed="true">
+    <Position X="5.75" Y="3.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAABAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EstadoPedido.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.PedidoIAEPDetalle" Collapsed="true">
+    <Position X="3" Y="4.5" Width="2.25" />
+    <Members>
+      <Field Name="_cantidadImpresiones" Hidden="true" />
+      <Field Name="_fechaVencimiento" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_idMaterialAcademico" Hidden="true" />
+      <Field Name="_idPedidoIAEPublishing" Hidden="true" />
+      <Field Name="_precioUnitarioPesos" Hidden="true" />
+      <Field Name="_precioUnitarioUSD" Hidden="true" />
+      <Field Name="_relacionDRMAnalizar" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>IQQCACAAAABABAAQAAJAAAIAAgAAAIAAAAAAAAAiBAA=</HashCode>
+      <FileName>PedidoIAEPDetalle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.PedidoIAEPublishing" Collapsed="true">
+    <Position X="3" Y="3.5" Width="2.25" />
+    <Members>
+      <Field Name="_codigoTranzaccion" Hidden="true" />
+      <Field Name="_facturado" Hidden="true" />
+      <Field Name="_fecha" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_idEstadoPedido" Hidden="true" />
+      <Field Name="_idTipoPago" Hidden="true" />
+      <Field Name="_idUsuarioIAEP" Hidden="true" />
+      <Field Name="_mensajeErrorPago" Hidden="true" />
+      <Field Name="_montoTotalPesos" Hidden="true" />
+      <Field Name="_montoTotalUSD" Hidden="true" />
+      <Field Name="_nroFactura" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>EUALAKCAAAAAAQGAAABAAAABIACAgICACAEAAAAIRAA=</HashCode>
+      <FileName>PedidoIAEPublishing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.PedidoIAEPublishingHistoricoEstado" Collapsed="true">
+    <Position X="8.75" Y="2" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAABAABAEAAAAAAAAAAAAAgIAAAAAEAAACAAA=</HashCode>
+      <FileName>PedidoIAEPublishingHistoricoEstado.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.TipoCambio" Collapsed="true">
+    <Position X="5.75" Y="2" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AgADAAAAAAAAAAEAAABAAAAAAAAAAAABAAAAAAAAAAA=</HashCode>
+      <FileName>TipoCambio.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.TipoPago" Collapsed="true">
+    <Position X="5.75" Y="4.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAABAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>TipoPago.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.UsuarioIAEPublishing" Collapsed="true">
+    <Position X="0.5" Y="2.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AeBLAAQAQAIWCoBAgAhIEAIBKEJEQEoBMOAAoAQIGCY=</HashCode>
+      <FileName>UsuarioIAEPublishing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.MaterialAcademico" Collapsed="true">
+    <Position X="0.5" Y="3.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>8p0jA4GdMZ4wbnY6uABhg2IFCjcziELyqckCQCwZbPM=</HashCode>
+      <FileName>MaterialAcademico.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.TipoUsuario" Collapsed="true">
+    <Position X="0.5" Y="1.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>CAASAAAAAAAAAAAEIABAABABAAAAAAIAMAAgAAAAAAA=</HashCode>
+      <FileName>TipoUsuario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

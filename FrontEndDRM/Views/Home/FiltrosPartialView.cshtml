@@ -1,0 +1,76 @@
+﻿@model FrontEndDRM.Models.EnvioDRMViewModel
+
+@{
+    var culture = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+}
+<table style="width: 100%; border-collapse: separate; border-spacing: 0 5px; float: right;
+    border-bottom:1px dotted rgb(159,202,157);">
+    <tr>
+        <td style="text-align: left; font-weight: bold;font-size:100%;">
+            @FrontEndDRM.Resources.Resources.Envios
+        </td>
+        <td style="text-align: right;">
+            <div id="dd1" class="dropdownBackground" tabindex="1">
+                <select name="EnvioId" id="ddlEnvio" >
+                    @if (culture.StartsWith("es"))
+                    {
+                        <option value="">Seleccionar</option>
+                    }
+                    else
+                    {
+                        <option value="">Pick</option>
+                    }
+                    @foreach (FrontEndDRM.Entities.EnvioDRMFrontEnd e in ViewBag.EnviosDRM)
+                    {
+                        if (e.IdEnvio < 0)
+                        {
+                            if (culture.StartsWith("es"))
+                            {
+                                <option value="@e.IdEnvio" disabled="disabled" style="text-align:center;"> ---- Año @e.FechaCreacion.Value.Year.ToString() ----</option>    
+                            }
+                            else
+                            {
+                                <option value="@e.IdEnvio" disabled="disabled" style="text-align:center;"> ---- Year @e.FechaCreacion.Value.Year.ToString()  ----</option>    
+                            }
+                        }
+                        else
+                        {
+                            if (!e.isPublishing)
+                            {
+                                
+                                <option value="@e.IdEnvio">@e.IdEnvio - @e.Descripcion</option>    
+                            }
+                            else 
+                            {
+                                 <option value="@e.IdEnvio">@e.Descripcion</option>    
+                            }
+                        }
+
+                    }
+                </select>
+            </div>
+        </td>
+    </tr>
+   
+</table>
+<div id="buttons" style=" float: right; margin-top: 10px;">
+    <table style="width: 100%;">
+        <tr>
+            <td style="text-align: right;">
+                @{
+                    var margen = String.Empty;
+                    if (culture.StartsWith("es"))
+                    {
+                        margen = "margin-left:60px;";
+                    }
+                    else
+                    {
+                        margen = "margin-left:45px;";
+                    }
+                }
+                <a class="btnMostrar" onclick="mostrarListado('/Home/BindListado')">@FrontEndDRM.Resources.Resources.Buscar <img style="@margen" src="/Images/arrow-buttons.png" /></a>
+            </td>
+        </tr>
+    </table>
+</div>
+

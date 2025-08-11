@@ -1,0 +1,34 @@
+﻿instucciones para actualizar los encabezados
+
+1)Copie la carpeta APP_ActualizarEncabezado en el disco c:
+
+2)Ejecute el script que se encuentra en la carpeta DB
+
+3)Modificaciones WEBConfig
+
+	<connectionStrings>
+		<add name="Connection String" connectionString="Database=Lumini_DB_test;Server=10.80.200.102;User Id=pacsqluser;Password=pacsqluser"
+		providerName="System.Data.SqlClient" />
+	</connectionStrings>
+  
+	<appsettings>
+		<!-- ********************** Hedaers and Footesr ********************** -->
+		<add key="HEADER_FOOTERS_PATH" value="c:\\Temp" />
+		<!-- Ej: c:\temp no poner la ultima barra -->
+		<add key="HEADER_IMAGE_PATH" value="path donde se encuentre el archivo\\Plantillas\\headers_logo.jpg"/>
+		<add key="HEADER_IMAGE_PATH2" value="path donde se encuentre el archivo\\Plantillas\\headers_text.jpg"/>
+		<add key="HEADER_FOOTERS_THEMES_PATH" value="path donde se encuentre la carpeta\\Plantillas\\\\" />
+		<add key="HEADER_PRIMER_PAGINA_FONT_NAME" value="Arial" />
+		<add key="HEADER_PRIMER_PAGINA_FONT_SIZE" value="10" />
+		<add key="HEADER_PRIMER_PAGINA_FONT_BOLD" value="20"/>
+		<add key="HEADER_FOOTERS_ID_AUTOR" value="1"/>
+		<add key="HEADER_FOOTERS_ID_COAUTOR" value="2"/>
+		<add key="HEADER_FOOTERS_ID_AGRADECIMIENTOS" value="6"/>
+		<add key="HEADER_FOOTERS_ID_FUENTE_REAL" value="3"/>
+		<add key="HEADER_FOOTERS_ID_FUENTE_PUBLICA" value="5"/>
+		<add key="HEADER_FOOTERS_ID_IDIOMA_INGLES" value="3"/>
+	</appsettings>
+	
+4) Ejecute el archivo c:\APP_ActualizarEncabezado\ActualizarEncabezados.exe
+5) Espere un buen rato...
+6) Siga espereando...

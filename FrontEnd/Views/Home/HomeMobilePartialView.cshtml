@@ -1,0 +1,15 @@
+﻿@model FrontEnd.Models.HomeViewModel
+<div class="topNavigationPanel">
+    @Html.Partial("NavegacionTopPartialView",Model)
+</div>
+<div class="filterHeader">
+    <div class="row" style="margin-left:0px;margin-right:0px;">
+    <label style="width:100%;">Seleccioná los filtros<br /> para la búsqueda de material</label><br />
+    </div>
+    <div class="row" style="margin-left:0px;margin-right:0px;">
+    <img src="/Images/Mobile/flecha_verde_abajo.png" alt="" style="width:5%"/>
+    </div>
+</div>
+<div class="filterPanel">
+    @Html.Partial("FiltrosMobilePartialView")
+</div>

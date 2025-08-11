@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/PAC.IAEBackend.EntidadesExternas" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/PAC.IAEBackend.EntidadesExternas" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://dev-des-04.test.iae.edu.ar:8091/ServiciosPAC.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="ArrayOfIAEBackendSimple">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IAEBackendSimple" nillable="true" type="tns:IAEBackendSimple" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIAEBackendSimple" nillable="true" type="tns:ArrayOfIAEBackendSimple" />
+  <xs:complexType name="IAEBackendSimple">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdPAC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IAEBackendSimple" nillable="true" type="tns:IAEBackendSimple" />
+  <xs:complexType name="EdicionIAEBackend">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Anio" type="xs:int" />
+      <xs:element minOccurs="0" name="CodirectorAcademico" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiasClase" type="xs:int" />
+      <xs:element minOccurs="0" name="DirectorAcademico" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DirectoresEjecutivos" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Duracion" type="xs:int" />
+      <xs:element minOccurs="0" name="FechaFin" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaInicio" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FormatoCursada" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdExterno" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdProductoFormularios" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdSiebel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreSiebel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreWeb" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreWebIngles" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Secretarias" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Vendedoras" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element minOccurs="0" name="idTipo" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EdicionIAEBackend" nillable="true" type="tns:EdicionIAEBackend" />
+  <xs:complexType name="ArrayOfPrecios">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Precios" nillable="true" type="tns:Precios" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrecios" nillable="true" type="tns:ArrayOfPrecios" />
+  <xs:complexType name="Precios">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoMoneda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoPrecioLista" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrecioLista" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Precios" nillable="true" type="tns:Precios" />
+</xs:schema>

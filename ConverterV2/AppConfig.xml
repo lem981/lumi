@@ -1,0 +1,14 @@
+<AppConfig>
+   <Version>1.0</Version>
+   <AuthURL>YourURL</AuthURL>
+   <AuthType>uuid</AuthType>
+   <LogURL>null</LogURL>
+   <ServId>serv</ServId>
+   <Ident3ID>ID3</Ident3ID>
+   <Ident4ID>ID4</Ident4ID>
+   <AESCode>f8385a1a065cdb55bf2348d612999011</AESCode>
+   <Settings>
+       <AllowEdit>true</AllowEdit><!--will disable changing the file options -->
+       <ShowAdvanced>true</ShowAdvanced><!--will display advanced conversion options -->
+   </Settings>
+</AppConfig>

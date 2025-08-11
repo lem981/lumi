@@ -1,0 +1,16 @@
+﻿@if (Request.Browser.IsMobileDevice && Request.HttpMethod == "GET" && !(ViewContext.HttpContext.GetOverriddenUserAgent().IndexOf("iPad", StringComparison.OrdinalIgnoreCase) >= 0))
+{
+    <div style="display:inline;">
+        @if (ViewContext.HttpContext.GetOverriddenBrowser().IsMobileDevice)
+        {
+            
+            <a href="@Url.Action("SwitchView", "ViewSwitcher", new { mobile = false, returnUrl = Request.Url.PathAndQuery })" data-ajax="false" style="display:block;"><img alt="" src="/Images/Mobile/icono_ver_sitio_completo.png" style="width:50%;" /></a>
+            <label style="display:block;">Ver sitio <br />completo</label>
+        }
+        else
+        {
+            
+            @Html.ActionLink("Mobile view", "SwitchView", "ViewSwitcher", new { mobile = true, returnUrl = Request.Url.PathAndQuery }, new { rel = "external" })
+        }
+    </div>
+}

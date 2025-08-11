@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{61A5B24F-F4A3-489A-9D54-C7FA0D74CD99}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Lumini.BusinessLogic</RootNamespace>
+    <AssemblyName>Lumini.BusinessLogic</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>BusinessLogic.snk</AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\Lumini.xml</DocumentationFile>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Release\Lumini.xml</DocumentationFile>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\Lumini\Lib\ICSharpCode.SharpZipLib.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.0.6.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Lumini\Lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Build.Conversion.v3.5" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssembyInfo.cs" />
+    <Compile Include="AreaAcademicaManejador.cs" />
+    <Compile Include="AuditoriaNegocioManager.cs" />
+    <Compile Include="CantidadEmpleadosManager.cs" />
+    <Compile Include="CiudadManejador.cs" />
+    <Compile Include="DearManager.cs" />
+    <Compile Include="DecidirResultadoManager.cs" />
+    <Compile Include="DrmManager.cs" />
+    <Compile Include="DrmManualManager.cs" />
+    <Compile Include="EncriptacionesManager.cs" />
+    <Compile Include="Enumeraciones\EnumEstadoPedido.cs" />
+    <Compile Include="Enumeraciones\EnumObjetoAuditoria.cs" />
+    <Compile Include="EnviosDRM\AprobadorDRMManager.cs" />
+    <Compile Include="EnviosDRM\LogDRMManager.cs" />
+    <Compile Include="EnviosDRM\MaterialAdjuntoDRMFrontEndManager.cs" />
+    <Compile Include="EnviosDRM\MaterialDRMFrontEndManager.cs" />
+    <Compile Include="EnviosDRM\EnvioDRMFrontEndManager.cs" />
+    <Compile Include="EnviosDRM\DestinatarioFontEndDRMManager.cs" />
+    <Compile Include="EnviosDRM\UsuarioFrontEndDRMManager.cs" />
+    <Compile Include="EnviosDRM\DestinatarioDRMManager.cs" />
+    <Compile Include="EnviosDRM\EnvioDRMManager.cs" />
+    <Compile Include="EnviosDRM\EstadoLogDRMManager.cs" />
+    <Compile Include="EnviosDRM\EstadoDRMManager.cs" />
+    <Compile Include="EnviosDRM\MailDRMManager.cs" />
+    <Compile Include="EnviosDRM\MaterialAdjuntoDRMManager.cs" />
+    <Compile Include="EnviosDRM\MaterialDRMManager.cs" />
+    <Compile Include="EnviosDRM\MotivoRechazoDRMManager.cs" />
+    <Compile Include="EnviosDRM\NotificacionAprobadorDRMManager.cs" />
+    <Compile Include="EnviosDRM\NotificacionDestinatarioDRMManager.cs" />
+    <Compile Include="EnviosDRM\UsuarioDRMManager.cs" />
+    <Compile Include="EnviosDRM\ZipDRMManager.cs" />
+    <Compile Include="Envios\ActividadFrontEndManager.cs" />
+    <Compile Include="Envios\ActividadManager.cs" />
+    <Compile Include="Envios\AprobadorManager.cs" />
+    <Compile Include="Envios\BloqueFrontEndManager.cs" />
+    <Compile Include="Envios\BloqueManager.cs" />
+    <Compile Include="Envios\EnviosRechazadosManager.cs" />
+    <Compile Include="Envios\NotificacionOperativaManager.cs" />
+    <Compile Include="Envios\CrmManager.cs" />
+    <Compile Include="Envios\CRMManagerMock.cs" />
+    <Compile Include="Envios\DestinatarioManager.cs" />
+    <Compile Include="Envios\DropDownsBindMock.cs" />
+    <Compile Include="Envios\EnvioFrontEndManager.cs" />
+    <Compile Include="Envios\EnvioManager.cs" />
+    <Compile Include="Envios\EnviosMockService.cs" />
+    <Compile Include="Envios\EstadoLogManager.cs" />
+    <Compile Include="Envios\EstadoManager.cs" />
+    <Compile Include="Envios\GestionDeCambioManager.cs" />
+    <Compile Include="Envios\ImportadorExcelManager.cs" />
+    <Compile Include="Envios\LogManager.cs" />
+    <Compile Include="Envios\MailManager.cs" />
+    <Compile Include="Envios\ManagerEnviosMock.cs" />
+    <Compile Include="Envios\MaterialAdjuntoManager.cs" />
+    <Compile Include="Envios\MaterialCambioManager.cs" />
+    <Compile Include="Envios\MaterialFrontEndManager.cs" />
+    <Compile Include="Envios\MaterialManager.cs" />
+    <Compile Include="Envios\MaterialExtracurricularManager.cs" />
+    <Compile Include="Envios\ModificacionBloqueManager.cs" />
+    <Compile Include="Envios\MotivoRechazoManager.cs" />
+    <Compile Include="Envios\NotificacionAprobadorManager.cs" />
+    <Compile Include="Envios\NotificacionDestinatarioGCManager.cs" />
+    <Compile Include="Envios\NotificacionDestinatarioManager.cs" />
+    <Compile Include="Envios\NotificacionGestionDeCambioManager.cs" />
+    <Compile Include="Envios\NotificacionSecretariaManager.cs" />
+    <Compile Include="Envios\PacManager.cs" />
+    <Compile Include="Envios\ProfesorFrontEndManager.cs" />
+    <Compile Include="Envios\ProfesorManager.cs" />
+    <Compile Include="Envios\ReflectionManager.cs" />
+    <Compile Include="Envios\SincroCampusManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Envios\SiplacManager.cs" />
+    <Compile Include="Envios\UsuarioManager.cs" />
+    <Compile Include="Envios\ZipManager.cs" />
+    <Compile Include="EstadoPedidoManager.cs" />
+    <Compile Include="Helpers\HelperString.cs" />
+    <Compile Include="HistoriaUsuarioManager.cs" />
+    <Compile Include="ListaPreciosManager.cs" />
+    <Compile Include="MaterialAcademicoListaPrecioManager.cs" />
+    <Compile Include="NotificacionesManager.cs" />
+    <Compile Include="NotificacionManager.cs" />
+    <Compile Include="ObjetoManager.cs" />
+    <Compile Include="PedidoIAEPDetalleManager.cs" />
+    <Compile Include="PedidoIAEPublishingHistoricoEstadoManager.cs" />
+    <Compile Include="PedidoIAEPublishingManager.cs" />
+    <Compile Include="PersonaValidationLogic.cs" />
+    <Compile Include="Enumeraciones\EmunAmbitosTipoMaterial.cs" />
+    <Compile Include="Enumeraciones\EnumContratoSecion.cs" />
+    <Compile Include="Enumeraciones\EnumEstadosDeProcesos.cs" />
+    <Compile Include="Enumeraciones\EnumQueryStringParameters.cs" />
+    <Compile Include="Enumeraciones\EnumServicios.cs" />
+    <Compile Include="EstadoManager.cs" />
+    <Compile Include="FacturacionAnualManager.cs" />
+    <Compile Include="FuenteContextoManager.cs" />
+    <Compile Include="GrupoAcademicoManager.cs" />
+    <Compile Include="IdiomaManager.cs" />
+    <Compile Include="IndustriaManager.cs" />
+    <Compile Include="MaterialAcademicoManager.cs" />
+    <Compile Include="MaterialAcademicoMencionManager.cs" />
+    <Compile Include="MaterialAcademicoRelacionadoManager.cs" />
+    <Compile Include="MaterialAcademicoValidationLogic.cs" />
+    <Compile Include="MencionManager.cs" />
+    <Compile Include="OrigenManejador.cs" />
+    <Compile Include="Enumeraciones\EnumModulos.cs" />
+    <Compile Include="Enumeraciones\EnumProcess.cs" />
+    <Compile Include="FuncionManager.cs" />
+    <Compile Include="Log\logManager.cs" />
+    <Compile Include="MenuManager.cs" />
+    <Compile Include="PaisManejador.cs" />
+    <Compile Include="PalabraClaveManager.cs" />
+    <Compile Include="PersonaManager.cs" />
+    <Compile Include="RegionManejador.cs" />
+    <Compile Include="RolFuncionManager.cs" />
+    <Compile Include="RolManager.cs" />
+    <Compile Include="SectorEspecificoManager.cs" />
+    <Compile Include="Security\SecurityManager.cs" />
+    <Compile Include="TipoCambioManager.cs" />
+    <Compile Include="TipoDocumentoManager.cs" />
+    <Compile Include="TipoMaterialManager.cs" />
+    <Compile Include="TipoMaterial_ListaPreciosManager.cs" />
+    <Compile Include="TipoPagoManager.cs" />
+    <Compile Include="TipoTituloAplicacionManager.cs" />
+    <Compile Include="TipoUsuarioManager.cs" />
+    <Compile Include="UsuarioCPGDManager.cs" />
+    <Compile Include="UsuarioIAEPublishingManager.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Auditoria\Auditoria.csproj">
+      <Project>{6D97B860-3AA9-459D-8383-6D2904FB061B}</Project>
+      <Name>Auditoria</Name>
+      <Private>True</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\BusinessEntities\BusinessEntities.csproj">
+      <Project>{DD962FD0-04A9-41C1-922E-F1EE4291598C}</Project>
+      <Name>BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{E617B112-2D90-4374-9783-71D9E9EE5E1C}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataAccess\DataAccess.csproj">
+      <Project>{4AF9DBA3-F90E-49C1-9543-B4CBE61DB0C2}</Project>
+      <Name>DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lumini_PDF_Encryptation\Lumini_PDF_Encryptation.csproj">
+      <Project>{8A167242-0736-4657-AE07-C74A50647FF3}</Project>
+      <Name>Lumini_PDF_Encryptation</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="BusinessLogic.snk" />
+    <None Include="Diagrama_Logic.cd" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,10 @@
+﻿CREATE PROCEDURE [dbo].[ParametroSeguridad_Sel_sp]
+AS
+Select
+	ParametroSeguridad_Id,
+	ParametroSeguridad_PasswordLongMinima,
+	ParametroSeguridad_CantReintentos,
+	ParametroSeguridad_PasswordExpiracion,
+	ParametroSeguridad_HistoriaPasswordAnteriores
+From
+	ParametroSeguridad

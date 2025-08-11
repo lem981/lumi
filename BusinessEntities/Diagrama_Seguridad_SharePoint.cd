@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Lumini.BusinessEntities.HistoriaUsuario">
+    <Position X="0.5" Y="3.75" Width="2" />
+    <Members>
+      <Field Name="_fechaCreacion" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_password" Hidden="true" />
+      <Field Name="_usuarioId" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAQCAAAAIAAAAAAAAABAAAAAAIAAAQACAAAAAAABAAA=</HashCode>
+      <FileName>HistoriaUsuario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.TipoUsuario">
+    <Position X="0.5" Y="1" Width="2.25" />
+    <Members>
+      <Field Name="_descripcion" Hidden="true" />
+      <Field Name="_excentoDoNotCopy" Hidden="true" />
+      <Field Name="_id" Hidden="true" />
+      <Field Name="_isPrecioDefault" Hidden="true" />
+      <Field Name="_requiereAprobacion" Hidden="true" />
+      <Field Name="_tipoUsuarioDefault" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>CAASAAAAAAAAAAAEIABAABABAAAAAAIAMAAgAAAAAAA=</HashCode>
+      <FileName>TipoUsuario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Lumini.BusinessEntities.UsuarioIAEPublishing">
+    <Position X="3.75" Y="1" Width="2.75" />
+    <Members>
+      <Field Name="_idTipoDocumento" Hidden="true" />
+      <Field Name="_idTipoUsuario" Hidden="true" />
+      <Field Name="_numeroDocumento" Hidden="true" />
+      <Field Name="_pagoDiferido" Hidden="true" />
+      <Field Name="_regionID" Hidden="true" />
+      <Field Name="_restoParametrosSeguridad" Hidden="true" />
+      <Field Name="_usuarioActivo" Hidden="true" />
+      <Field Name="_usuarioApellido" Hidden="true" />
+      <Field Name="_usuarioBloqueado" Hidden="true" />
+      <Field Name="_usuarioCantIntentosFallidos" Hidden="true" />
+      <Field Name="_usuarioCelular" Hidden="true" />
+      <Field Name="_usuarioConAcceso" Hidden="true" />
+      <Field Name="_usuarioEmail" Hidden="true" />
+      <Field Name="_usuarioEmailAlternativo" Hidden="true" />
+      <Field Name="_usuarioFechaUltimaModPass" Hidden="true" />
+      <Field Name="_usuarioID" Hidden="true" />
+      <Field Name="_usuarioIniciales" Hidden="true" />
+      <Field Name="_usuarioLogin" Hidden="true" />
+      <Field Name="_usuarioNombre" Hidden="true" />
+      <Field Name="_usuarioPassword" Hidden="true" />
+      <Field Name="_usuarioSegundoNombre" Hidden="true" />
+      <Field Name="_usuarioTelefono" Hidden="true" />
+      <Field Name="_usuarioUsuarioNT" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AOANAAQAQAIQCoBAgAgIGAABAMRESEoAMMEAoAQIECY=</HashCode>
+      <FileName>UsuarioIAEPublishing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

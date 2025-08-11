@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FileOpenViewerConfig>
+	<BackgroundColor>0x21ADC7</BackgroundColor>
+	<HeaderColor>0x21ADC7</HeaderColor>
+	<HeaderHighlight>0x21ADC7</HeaderHighlight>
+	<ButtonColor>0x21ADC7</ButtonColor>
+	<ButtonColorHighlight>0x21ADC7</ButtonColorHighlight>
+	<ButtonColorIcon>0x21ADC7</ButtonColorIcon>
+	<ScrollBarColor>0x21ADC7</ScrollBarColor>
+	<ScrollBarBackground>0x21ADC7</ScrollBarBackground>
+	<LineColor>0x21ADC7</LineColor>
+	<SelectionHighlight>0x21ADC7</SelectionHighlight>
+	<MaxZoom>300</MaxZoom>
+	<DefaultScale>fit page</DefaultScale>
+	<Logo>logo.jpg</Logo>
+	<Language>
+		<Lang code="en">
+			<BTN-Open>Open file</BTN-Open>
+		</Lang>
+		<Lang code="hr">
+			<BTN-Open>Otvori</BTN-Open>
+		</Lang>
+	</Language>
+</FileOpenViewerConfig>

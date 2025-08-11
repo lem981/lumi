@@ -1,0 +1,834 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="AltaFormacionIAE">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PedidoId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AltaFormacionIAEResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AltaFormacionIAEResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AltaContactFormacionIAE">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PedidoId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AltaContactFormacionIAEResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AltaContactFormacionIAEResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BajaFormacionIAE">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PedidoId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BajaFormacionIAEResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BajaFormacionIAEResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompletarTarea">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="taskid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompletarTareaResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EnviarMail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="to" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="from" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="body" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idaccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EnviarMailResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="EnviarFormularioInscripcion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idcontacto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idoportunidad" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EnviarFormularioInscripcionResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="ProcesarFormularioInscripcion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idFormConfiguracion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProcesarFormularioInscripcionResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="ObtenerAlumnoTipoNumeroDocumento">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nroDocumento" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnoTipoNumeroDocumentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerAlumnoTipoNumeroDocumentoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnoGuidTipoNumeroDocumento">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nroDocumento" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerAlumnoGuidTipoNumeroDocumentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ObtenerAlumnoGuidTipoNumeroDocumentoResult" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContactsByIDs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="contactsid" type="tns:ArrayOfGuid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGuid">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="guid" type="s1:guid" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContactsByIDsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContactsByIDsResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateContact">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="contactId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="jsonContactFields" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateContactResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateContactResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="guid" type="s1:guid" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="AltaFormacionIAESoapIn">
+    <wsdl:part name="parameters" element="tns:AltaFormacionIAE" />
+  </wsdl:message>
+  <wsdl:message name="AltaFormacionIAESoapOut">
+    <wsdl:part name="parameters" element="tns:AltaFormacionIAEResponse" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAESoapIn">
+    <wsdl:part name="parameters" element="tns:AltaContactFormacionIAE" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAESoapOut">
+    <wsdl:part name="parameters" element="tns:AltaContactFormacionIAEResponse" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAESoapIn">
+    <wsdl:part name="parameters" element="tns:BajaFormacionIAE" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAESoapOut">
+    <wsdl:part name="parameters" element="tns:BajaFormacionIAEResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaSoapIn">
+    <wsdl:part name="parameters" element="tns:CompletarTarea" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaSoapOut">
+    <wsdl:part name="parameters" element="tns:CompletarTareaResponse" />
+  </wsdl:message>
+  <wsdl:message name="EnviarMailSoapIn">
+    <wsdl:part name="parameters" element="tns:EnviarMail" />
+  </wsdl:message>
+  <wsdl:message name="EnviarMailSoapOut">
+    <wsdl:part name="parameters" element="tns:EnviarMailResponse" />
+  </wsdl:message>
+  <wsdl:message name="EnviarFormularioInscripcionSoapIn">
+    <wsdl:part name="parameters" element="tns:EnviarFormularioInscripcion" />
+  </wsdl:message>
+  <wsdl:message name="EnviarFormularioInscripcionSoapOut">
+    <wsdl:part name="parameters" element="tns:EnviarFormularioInscripcionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProcesarFormularioInscripcionSoapIn">
+    <wsdl:part name="parameters" element="tns:ProcesarFormularioInscripcion" />
+  </wsdl:message>
+  <wsdl:message name="ProcesarFormularioInscripcionSoapOut">
+    <wsdl:part name="parameters" element="tns:ProcesarFormularioInscripcionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnoTipoNumeroDocumento" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnoTipoNumeroDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnoGuidTipoNumeroDocumento" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerAlumnoGuidTipoNumeroDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsByIDsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContactsByIDs" />
+  </wsdl:message>
+  <wsdl:message name="GetContactsByIDsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContactsByIDsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateContactSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateContact" />
+  </wsdl:message>
+  <wsdl:message name="UpdateContactSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateContactResponse" />
+  </wsdl:message>
+  <wsdl:message name="AltaFormacionIAEHttpGetIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaFormacionIAEHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAEHttpGetIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAEHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAEHttpGetIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAEHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaHttpGetIn">
+    <wsdl:part name="taskid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaHttpGetOut" />
+  <wsdl:message name="EnviarMailHttpGetIn">
+    <wsdl:part name="to" type="s:string" />
+    <wsdl:part name="from" type="s:string" />
+    <wsdl:part name="body" type="s:string" />
+    <wsdl:part name="idaccount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EnviarMailHttpGetOut" />
+  <wsdl:message name="EnviarFormularioInscripcionHttpGetIn">
+    <wsdl:part name="idcontacto" type="s:string" />
+    <wsdl:part name="idoportunidad" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EnviarFormularioInscripcionHttpGetOut" />
+  <wsdl:message name="ProcesarFormularioInscripcionHttpGetIn">
+    <wsdl:part name="idFormConfiguracion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ProcesarFormularioInscripcionHttpGetOut" />
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoHttpGetIn">
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="nroDocumento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoHttpGetIn">
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="nroDocumento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:guid" />
+  </wsdl:message>
+  <wsdl:message name="AltaFormacionIAEHttpPostIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaFormacionIAEHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAEHttpPostIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AltaContactFormacionIAEHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAEHttpPostIn">
+    <wsdl:part name="PedidoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BajaFormacionIAEHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaHttpPostIn">
+    <wsdl:part name="taskid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompletarTareaHttpPostOut" />
+  <wsdl:message name="EnviarMailHttpPostIn">
+    <wsdl:part name="to" type="s:string" />
+    <wsdl:part name="from" type="s:string" />
+    <wsdl:part name="body" type="s:string" />
+    <wsdl:part name="idaccount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EnviarMailHttpPostOut" />
+  <wsdl:message name="EnviarFormularioInscripcionHttpPostIn">
+    <wsdl:part name="idcontacto" type="s:string" />
+    <wsdl:part name="idoportunidad" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EnviarFormularioInscripcionHttpPostOut" />
+  <wsdl:message name="ProcesarFormularioInscripcionHttpPostIn">
+    <wsdl:part name="idFormConfiguracion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ProcesarFormularioInscripcionHttpPostOut" />
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoHttpPostIn">
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="nroDocumento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoTipoNumeroDocumentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoHttpPostIn">
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="nroDocumento" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerAlumnoGuidTipoNumeroDocumentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:guid" />
+  </wsdl:message>
+  <wsdl:portType name="InterfaceCRMSoap">
+    <wsdl:operation name="AltaFormacionIAE">
+      <wsdl:input message="tns:AltaFormacionIAESoapIn" />
+      <wsdl:output message="tns:AltaFormacionIAESoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <wsdl:input message="tns:AltaContactFormacionIAESoapIn" />
+      <wsdl:output message="tns:AltaContactFormacionIAESoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <wsdl:input message="tns:BajaFormacionIAESoapIn" />
+      <wsdl:output message="tns:BajaFormacionIAESoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <wsdl:input message="tns:CompletarTareaSoapIn" />
+      <wsdl:output message="tns:CompletarTareaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <wsdl:input message="tns:EnviarMailSoapIn" />
+      <wsdl:output message="tns:EnviarMailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <wsdl:input message="tns:EnviarFormularioInscripcionSoapIn" />
+      <wsdl:output message="tns:EnviarFormularioInscripcionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <wsdl:input message="tns:ProcesarFormularioInscripcionSoapIn" />
+      <wsdl:output message="tns:ProcesarFormularioInscripcionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoTipoNumeroDocumentoSoapIn" />
+      <wsdl:output message="tns:ObtenerAlumnoTipoNumeroDocumentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoSoapIn" />
+      <wsdl:output message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsByIDs">
+      <wsdl:input message="tns:GetContactsByIDsSoapIn" />
+      <wsdl:output message="tns:GetContactsByIDsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateContact">
+      <wsdl:input message="tns:UpdateContactSoapIn" />
+      <wsdl:output message="tns:UpdateContactSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceCRMHttpGet">
+    <wsdl:operation name="AltaFormacionIAE">
+      <wsdl:input message="tns:AltaFormacionIAEHttpGetIn" />
+      <wsdl:output message="tns:AltaFormacionIAEHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <wsdl:input message="tns:AltaContactFormacionIAEHttpGetIn" />
+      <wsdl:output message="tns:AltaContactFormacionIAEHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <wsdl:input message="tns:BajaFormacionIAEHttpGetIn" />
+      <wsdl:output message="tns:BajaFormacionIAEHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <wsdl:input message="tns:CompletarTareaHttpGetIn" />
+      <wsdl:output message="tns:CompletarTareaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <wsdl:input message="tns:EnviarMailHttpGetIn" />
+      <wsdl:output message="tns:EnviarMailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <wsdl:input message="tns:EnviarFormularioInscripcionHttpGetIn" />
+      <wsdl:output message="tns:EnviarFormularioInscripcionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <wsdl:input message="tns:ProcesarFormularioInscripcionHttpGetIn" />
+      <wsdl:output message="tns:ProcesarFormularioInscripcionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoTipoNumeroDocumentoHttpGetIn" />
+      <wsdl:output message="tns:ObtenerAlumnoTipoNumeroDocumentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoHttpGetIn" />
+      <wsdl:output message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="InterfaceCRMHttpPost">
+    <wsdl:operation name="AltaFormacionIAE">
+      <wsdl:input message="tns:AltaFormacionIAEHttpPostIn" />
+      <wsdl:output message="tns:AltaFormacionIAEHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <wsdl:input message="tns:AltaContactFormacionIAEHttpPostIn" />
+      <wsdl:output message="tns:AltaContactFormacionIAEHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <wsdl:input message="tns:BajaFormacionIAEHttpPostIn" />
+      <wsdl:output message="tns:BajaFormacionIAEHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <wsdl:input message="tns:CompletarTareaHttpPostIn" />
+      <wsdl:output message="tns:CompletarTareaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <wsdl:input message="tns:EnviarMailHttpPostIn" />
+      <wsdl:output message="tns:EnviarMailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <wsdl:input message="tns:EnviarFormularioInscripcionHttpPostIn" />
+      <wsdl:output message="tns:EnviarFormularioInscripcionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <wsdl:input message="tns:ProcesarFormularioInscripcionHttpPostIn" />
+      <wsdl:output message="tns:ProcesarFormularioInscripcionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoTipoNumeroDocumentoHttpPostIn" />
+      <wsdl:output message="tns:ObtenerAlumnoTipoNumeroDocumentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <wsdl:input message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoHttpPostIn" />
+      <wsdl:output message="tns:ObtenerAlumnoGuidTipoNumeroDocumentoHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="InterfaceCRMSoap" type="tns:InterfaceCRMSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AltaFormacionIAE">
+      <soap:operation soapAction="http://tempuri.org/AltaFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <soap:operation soapAction="http://tempuri.org/AltaContactFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <soap:operation soapAction="http://tempuri.org/BajaFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <soap:operation soapAction="http://tempuri.org/CompletarTarea" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <soap:operation soapAction="http://tempuri.org/EnviarMail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <soap:operation soapAction="http://tempuri.org/EnviarFormularioInscripcion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <soap:operation soapAction="http://tempuri.org/ProcesarFormularioInscripcion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <soap:operation soapAction="http://tempuri.org/ObtenerAlumnoTipoNumeroDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <soap:operation soapAction="http://tempuri.org/ObtenerAlumnoGuidTipoNumeroDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsByIDs">
+      <soap:operation soapAction="http://tempuri.org/GetContactsByIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateContact">
+      <soap:operation soapAction="http://tempuri.org/UpdateContact" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCRMSoap12" type="tns:InterfaceCRMSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AltaFormacionIAE">
+      <soap12:operation soapAction="http://tempuri.org/AltaFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <soap12:operation soapAction="http://tempuri.org/AltaContactFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <soap12:operation soapAction="http://tempuri.org/BajaFormacionIAE" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <soap12:operation soapAction="http://tempuri.org/CompletarTarea" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <soap12:operation soapAction="http://tempuri.org/EnviarMail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <soap12:operation soapAction="http://tempuri.org/EnviarFormularioInscripcion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <soap12:operation soapAction="http://tempuri.org/ProcesarFormularioInscripcion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerAlumnoTipoNumeroDocumento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerAlumnoGuidTipoNumeroDocumento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactsByIDs">
+      <soap12:operation soapAction="http://tempuri.org/GetContactsByIDs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateContact">
+      <soap12:operation soapAction="http://tempuri.org/UpdateContact" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCRMHttpGet" type="tns:InterfaceCRMHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="AltaFormacionIAE">
+      <http:operation location="/AltaFormacionIAE" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <http:operation location="/AltaContactFormacionIAE" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <http:operation location="/BajaFormacionIAE" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <http:operation location="/CompletarTarea" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <http:operation location="/EnviarMail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <http:operation location="/EnviarFormularioInscripcion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <http:operation location="/ProcesarFormularioInscripcion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <http:operation location="/ObtenerAlumnoTipoNumeroDocumento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <http:operation location="/ObtenerAlumnoGuidTipoNumeroDocumento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="InterfaceCRMHttpPost" type="tns:InterfaceCRMHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="AltaFormacionIAE">
+      <http:operation location="/AltaFormacionIAE" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AltaContactFormacionIAE">
+      <http:operation location="/AltaContactFormacionIAE" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BajaFormacionIAE">
+      <http:operation location="/BajaFormacionIAE" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletarTarea">
+      <http:operation location="/CompletarTarea" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarMail">
+      <http:operation location="/EnviarMail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="EnviarFormularioInscripcion">
+      <http:operation location="/EnviarFormularioInscripcion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="ProcesarFormularioInscripcion">
+      <http:operation location="/ProcesarFormularioInscripcion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoTipoNumeroDocumento">
+      <http:operation location="/ObtenerAlumnoTipoNumeroDocumento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerAlumnoGuidTipoNumeroDocumento">
+      <http:operation location="/ObtenerAlumnoGuidTipoNumeroDocumento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InterfaceCRM">
+    <wsdl:port name="InterfaceCRMSoap" binding="tns:InterfaceCRMSoap">
+      <soap:address location="http://10.80.200.122:4545/interfaceCRM.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCRMSoap12" binding="tns:InterfaceCRMSoap12">
+      <soap12:address location="http://10.80.200.122:4545/interfaceCRM.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCRMHttpGet" binding="tns:InterfaceCRMHttpGet">
+      <http:address location="http://10.80.200.122:4545/interfaceCRM.asmx" />
+    </wsdl:port>
+    <wsdl:port name="InterfaceCRMHttpPost" binding="tns:InterfaceCRMHttpPost">
+      <http:address location="http://10.80.200.122:4545/interfaceCRM.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
